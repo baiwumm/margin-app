@@ -76,8 +76,8 @@ interface AssetRef {
   thumbWidth: number;        // thumb 档实际宽度
   width: number;             // 原始宽度（与 height 一起决定占位比例）
   height: number;
-  format: 'webp' | 'avif' | 'png' | 'jpg';
-  bytes: number;             // src 档字节数，端上做省流模式与流量判断
+  format: 'webp' | 'avif' | 'png' | 'jpg';  // 实际下发变体的文件类型（由变体 URL 后缀反推），当前恒为 'webp'
+  bytes: number;             // 源图片文件字节数（≠ src 档变体体积，通常偏大约 1.5–1.8 倍），只做粗估流量
   avgColor: string;          // "#RRGGBB"，显色前的占位背景，避免白闪
 }
 
@@ -225,6 +225,7 @@ interface CodeToken { v: string; c?: number }
 | `src` | 该图可用的最大档 | 1080 / 1280 / 1541 | 1600 / 800 | 全屏预览 |
 
 - 格式随站点产物（webp），**不新增 avif 档**。
+- **`format` 与 `bytes` 是两条不同口径**：`format` 取自 `src` 档变体的 URL 后缀（端上真正拿到的文件类型），站点把源图（png / jpg / gif）统一转成 webp，所以当前恒为 `webp`；`bytes` 则是**源文件**字节数（margin 侧 `export/images.ts` 对源图 `stat`），与下发变体体积不相等——2026-12-03 实测 272 个正文资产中 200 个两者相差 >5KB，源文件普遍比 webp 变体大约 1.5–1.8 倍。预算与省流判断用变体宽度/档位估算，`bytes` 只做粗估。
 - 体积验收阈值：`thumb` ≤40 KB / `md` ≤120 KB / `src` ≤400 KB（M0 实测全过）。
 - **avgColor**：构建期用 sharp 对每图做 1×1 采样取平均色（CF 构建镜像实证可跑）。
 
@@ -254,6 +255,7 @@ interface TermIndex {
 }
 ```
 
+- **`pinyin` 的口径**：`标题 + 标签` 交给 pinyin-pro 生成「全拼 + 首字母」，随后**剔除所有标点与空白并转小写**，两串之间以单个空格连接；纯拉丁标题的首字母串与全拼串相同，此时**只存一份**（不存在空格分隔的两段）；文本清洗后可能为**空串**。端上按 `contains` 匹配即可，不要按空格拆成两段、也不要假定一定有首字母段。
 - **切词 = bigram 滑窗**：中文 2 字滑窗（「小程序」→ `小程` + `程序`），拉丁/数字按词（小写、去标点）；单字查询交给第一层。`Intl.Segmenter('zh-CN')` 实测把常用词全切成单字，弃用；bigram 召回稳定、体积可预测、零依赖，且**建索引与端上查询共用同一纯函数**。
 - **权重**：标题 5 / 标签 4 / 摘要 3 / 小标题 2 / 正文 1。
 - **排序**：不用 BM25。简化打分 = `Σ(命中词 × 字段权重) × 时间衰减 + featured 加成`。
@@ -287,5 +289,6 @@ interface TermIndex {
 
 ## 变更记录
 
+- 2026-12-03：补记三条既有实现口径（**schema 零变化**，字段与类型未动）：`AssetRef.format` 取 `src` 档变体后缀、当前恒为 `webp`；`AssetRef.bytes` 实为**源文件**字节数而非 src 档体积（原文「src 档字节数」与实现不符）；`TitleIndex.pinyin` 是去标点小写后的「全拼[ 首字母]」单串、可能为空。
 - 2026-09-29：文档组重建——schema **零变化**，承接 M0 冻结版全文；移除旧决策编号引用，改按重建后 decisions.md 编号口径。M0 冻结与验收的过程记录见 research.md 与 git 历史。
 - 2026-09-28/29（M0 期间，历史）：契约冻结、双探针、生产验收——细节见 git 历史（旧版本文档）。
