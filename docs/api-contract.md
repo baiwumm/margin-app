@@ -35,7 +35,7 @@ interface ApiEnvelope<T> {
 | `GET /api/v1/galleries/<slug>.json` | 画廊详情（`photos: GalleryPhoto[]`，一份文件给全不分片） | ≤ 200 KB（实测 ≤ 42.6KB） |
 | `GET /api/v1/moments/index.json` | 瞬间全量（9 条 / 16 图，单文件不分片；月份分组由端上按 `pubDatetime` 算） | < 60 KB（实测 14.6KB） |
 | `GET /api/v1/tags/index.json` | 标签聚合（blog + galleries = 62 个；含 `count` / `slug` / `color` / `colorDark` / `ink`） | < 12 KB（实测 6.6KB） |
-| `GET /api/v1/friends.json` | 友链分组 | < 8 KB（实测 6.5KB） |
+| `GET /api/v1/friends.json` | 友链分组 | < 16 KB（实测 7.5KB） |
 | `GET /api/v1/projects.json` | 项目列表（stars/forks 构建期已刷新） | < 8 KB（实测 1.8KB） |
 | `GET /api/v1/stats.json` | 数据看板（热力图按 `pubDatetime` 聚合） | < 16 KB（实测 3.3KB） |
 | `GET /api/v1/search/titles.json` | 检索第一层：标题/标签/摘要/小标题 + 拼音 | ≤ 48 KB（实测 46.3KB） |
