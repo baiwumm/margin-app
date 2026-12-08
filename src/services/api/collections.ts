@@ -146,6 +146,16 @@ async function cachedData<T>(name: string, buildId: string): Promise<T | null> {
  * cache-first + 回调回填（修复：首启缓存为 null 时后台取到数据也要通知 UI）：
  * ① 缓存命中立即 onData（0 等待渲染）② 水位允许时拉网 → 到达且变化再 onData
  */
+/** SWR 省流短 TTL（D89 / P2-14）：同一 buildId 下 5 分钟内不重复整包拉取。
+ *  buildId 变了 ⇒ 键不同 ⇒ 立即重拉（部署沿不受影响）。 */
+const FETCH_TTL_MS = 5 * 60_000;
+const lastFetchAt = new Map<string, number>();
+
+/** 清空 TTL 记录（测试隔离用；生产随 app 生命周期） */
+export function resetFetchTtl(): void {
+  lastFetchAt.clear();
+}
+
 async function loadWithCache<T>(
   name: string,
   path: string,
@@ -159,7 +169,12 @@ async function loadWithCache<T>(
     const level = await getWaterLevel();
     if (!level.shouldPrefetch) return; // >90% 水位停预取
   }
+  // 省流（D89）：命中缓存且同 buildId 在 TTL 内拉过 ⇒ 不再整包重拉
+  const ttlKey = `${name}:${buildId}`;
+  const at = lastFetchAt.get(ttlKey);
+  if (cached && at !== undefined && Date.now() - at < FETCH_TTL_MS) return;
   const fetched = await fetchAndCache<T>(name, path, buildId);
+  if (fetched) lastFetchAt.set(ttlKey, Date.now());
   if (fetched && fetched !== cached) onData(fetched);
 }
 

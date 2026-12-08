@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   getPostsIndex,
   getSite,
+  resetFetchTtl,
   warmFirstScreen,
 } from "@/services/api/collections";
 import {
@@ -82,6 +83,7 @@ beforeEach(() => {
   mp = new MockPlatform();
   setPlatformAdapter(mp.adapter);
   resetMemoryCache();
+  resetFetchTtl();
   resetManifestState();
   resetRequestMemo();
 });
@@ -269,5 +271,23 @@ describe("缓存三态回归（loadWithCache 原语义不变）", () => {
     await flush();
     expect(seen).toEqual([]);
     expect(await readCache("api:posts-index:b1")).toBe(null);
+  });
+
+  it("省流 TTL（D89）：同 buildId 5 分钟内不重拉，buildId 变则立即重拉", async () => {
+    mp.json(SITE_URL, mp.envelope(sitePayload, "b1"));
+    getSite("b1", () => {});
+    await flush();
+    const first = mp.requestLog.filter(u => u === SITE_URL).length;
+
+    // 再订阅一次（缓存命中 + TTL 内）⇒ 不发请求
+    getSite("b1", () => {});
+    await flush();
+    expect(mp.requestLog.filter(u => u === SITE_URL).length).toBe(first);
+
+    // buildId 变 ⇒ 键不同 ⇒ 立即重拉
+    mp.json(SITE_URL, mp.envelope(sitePayload, "b2"));
+    getSite("b2", () => {});
+    await flush();
+    expect(mp.requestLog.filter(u => u === SITE_URL).length).toBe(first + 1);
   });
 });
