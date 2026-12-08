@@ -48,22 +48,22 @@ page,
   --c-accent-40: rgba(17, 88, 209, 0.4);
   --c-accent-60: rgba(17, 88, 209, 0.6);
   --c-accent-70: rgba(17, 88, 209, 0.7);
-  --c-featured: #b56007;
-  --c-featured-5: rgba(181, 96, 7, 0.05);
-  --c-featured-8: rgba(181, 96, 7, 0.08);
-  --c-featured-10: rgba(181, 96, 7, 0.1);
-  --c-featured-15: rgba(181, 96, 7, 0.15);
-  --c-featured-25: rgba(181, 96, 7, 0.25);
-  --c-featured-30: rgba(181, 96, 7, 0.3);
-  --c-featured-50: rgba(181, 96, 7, 0.5);
-  --c-gallery: #6d28d9;
-  --c-gallery-5: rgba(109, 40, 217, 0.05);
-  --c-gallery-8: rgba(109, 40, 217, 0.08);
-  --c-gallery-10: rgba(109, 40, 217, 0.1);
-  --c-gallery-15: rgba(109, 40, 217, 0.15);
-  --c-gallery-20: rgba(109, 40, 217, 0.2);
-  --c-gallery-25: rgba(109, 40, 217, 0.25);
-  --c-gallery-40: rgba(109, 40, 217, 0.4);
+  --c-featured: #693804;
+  --c-featured-5: rgba(105, 56, 4, 0.05);
+  --c-featured-8: rgba(105, 56, 4, 0.08);
+  --c-featured-10: rgba(105, 56, 4, 0.1);
+  --c-featured-15: rgba(105, 56, 4, 0.15);
+  --c-featured-25: rgba(105, 56, 4, 0.25);
+  --c-featured-30: rgba(105, 56, 4, 0.3);
+  --c-featured-50: rgba(105, 56, 4, 0.5);
+  --c-gallery: #5528a3;
+  --c-gallery-5: rgba(85, 40, 163, 0.05);
+  --c-gallery-8: rgba(85, 40, 163, 0.08);
+  --c-gallery-10: rgba(85, 40, 163, 0.1);
+  --c-gallery-15: rgba(85, 40, 163, 0.15);
+  --c-gallery-20: rgba(85, 40, 163, 0.2);
+  --c-gallery-25: rgba(85, 40, 163, 0.25);
+  --c-gallery-40: rgba(85, 40, 163, 0.4);
 }
 
 /* 跟随系统暗色（app.config darkmode:true）；.theme-dark = 偏好强制（M2 接线） */
@@ -114,14 +114,14 @@ page,
   --c-featured-25: rgba(245, 158, 11, 0.25);
   --c-featured-30: rgba(245, 158, 11, 0.3);
   --c-featured-50: rgba(245, 158, 11, 0.5);
-  --c-gallery: #a855f7;
-  --c-gallery-5: rgba(168, 85, 247, 0.05);
-  --c-gallery-8: rgba(168, 85, 247, 0.08);
-  --c-gallery-10: rgba(168, 85, 247, 0.1);
-  --c-gallery-15: rgba(168, 85, 247, 0.15);
-  --c-gallery-20: rgba(168, 85, 247, 0.2);
-  --c-gallery-25: rgba(168, 85, 247, 0.25);
-  --c-gallery-40: rgba(168, 85, 247, 0.4);
+  --c-gallery: #aa90fa;
+  --c-gallery-5: rgba(170, 144, 250, 0.05);
+  --c-gallery-8: rgba(170, 144, 250, 0.08);
+  --c-gallery-10: rgba(170, 144, 250, 0.1);
+  --c-gallery-15: rgba(170, 144, 250, 0.15);
+  --c-gallery-20: rgba(170, 144, 250, 0.2);
+  --c-gallery-25: rgba(170, 144, 250, 0.25);
+  --c-gallery-40: rgba(170, 144, 250, 0.4);
   }
 }
 
@@ -171,14 +171,14 @@ page,
   --c-featured-25: rgba(245, 158, 11, 0.25);
   --c-featured-30: rgba(245, 158, 11, 0.3);
   --c-featured-50: rgba(245, 158, 11, 0.5);
-  --c-gallery: #a855f7;
-  --c-gallery-5: rgba(168, 85, 247, 0.05);
-  --c-gallery-8: rgba(168, 85, 247, 0.08);
-  --c-gallery-10: rgba(168, 85, 247, 0.1);
-  --c-gallery-15: rgba(168, 85, 247, 0.15);
-  --c-gallery-20: rgba(168, 85, 247, 0.2);
-  --c-gallery-25: rgba(168, 85, 247, 0.25);
-  --c-gallery-40: rgba(168, 85, 247, 0.4);
+  --c-gallery: #aa90fa;
+  --c-gallery-5: rgba(170, 144, 250, 0.05);
+  --c-gallery-8: rgba(170, 144, 250, 0.08);
+  --c-gallery-10: rgba(170, 144, 250, 0.1);
+  --c-gallery-15: rgba(170, 144, 250, 0.15);
+  --c-gallery-20: rgba(170, 144, 250, 0.2);
+  --c-gallery-25: rgba(170, 144, 250, 0.25);
+  --c-gallery-40: rgba(170, 144, 250, 0.4);
 }
 
 /* accent green（light）#1f9d63 / #34d399 */
@@ -195,22 +195,22 @@ page,
   --c-accent-40: rgba(31, 157, 99, 0.4);
   --c-accent-60: rgba(31, 157, 99, 0.6);
   --c-accent-70: rgba(31, 157, 99, 0.7);
-  --c-featured: #be185d;
-  --c-featured-5: rgba(190, 24, 93, 0.05);
-  --c-featured-8: rgba(190, 24, 93, 0.08);
-  --c-featured-10: rgba(190, 24, 93, 0.1);
-  --c-featured-15: rgba(190, 24, 93, 0.15);
-  --c-featured-25: rgba(190, 24, 93, 0.25);
-  --c-featured-30: rgba(190, 24, 93, 0.3);
-  --c-featured-50: rgba(190, 24, 93, 0.5);
-  --c-gallery: #1158d1;
-  --c-gallery-5: rgba(17, 88, 209, 0.05);
-  --c-gallery-8: rgba(17, 88, 209, 0.08);
-  --c-gallery-10: rgba(17, 88, 209, 0.1);
-  --c-gallery-15: rgba(17, 88, 209, 0.15);
-  --c-gallery-20: rgba(17, 88, 209, 0.2);
-  --c-gallery-25: rgba(17, 88, 209, 0.25);
-  --c-gallery-40: rgba(17, 88, 209, 0.4);
+  --c-featured: #911919;
+  --c-featured-5: rgba(145, 25, 25, 0.05);
+  --c-featured-8: rgba(145, 25, 25, 0.08);
+  --c-featured-10: rgba(145, 25, 25, 0.1);
+  --c-featured-15: rgba(145, 25, 25, 0.15);
+  --c-featured-25: rgba(145, 25, 25, 0.25);
+  --c-featured-30: rgba(145, 25, 25, 0.3);
+  --c-featured-50: rgba(145, 25, 25, 0.5);
+  --c-gallery: #0c3f97;
+  --c-gallery-5: rgba(12, 63, 151, 0.05);
+  --c-gallery-8: rgba(12, 63, 151, 0.08);
+  --c-gallery-10: rgba(12, 63, 151, 0.1);
+  --c-gallery-15: rgba(12, 63, 151, 0.15);
+  --c-gallery-20: rgba(12, 63, 151, 0.2);
+  --c-gallery-25: rgba(12, 63, 151, 0.25);
+  --c-gallery-40: rgba(12, 63, 151, 0.4);
 }
 
 /* accent purple（light）#7c3aed / #a78bfa */
@@ -227,22 +227,22 @@ page,
   --c-accent-40: rgba(124, 58, 237, 0.4);
   --c-accent-60: rgba(124, 58, 237, 0.6);
   --c-accent-70: rgba(124, 58, 237, 0.7);
-  --c-featured: #0d7a5f;
-  --c-featured-5: rgba(13, 122, 95, 0.05);
-  --c-featured-8: rgba(13, 122, 95, 0.08);
-  --c-featured-10: rgba(13, 122, 95, 0.1);
-  --c-featured-15: rgba(13, 122, 95, 0.15);
-  --c-featured-25: rgba(13, 122, 95, 0.25);
-  --c-featured-30: rgba(13, 122, 95, 0.3);
-  --c-featured-50: rgba(13, 122, 95, 0.5);
-  --c-gallery: #b56007;
-  --c-gallery-5: rgba(181, 96, 7, 0.05);
-  --c-gallery-8: rgba(181, 96, 7, 0.08);
-  --c-gallery-10: rgba(181, 96, 7, 0.1);
-  --c-gallery-15: rgba(181, 96, 7, 0.15);
-  --c-gallery-20: rgba(181, 96, 7, 0.2);
-  --c-gallery-25: rgba(181, 96, 7, 0.25);
-  --c-gallery-40: rgba(181, 96, 7, 0.4);
+  --c-featured: #084d3c;
+  --c-featured-5: rgba(8, 77, 60, 0.05);
+  --c-featured-8: rgba(8, 77, 60, 0.08);
+  --c-featured-10: rgba(8, 77, 60, 0.1);
+  --c-featured-15: rgba(8, 77, 60, 0.15);
+  --c-featured-25: rgba(8, 77, 60, 0.25);
+  --c-featured-30: rgba(8, 77, 60, 0.3);
+  --c-featured-50: rgba(8, 77, 60, 0.5);
+  --c-gallery: #693804;
+  --c-gallery-5: rgba(105, 56, 4, 0.05);
+  --c-gallery-8: rgba(105, 56, 4, 0.08);
+  --c-gallery-10: rgba(105, 56, 4, 0.1);
+  --c-gallery-15: rgba(105, 56, 4, 0.15);
+  --c-gallery-20: rgba(105, 56, 4, 0.2);
+  --c-gallery-25: rgba(105, 56, 4, 0.25);
+  --c-gallery-40: rgba(105, 56, 4, 0.4);
 }
 
 /* accent orange（light）#ea580c / #fb923c */
@@ -259,22 +259,22 @@ page,
   --c-accent-40: rgba(234, 88, 12, 0.4);
   --c-accent-60: rgba(234, 88, 12, 0.6);
   --c-accent-70: rgba(234, 88, 12, 0.7);
-  --c-featured: #6d28d9;
-  --c-featured-5: rgba(109, 40, 217, 0.05);
-  --c-featured-8: rgba(109, 40, 217, 0.08);
-  --c-featured-10: rgba(109, 40, 217, 0.1);
-  --c-featured-15: rgba(109, 40, 217, 0.15);
-  --c-featured-25: rgba(109, 40, 217, 0.25);
-  --c-featured-30: rgba(109, 40, 217, 0.3);
-  --c-featured-50: rgba(109, 40, 217, 0.5);
-  --c-gallery: #be185d;
-  --c-gallery-5: rgba(190, 24, 93, 0.05);
-  --c-gallery-8: rgba(190, 24, 93, 0.08);
-  --c-gallery-10: rgba(190, 24, 93, 0.1);
-  --c-gallery-15: rgba(190, 24, 93, 0.15);
-  --c-gallery-20: rgba(190, 24, 93, 0.2);
-  --c-gallery-25: rgba(190, 24, 93, 0.25);
-  --c-gallery-40: rgba(190, 24, 93, 0.4);
+  --c-featured: #5528a3;
+  --c-featured-5: rgba(85, 40, 163, 0.05);
+  --c-featured-8: rgba(85, 40, 163, 0.08);
+  --c-featured-10: rgba(85, 40, 163, 0.1);
+  --c-featured-15: rgba(85, 40, 163, 0.15);
+  --c-featured-25: rgba(85, 40, 163, 0.25);
+  --c-featured-30: rgba(85, 40, 163, 0.3);
+  --c-featured-50: rgba(85, 40, 163, 0.5);
+  --c-gallery: #911919;
+  --c-gallery-5: rgba(145, 25, 25, 0.05);
+  --c-gallery-8: rgba(145, 25, 25, 0.08);
+  --c-gallery-10: rgba(145, 25, 25, 0.1);
+  --c-gallery-15: rgba(145, 25, 25, 0.15);
+  --c-gallery-20: rgba(145, 25, 25, 0.2);
+  --c-gallery-25: rgba(145, 25, 25, 0.25);
+  --c-gallery-40: rgba(145, 25, 25, 0.4);
 }
 
 /* accent rose（light）#dc2626 / #f87171 */
@@ -291,22 +291,22 @@ page,
   --c-accent-40: rgba(220, 38, 38, 0.4);
   --c-accent-60: rgba(220, 38, 38, 0.6);
   --c-accent-70: rgba(220, 38, 38, 0.7);
-  --c-featured: #1158d1;
-  --c-featured-5: rgba(17, 88, 209, 0.05);
-  --c-featured-8: rgba(17, 88, 209, 0.08);
-  --c-featured-10: rgba(17, 88, 209, 0.1);
-  --c-featured-15: rgba(17, 88, 209, 0.15);
-  --c-featured-25: rgba(17, 88, 209, 0.25);
-  --c-featured-30: rgba(17, 88, 209, 0.3);
-  --c-featured-50: rgba(17, 88, 209, 0.5);
-  --c-gallery: #0d7a5f;
-  --c-gallery-5: rgba(13, 122, 95, 0.05);
-  --c-gallery-8: rgba(13, 122, 95, 0.08);
-  --c-gallery-10: rgba(13, 122, 95, 0.1);
-  --c-gallery-15: rgba(13, 122, 95, 0.15);
-  --c-gallery-20: rgba(13, 122, 95, 0.2);
-  --c-gallery-25: rgba(13, 122, 95, 0.25);
-  --c-gallery-40: rgba(13, 122, 95, 0.4);
+  --c-featured: #0c3f97;
+  --c-featured-5: rgba(12, 63, 151, 0.05);
+  --c-featured-8: rgba(12, 63, 151, 0.08);
+  --c-featured-10: rgba(12, 63, 151, 0.1);
+  --c-featured-15: rgba(12, 63, 151, 0.15);
+  --c-featured-25: rgba(12, 63, 151, 0.25);
+  --c-featured-30: rgba(12, 63, 151, 0.3);
+  --c-featured-50: rgba(12, 63, 151, 0.5);
+  --c-gallery: #084d3c;
+  --c-gallery-5: rgba(8, 77, 60, 0.05);
+  --c-gallery-8: rgba(8, 77, 60, 0.08);
+  --c-gallery-10: rgba(8, 77, 60, 0.1);
+  --c-gallery-15: rgba(8, 77, 60, 0.15);
+  --c-gallery-20: rgba(8, 77, 60, 0.2);
+  --c-gallery-25: rgba(8, 77, 60, 0.25);
+  --c-gallery-40: rgba(8, 77, 60, 0.4);
 }
 
 /* accent green（dark）#1f9d63 / #34d399 */
@@ -323,22 +323,22 @@ page,
   --c-accent-40: rgba(52, 211, 153, 0.4);
   --c-accent-60: rgba(52, 211, 153, 0.6);
   --c-accent-70: rgba(52, 211, 153, 0.7);
-  --c-featured: #be185d;
-  --c-featured-5: rgba(190, 24, 93, 0.05);
-  --c-featured-8: rgba(190, 24, 93, 0.08);
-  --c-featured-10: rgba(190, 24, 93, 0.1);
-  --c-featured-15: rgba(190, 24, 93, 0.15);
-  --c-featured-25: rgba(190, 24, 93, 0.25);
-  --c-featured-30: rgba(190, 24, 93, 0.3);
-  --c-featured-50: rgba(190, 24, 93, 0.5);
-  --c-gallery: #1158d1;
-  --c-gallery-5: rgba(17, 88, 209, 0.05);
-  --c-gallery-8: rgba(17, 88, 209, 0.08);
-  --c-gallery-10: rgba(17, 88, 209, 0.1);
-  --c-gallery-15: rgba(17, 88, 209, 0.15);
-  --c-gallery-20: rgba(17, 88, 209, 0.2);
-  --c-gallery-25: rgba(17, 88, 209, 0.25);
-  --c-gallery-40: rgba(17, 88, 209, 0.4);
+  --c-featured: #f87878;
+  --c-featured-5: rgba(248, 120, 120, 0.05);
+  --c-featured-8: rgba(248, 120, 120, 0.08);
+  --c-featured-10: rgba(248, 120, 120, 0.1);
+  --c-featured-15: rgba(248, 120, 120, 0.15);
+  --c-featured-25: rgba(248, 120, 120, 0.25);
+  --c-featured-30: rgba(248, 120, 120, 0.3);
+  --c-featured-50: rgba(248, 120, 120, 0.5);
+  --c-gallery: #38a8f0;
+  --c-gallery-5: rgba(56, 168, 240, 0.05);
+  --c-gallery-8: rgba(56, 168, 240, 0.08);
+  --c-gallery-10: rgba(56, 168, 240, 0.1);
+  --c-gallery-15: rgba(56, 168, 240, 0.15);
+  --c-gallery-20: rgba(56, 168, 240, 0.2);
+  --c-gallery-25: rgba(56, 168, 240, 0.25);
+  --c-gallery-40: rgba(56, 168, 240, 0.4);
 }
 
 /* accent purple（dark）#7c3aed / #a78bfa */
@@ -355,22 +355,22 @@ page,
   --c-accent-40: rgba(167, 139, 250, 0.4);
   --c-accent-60: rgba(167, 139, 250, 0.6);
   --c-accent-70: rgba(167, 139, 250, 0.7);
-  --c-featured: #0d7a5f;
-  --c-featured-5: rgba(13, 122, 95, 0.05);
-  --c-featured-8: rgba(13, 122, 95, 0.08);
-  --c-featured-10: rgba(13, 122, 95, 0.1);
-  --c-featured-15: rgba(13, 122, 95, 0.15);
-  --c-featured-25: rgba(13, 122, 95, 0.25);
-  --c-featured-30: rgba(13, 122, 95, 0.3);
-  --c-featured-50: rgba(13, 122, 95, 0.5);
-  --c-gallery: #b56007;
-  --c-gallery-5: rgba(181, 96, 7, 0.05);
-  --c-gallery-8: rgba(181, 96, 7, 0.08);
-  --c-gallery-10: rgba(181, 96, 7, 0.1);
-  --c-gallery-15: rgba(181, 96, 7, 0.15);
-  --c-gallery-20: rgba(181, 96, 7, 0.2);
-  --c-gallery-25: rgba(181, 96, 7, 0.25);
-  --c-gallery-40: rgba(181, 96, 7, 0.4);
+  --c-featured: #2dd4bf;
+  --c-featured-5: rgba(45, 212, 191, 0.05);
+  --c-featured-8: rgba(45, 212, 191, 0.08);
+  --c-featured-10: rgba(45, 212, 191, 0.1);
+  --c-featured-15: rgba(45, 212, 191, 0.15);
+  --c-featured-25: rgba(45, 212, 191, 0.25);
+  --c-featured-30: rgba(45, 212, 191, 0.3);
+  --c-featured-50: rgba(45, 212, 191, 0.5);
+  --c-gallery: #f59e0b;
+  --c-gallery-5: rgba(245, 158, 11, 0.05);
+  --c-gallery-8: rgba(245, 158, 11, 0.08);
+  --c-gallery-10: rgba(245, 158, 11, 0.1);
+  --c-gallery-15: rgba(245, 158, 11, 0.15);
+  --c-gallery-20: rgba(245, 158, 11, 0.2);
+  --c-gallery-25: rgba(245, 158, 11, 0.25);
+  --c-gallery-40: rgba(245, 158, 11, 0.4);
 }
 
 /* accent orange（dark）#ea580c / #fb923c */
@@ -387,22 +387,22 @@ page,
   --c-accent-40: rgba(251, 146, 60, 0.4);
   --c-accent-60: rgba(251, 146, 60, 0.6);
   --c-accent-70: rgba(251, 146, 60, 0.7);
-  --c-featured: #6d28d9;
-  --c-featured-5: rgba(109, 40, 217, 0.05);
-  --c-featured-8: rgba(109, 40, 217, 0.08);
-  --c-featured-10: rgba(109, 40, 217, 0.1);
-  --c-featured-15: rgba(109, 40, 217, 0.15);
-  --c-featured-25: rgba(109, 40, 217, 0.25);
-  --c-featured-30: rgba(109, 40, 217, 0.3);
-  --c-featured-50: rgba(109, 40, 217, 0.5);
-  --c-gallery: #be185d;
-  --c-gallery-5: rgba(190, 24, 93, 0.05);
-  --c-gallery-8: rgba(190, 24, 93, 0.08);
-  --c-gallery-10: rgba(190, 24, 93, 0.1);
-  --c-gallery-15: rgba(190, 24, 93, 0.15);
-  --c-gallery-20: rgba(190, 24, 93, 0.2);
-  --c-gallery-25: rgba(190, 24, 93, 0.25);
-  --c-gallery-40: rgba(190, 24, 93, 0.4);
+  --c-featured: #aa90fa;
+  --c-featured-5: rgba(170, 144, 250, 0.05);
+  --c-featured-8: rgba(170, 144, 250, 0.08);
+  --c-featured-10: rgba(170, 144, 250, 0.1);
+  --c-featured-15: rgba(170, 144, 250, 0.15);
+  --c-featured-25: rgba(170, 144, 250, 0.25);
+  --c-featured-30: rgba(170, 144, 250, 0.3);
+  --c-featured-50: rgba(170, 144, 250, 0.5);
+  --c-gallery: #f87878;
+  --c-gallery-5: rgba(248, 120, 120, 0.05);
+  --c-gallery-8: rgba(248, 120, 120, 0.08);
+  --c-gallery-10: rgba(248, 120, 120, 0.1);
+  --c-gallery-15: rgba(248, 120, 120, 0.15);
+  --c-gallery-20: rgba(248, 120, 120, 0.2);
+  --c-gallery-25: rgba(248, 120, 120, 0.25);
+  --c-gallery-40: rgba(248, 120, 120, 0.4);
 }
 
 /* accent rose（dark）#dc2626 / #f87171 */
@@ -419,22 +419,22 @@ page,
   --c-accent-40: rgba(248, 113, 113, 0.4);
   --c-accent-60: rgba(248, 113, 113, 0.6);
   --c-accent-70: rgba(248, 113, 113, 0.7);
-  --c-featured: #1158d1;
-  --c-featured-5: rgba(17, 88, 209, 0.05);
-  --c-featured-8: rgba(17, 88, 209, 0.08);
-  --c-featured-10: rgba(17, 88, 209, 0.1);
-  --c-featured-15: rgba(17, 88, 209, 0.15);
-  --c-featured-25: rgba(17, 88, 209, 0.25);
-  --c-featured-30: rgba(17, 88, 209, 0.3);
-  --c-featured-50: rgba(17, 88, 209, 0.5);
-  --c-gallery: #0d7a5f;
-  --c-gallery-5: rgba(13, 122, 95, 0.05);
-  --c-gallery-8: rgba(13, 122, 95, 0.08);
-  --c-gallery-10: rgba(13, 122, 95, 0.1);
-  --c-gallery-15: rgba(13, 122, 95, 0.15);
-  --c-gallery-20: rgba(13, 122, 95, 0.2);
-  --c-gallery-25: rgba(13, 122, 95, 0.25);
-  --c-gallery-40: rgba(13, 122, 95, 0.4);
+  --c-featured: #38a8f0;
+  --c-featured-5: rgba(56, 168, 240, 0.05);
+  --c-featured-8: rgba(56, 168, 240, 0.08);
+  --c-featured-10: rgba(56, 168, 240, 0.1);
+  --c-featured-15: rgba(56, 168, 240, 0.15);
+  --c-featured-25: rgba(56, 168, 240, 0.25);
+  --c-featured-30: rgba(56, 168, 240, 0.3);
+  --c-featured-50: rgba(56, 168, 240, 0.5);
+  --c-gallery: #2dd4bf;
+  --c-gallery-5: rgba(45, 212, 191, 0.05);
+  --c-gallery-8: rgba(45, 212, 191, 0.08);
+  --c-gallery-10: rgba(45, 212, 191, 0.1);
+  --c-gallery-15: rgba(45, 212, 191, 0.15);
+  --c-gallery-20: rgba(45, 212, 191, 0.2);
+  --c-gallery-25: rgba(45, 212, 191, 0.25);
+  --c-gallery-40: rgba(45, 212, 191, 0.4);
 }
 
 /* ── 结构令牌（圆角 / 间距 / 字号 / 字体栈，design.md §2 使用规则）── */
