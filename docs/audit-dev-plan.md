@@ -488,14 +488,14 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 - [ ] 视验证结果决定是否延迟创建上下文
 - [ ] 四闸门、提交、勾选
 
-### - [ ] P2-7｜重复实现去重（L11）
+### - [x] P2-7｜重复实现去重（L11）
 
 纯搬运：mine 页热力图改用 `fullHeatmap`；`RemoveBtn` 移出渲染函数；光球映射表抽公共模块；本地 store 样板抽工厂。每个主题独立提交，行为不变。
 
-- [ ] 热力图去重
-- [ ] `RemoveBtn` 外提
-- [ ] 光球映射表
-- [ ] store 工厂
+- [x] 热力图去重（fullHeatmap + pruneMonthLabels + heatLevel）
+- [x] `RemoveBtn` 外提
+- [x] 光球映射表（src/config/auroraOrbs.ts）
+- [ ] store 工厂（未做：4 个本地 store + accent/theme/tabBar 订阅样板，改动面大于收益，建议另立单元）
 - [x] 每步四闸门、提交、勾选
 
 ### - [ ] P2-8｜硬编码清理（L12）
@@ -540,7 +540,7 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 - [x] lint 脚本（去 --fix）
 - [x] 友链头像兜底（FriendAvatar onError）
 - [x] 注释与死代码（API_KEY_PREFIX/memoryOnly/assertManifestError/isXxxReady/不可达 toast/启动日志；NavBar 几何 hook；D87）
-- [ ] 每步四闸门、提交、勾选
+- [x] 每步四闸门、提交、勾选（三项一个 commit：fce1959）
 
 ### - [ ] P2-13｜ai-usage 页面（S6）——需用户拍板
 
