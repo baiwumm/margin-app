@@ -65,10 +65,6 @@ export function getFavorites(): FavoriteItem[] {
   return [...current];
 }
 
-export function isFavoritesReady(): boolean {
-  return hydrated;
-}
-
 export function isFavorite(slug: string): boolean {
   return current.some(x => x.slug === slug);
 }

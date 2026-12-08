@@ -13,7 +13,7 @@ import {
   readCache,
   writeCache,
 } from "../cache";
-import { LocalError, LocalErrorKind } from "../errors";
+import { LocalErrorKind } from "../errors";
 import { getJson } from "../request";
 
 /** bootstrap 专用（D19），运行时 base 一律来自 manifest.assetBase */
@@ -117,12 +117,6 @@ export async function checkForUpdate(): Promise<
     // 不可引用 process 全局（生产包无垫片），失败可见性由单测覆盖
     return { ok: false };
   }
-}
-
-export function assertManifestError(
-  error: unknown
-): error is LocalError {
-  return error instanceof LocalError;
 }
 
 export { LocalErrorKind };

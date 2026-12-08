@@ -151,7 +151,7 @@ export default function Mine() {
     [weeks]
   );
 
-  const onRow = (key: string, label: string) => {
+  const onRow = (key: string) => {
     // M2 偏好 / M4 步 1/3/4/5 归档·友链·项目·关于·免责已就绪；其余（收藏/历史/联系）后续步骤
     if (key === "prefs") {
       navigatePage(PREFERENCE);
@@ -193,7 +193,6 @@ export default function Mine() {
       navigatePage(disclaimerUrl());
       return;
     }
-    void Taro.showToast({ title: `${label}即将上线`, icon: "none" });
   };
 
   /** 备案号复制（验收④：可见可复制；备案号 + 工信部网址一并进剪贴板，compliance §9） */
@@ -301,7 +300,7 @@ export default function Mine() {
               className='mine-row'
               hoverClass='row-press'
               hoverStayTime={80}
-              onClick={() => onRow(row.key, row.label)}
+              onClick={() => onRow(row.key)}
             >
               <Text className='mine-row-label'>{row.label}</Text>
               <Text className='mine-row-arrow'>›</Text>

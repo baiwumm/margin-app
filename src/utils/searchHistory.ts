@@ -39,11 +39,6 @@ export function getSearchHistory(): string[] {
   return [...current];
 }
 
-/** 页面已水合？（用于区分「没历史」与「还没读到存储」） */
-export function isSearchHistoryReady(): boolean {
-  return hydrated;
-}
-
 export function subscribeSearchHistory(fn: (v: string[]) => void): () => void {
   listeners.add(fn);
   return () => {

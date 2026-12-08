@@ -37,12 +37,6 @@ setThemePreference(bootPrefs.theme);
 setAccent(bootPrefs.accent);
 // D4：站点字体偏好开 ⇒ 启动即异步取 ASCII 切片（不等首帧、失败静默、关偏好不取）
 if (bootPrefs.siteFont) loadSiteFont();
-// D63/D75 取证：真机「开关已开但无变化」排查第一站（loaded 出现 = 字体已就位，
-// 无变化即平台已渲染页不重绘，冷启即好；这行不出现 = prefs 里就是关）
-console.log(
-  `[prefs] boot siteFont=${bootPrefs.siteFont ? "on" : "off"}` +
-    (legacyPrefs ? " (legacy migrated)" : "")
-);
 // 一次性迁移收尾：回写迁好的 prefs + 打 schema 戳（异步、失败静默 ⇒ 下次冷启再迁，
 // 幂等）。fresh install（无存储）不写，省一次无意义磁盘写。
 if (legacyPrefs) {

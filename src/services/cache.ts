@@ -15,7 +15,6 @@ export const KEY_PREFS = "prefs";
 /** prefs 结构版本戳（D75：siteFont 默认反转的一次性迁移），不参与淘汰 */
 export const KEY_PREFS_SCHEMA = "prefs:schema";
 export const KEY_LRU = "api:lru";
-export const API_KEY_PREFIX = "api:";
 /** 可淘汰键 = api:<name>:<buildId>（lru/manifest/prefs 排除） */
 const EVICTABLE_RE = /^api:[^:]+:[^:]+$/;
 
@@ -34,15 +33,12 @@ interface LruMeta {
 /* ── 内存层 ───────────────────────────────────────────────────────── */
 
 const memoryCache = new Map<string, string>();
-/** 单篇超限的内存白名单（本次会话） */
-const memoryOnly = new Set<string>();
 /** LRU 时钟：模块级单调递增（Date.now() 同毫秒不稳定） */
 let lruTick = 0;
 
 /** 清空内存层（测试隔离用；生产无调用方） */
 export function resetMemoryCache(): void {
   memoryCache.clear();
-  memoryOnly.clear();
   lruTick = 0;
 }
 
@@ -87,7 +83,6 @@ export async function writeCache(key: string, value: string): Promise<void> {
   }
   // 单篇超限：只留内存，不落盘
   if (bytes > SINGLE_ENTRY_DISK_LIMIT_BYTES) {
-    memoryOnly.add(key);
     await removeLru(key);
     await platform().removeStorage(key).catch(() => {});
     return;

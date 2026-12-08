@@ -19,6 +19,22 @@ import { useRootClass } from "@/hooks/useTheme";
 import type { FriendGroupPayload } from "@/types/api";
 import "./index.scss";
 
+/** 友链头像（L16）：加载失败时回退首字母（线上有失效头像，原只处理 null 不处理 onError） */
+function FriendAvatar({ avatar, name }: { avatar: string | null; name: string }) {
+  const [broken, setBroken] = useState(false);
+  if (!avatar || broken) {
+    return <Text className='friend-avatar-fallback'>{name.slice(0, 1)}</Text>;
+  }
+  return (
+    <Image
+      className='friend-avatar-img'
+      src={avatar}
+      mode='aspectFill'
+      onError={() => setBroken(true)}
+    />
+  );
+}
+
 export default function FriendsPage() {
   const rootCls = useRootClass();
   const { manifest } = useManifest();
@@ -107,17 +123,7 @@ export default function FriendsPage() {
                     >
                       <View className='friend-row'>
                         <View className='friend-avatar'>
-                          {f.avatar ? (
-                            <Image
-                              className='friend-avatar-img'
-                              src={f.avatar}
-                              mode='aspectFill'
-                            />
-                          ) : (
-                            <Text className='friend-avatar-fallback'>
-                              {f.name.slice(0, 1)}
-                            </Text>
-                          )}
+                          <FriendAvatar avatar={f.avatar} name={f.name} />
                         </View>
                         <View className='friend-info'>
                           <Text className='friend-name'>{f.name}</Text>
