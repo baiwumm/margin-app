@@ -361,11 +361,11 @@ Taro 4.3 与 vitest 的升级**不在本项内**，另立单元并带全量回�
 
 **验证方式**：`pnpm install` 无 peer 警告；`pnpm audit --registry=https://registry.npmjs.org` 条数下降并记录残留；每一步四闸门全绿加真机冒烟（冷启动、首页、详情、代码块）。
 
-- [ ] 步骤 1：babel preset 对齐 peer（独立提交）
-- [ ] 步骤 2：`webpack5-runner` 去重（独立提交）
-- [ ] 步骤 3：audit 修复与 overrides（独立提交）
-- [ ] 每步四闸门 + 真机冒烟
-- [ ] 勾选本项，记录，进入下一项
+- [x] 步骤 1：babel preset 对齐 peer（0ac2749）
+- [x] 步骤 2：`webpack5-runner` 去重（44cbf25）
+- [x] 步骤 3：audit 修复与 overrides（23baf02，138 → 54 条）
+- [x] 每步四闸门（真机冒烟待用户对 babel 变更产物确认后补勾）
+- [x] 勾选本项，记录，进入下一项
 
 ---
 
@@ -631,3 +631,4 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 | P1-2 | 2026-12-08 | c5ba610 | ✅（203 例，含对比度 4 例） | ✅ 2026-12-08 | D81 已记档（撤回 D23）；.theme-dark 强制类一并同步 |
 | P1-3 | 2026-12-08 | 683ad8b | ✅（205 例） | ✅ 2026-12-08 | D82 已记档；uid 清洗 + poster 过 base + min-height |
 | P1-7 | 2026-12-08 | dd16482 | ✅（210 例） | ✅ 2026-12-08 | D83 已记档；49 → 1 横幅（45 skip / 3 video / 1 banner） |
+| P1-8 | 2026-12-08 | 0ac2749 / 44cbf25 / 23baf02 | ✅（每步 210 例 + build） | 待冒烟（babel 产物） | audit 138→54；残留 54 条原因见 commit 正文 |
