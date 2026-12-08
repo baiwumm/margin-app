@@ -16,25 +16,29 @@ export function useManifest() {
   const [cacheHit, setCacheHit] = useState<boolean | null>(null);
 
   const bootstrap = useCallback(async () => {
-    // ① 读缓存渲染（0 等待）
-    const local = await loadLocalManifest();
-    setCacheHit(Boolean(local));
-    if (local) {
-      setManifest(local);
+    try {
+      // ① 读缓存渲染（0 等待）
+      const local = await loadLocalManifest();
+      setCacheHit(Boolean(local));
+      if (local) {
+        setManifest(local);
+        setLoading(false);
+      }
+      // ② 后台版本比对（200 且 buildId 变 → 清旧键 + 更新状态触发刷新）
+      const res = await checkForUpdate();
+      if (res.ok) {
+        const latest = await loadLocalManifest();
+        if (latest && latest.buildId !== (local?.buildId ?? "")) {
+          setManifest(latest);
+        }
+        if (!local && latest) {
+          setManifest(latest);
+        }
+      }
+    } finally {
+      // 收尾必达：manifest 失败不再卡住首屏 loading（H2）
       setLoading(false);
     }
-    // ② 后台版本比对（200 且 buildId 变 → 清旧键 + 更新状态触发刷新）
-    const res = await checkForUpdate();
-    if (res.ok) {
-      const latest = await loadLocalManifest();
-      if (latest && latest.buildId !== (local?.buildId ?? "")) {
-        setManifest(latest);
-      }
-      if (!local && latest) {
-        setManifest(latest);
-      }
-    }
-    setLoading(false);
   }, []);
 
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   DEFAULT_BASE,
@@ -85,6 +85,19 @@ describe("manifest 流程（api-contract §7 启动三步）", () => {
     mp.route(MANIFEST_URL, () => new Error("timeout"));
     const res = await checkForUpdate();
     expect(res).toEqual({ ok: false });
+  });
+
+  it("生产运行时（无 process 全局）失败仍 resolve { ok: false } 而非 reject", async () => {
+    // 回归 H2：catch 内引用 process（真机无此全局）会让失败分支抛错，
+    // 若有人重新引入 process 引用，本用例会以 reject / TypeError 失败
+    mp.route(MANIFEST_URL, () => new Error("timeout"));
+    vi.stubGlobal("process", undefined);
+    try {
+      const res = await checkForUpdate();
+      expect(res).toEqual({ ok: false });
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("loadLocalManifest 从 storage 恢复（重启场景）", async () => {

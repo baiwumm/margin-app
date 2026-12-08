@@ -102,14 +102,9 @@ export async function checkForUpdate(): Promise<
       return { ok: true, changed: true, buildId: manifest.buildId, evicted };
     }
     return { ok: true, changed: false, buildId: manifest.buildId };
-  } catch (error) {
+  } catch {
     // Schema 不认识属于软降级信号（D24）：仍算 ok: false，端上继续用缓存 + 只读认识字段
-    if (process.env.VITEST) {
-      // 单测可见性：失败路径静默会让 304 回归排查困难
-      // eslint-disable-next-line no-console
-      console.error("[manifest] checkForUpdate failed:", error);
-    }
-    void error;
+    // 不可引用 process 全局（生产包无垫片），失败可见性由单测覆盖
     return { ok: false };
   }
 }
