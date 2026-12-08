@@ -385,12 +385,12 @@ Taro 4.3 与 vitest 的升级**不在本项内**，另立单元并带全量回�
 
 **验证方式**：`npx tsc --noEmit`；全文检索无 `https://baiwumm.com/` 断言残留；13 端点线上体积与预算表逐项对照；`test/code-tokens.test.ts` 全过。
 
-- [ ] `api-contract.md` 对齐
-- [ ] `AGENTS.md` / `requirements.md` / `compliance.md` 对齐
-- [ ] `Manifest` 类型加字段并删断言
-- [ ] 四闸门
-- [ ] 提交（建议 `docs: 契约文档与类型对齐线上产物`）
-- [ ] 勾选本项，记录，进入下一项
+- [x] `api-contract.md` 对齐
+- [x] `AGENTS.md` / `requirements.md` / `compliance.md` 对齐
+- [x] `Manifest` 类型加字段并删断言
+- [x] 四闸门
+- [x] 提交（`docs: 契约文档与类型对齐线上产物` @ c3869c0）
+- [x] 勾选本项，记录，进入下一项
 
 ---
 
@@ -623,3 +623,4 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 | P0-2 | 2026-12-08 | 0cd27eb | ✅（192 例，含三态回归） | 待复看（飞行模式冷装） | dist 检索 process. 0 命中 |
 | P0-3 | 2026-12-08 | 1ed956b | ✅（199 例） | 待复看（站内 / 外链 / 长按选择） | D80 已记档；tag-detail 加 slug 归一 |
 | P0-4 | 2026-12-08 | a3e5eed | ✅（199 例） | 待复看（栈底返回 + 14 页冒烟） | - |
+| P1-9 | 2026-12-08 | c3869c0 | ✅（199 例） | 不涉及 | 预算/数量/环境事实全按 2026-12-08 线上实量；snapshot 描述留 P1-10 |
