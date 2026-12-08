@@ -14,6 +14,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9; /* ratio 字段合法时由组件内联覆盖 */
+  min-height: 240rpx; /* 兜底（D82）：aspect-ratio 未被内核支持时不塌成零高 */
   border-radius: var(--r-card);
   border: 1rpx solid var(--c-border-40);
   background-color: #0b0d10; /* 站点 color-mix(black 88%, fg)：两态近黑 */

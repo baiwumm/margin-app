@@ -78,7 +78,8 @@ export function VideoCard({ block }: { block: VideoLike }) {
   const bv = block.id;
   /* 契约里 video.src 可以是站内相对路径（瞬间语料就有 `/video/atyjcue6.mp4`）⇒ 必须拼成
    * 绝对地址再交给复制/域名行，否则复制出去是个打不开的相对路径。缩略图那行早就是这么办的。
-   * 正文 4 个 video 块（3 个 B 站 id + 1 个绝对 URL）不走这支，只有自托管 mp4 会踩。 */
+   * 正文 video 块在 BlockRenderer 按 D82 分流：自托管走 MomentVideo 内嵌，落到这支的
+   * 只有 BV 号 / 外域 / 解析失败场景。 */
   const raw = block.src ?? "";
   const src = raw.startsWith("/") ? currentBase() + raw : raw;
   return (

@@ -6,6 +6,8 @@ import { View } from "@tarojs/components";
 import { memo } from "react";
 
 import type { Block } from "@/types/api";
+import MomentVideo from "@/components/media/MomentVideo";
+import { selfHostedVideoSrc } from "@/utils/momentVideo";
 import { CodeBlock } from "./CodeBlock";
 import { InlineText } from "./InlineText";
 import { BlockImage } from "./BlockImage";
@@ -97,8 +99,13 @@ function BlockView({ block }: { block: Block }) {
       // 自托管同域 mp3 可直接播；无 audio / 播放失败 ⇒ 卡内降级成复制链接（R4）
       return <MusicBlock block={block} />;
     case "video":
-      // 只有 BV 号或异域 src ⇒ 一律降级引用卡（D8 无 web-view，契约 :173）
-      return <VideoCard block={block} />;
+      // 自托管（站内相对路径或同 assetBase）⇒ 内嵌播放（D82，D51/D52 口径延伸）；
+      // BV 号 / 外域 / 解析失败 ⇒ 维持复制引用卡（D8）
+      return selfHostedVideoSrc(block.src) ? (
+        <MomentVideo video={block} uid={block.src ?? "video"} />
+      ) : (
+        <VideoCard block={block} />
+      );
     case "unknown":
       return (
         <View className='block-unknown'>

@@ -11,14 +11,15 @@
  * 生命周期「离开页面停播」两条腿：autoPauseIfNavigate（默认开）管导航态
  * （switchTab / navigateTo 都会触发）；页面 onHide（app 后台）由页面调
  * pauseMomentVideo() 兜底（模块级单例，同 MusicBlock 的 currentCtx 做法）。
- * 注：id 固定 moment-video —— 单页只容许一个瞬间视频在播（语料 9 条仅 1 条带），
- * 多视频同页时 createVideoContext 只操作得到第一个，与「同时只响一个」的约束同向。
+ * id：`moment-video-<uid>`（P1-3 / D82：正文块复用后同页可能多个视频，uid
+ * 由调用方保证唯一；小程序 id 不能含冒号，非法字符一律清洗为 -）。
  */
 import { Text, Video, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { useEffect, useState } from "react";
 
 import { VideoCard } from "@/components/block/LinkCardBlock";
+import { currentBase } from "@/services/api/manifest";
 import { frameRatio, selfHostedVideoSrc } from "@/utils/momentVideo";
 import "./MomentVideo.scss";
 
@@ -43,21 +44,35 @@ export function pauseMomentVideo(): void {
   activeSetPlaying?.(false);
 }
 
-export default function MomentVideo({ video }: { video: MomentVideoLike }) {
+export default function MomentVideo({
+  video,
+  uid = "moment",
+}: {
+  video: MomentVideoLike;
+  /** 同页多视频时的唯一标识（D82）；非法字符清洗为 -（小程序 id 无冒号） */
+  uid?: string;
+}) {
   const src = selfHostedVideoSrc(video.src);
+  const videoId = `moment-video-${uid.replace(/[^a-zA-Z0-9-_]/g, "-")}`;
+  // poster 契约可能为相对路径（同 video.src 口径），消费前过 currentBase()（D82，防御）
+  const posterUrl = video.poster
+    ? /^https?:\/\//.test(video.poster)
+      ? video.poster
+      : currentBase() + video.poster
+    : undefined;
   const [playing, setPlaying] = useState(false);
   const [broken, setBroken] = useState(false);
 
   useEffect(() => {
     if (!src) return undefined;
-    const ctx = Taro.createVideoContext("moment-video");
+    const ctx = Taro.createVideoContext(videoId);
     activeCtx = ctx;
     activeSetPlaying = setPlaying;
     return () => {
       if (activeCtx === ctx) activeCtx = null;
       if (activeSetPlaying === setPlaying) activeSetPlaying = null;
     };
-  }, [src]);
+  }, [src, videoId]);
 
   // 非自托管或播放出错 ⇒ 降级引用卡（D8/D52）
   if (!src || broken) return <VideoCard block={video} />;
@@ -72,10 +87,10 @@ export default function MomentVideo({ video }: { video: MomentVideoLike }) {
       ) : null}
       <View className='moment-video-frame' style={{ aspectRatio: frameRatio(video.ratio) }}>
         <Video
-          id='moment-video'
+          id={videoId}
           className='moment-video-el'
           src={src}
-          poster={video.poster}
+          poster={posterUrl}
           controls
           showCenterPlayBtn
           objectFit='contain'

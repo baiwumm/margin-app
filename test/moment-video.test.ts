@@ -48,3 +48,19 @@ describe("frameRatio", () => {
     expect(frameRatio("")).toBe("16/9");
   });
 });
+
+describe("uid 清洗（D82：小程序 Video id 不能含冒号）", () => {
+  // 与 MomentVideo.tsx 内联逻辑同式：非 [a-zA-Z0-9-_] → '-'
+  const sanitize = (uid: string) => uid.replace(/[^a-zA-Z0-9-_]/g, "-");
+
+  it("常规 slug / 块下标原样", () => {
+    expect(sanitize("moment")).toBe("moment");
+    expect(sanitize("t9k4m2vq-1")).toBe("t9k4m2vq-1");
+  });
+
+  it("含冒号 / 中文 / 斜杠清洗为 -", () => {
+    expect(sanitize("a:b")).toBe("a-b");
+    // 文、章、/、块、: 共 5 个非法字符 → 5 个 -
+    expect(sanitize("文章/块:0")).toBe("-----0");
+  });
+});
