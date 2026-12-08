@@ -80,12 +80,42 @@ async function fetchAndCache<T>(
   }
 }
 
-/** 写缓存 + 按端点清旧键 + 返回数据；写盘失败不吞数据（D84/e） */
+/**
+ * 最小形状校验（D85 / S3，借 ai-usage isValidSnapshot 做法）：坏数据不落缓存。
+ * 只拦结构性坏数据（截断 / 错端点 / 序列化错位），不做全字段校验——契约加性
+ * 可选字段仍进（软降级口径 D24 不变）。未知端点不拦。
+ */
+const ARRAY_ENDPOINTS = new Set([
+  "posts-index",
+  "galleries-index",
+  "gallery",
+  "moments",
+  "tags",
+  "friends",
+  "projects",
+]);
+function isPlausibleData(name: string, data: unknown): boolean {
+  if (data == null || typeof data !== typeof (Array.isArray(data) ? [] : {})) {
+    return false;
+  }
+  if (ARRAY_ENDPOINTS.has(name)) return Array.isArray(data);
+  const o = data as Record<string, unknown>;
+  if (name === "titles") return Array.isArray(o.docs);
+  if (name === "terms") return o.terms != null;
+  if (name === "stats") return typeof o.postCount === "number";
+  if (name.startsWith("post")) return Array.isArray(o.blocks);
+  if (name === "site") return typeof o.title === "string";
+  return true;
+}
+
+/** 写缓存 + 按端点清旧键 + 返回数据；写盘失败不吞数据（D84/e）；坏数据不落缓存（D85） */
 async function persistAndReturn<T>(
   name: string,
   buildId: string | null,
   envelope: { buildId: string; data: T }
-): Promise<T> {
+): Promise<T | null> {
+  // 形状守卫：坏数据不写缓存、返回 null ⇒ loadWithCache 不触发 onData，UI 沿用旧值
+  if (!isPlausibleData(name, envelope.data)) return null;
   const targetKey =
     buildId && envelope.buildId === buildId
       ? `api:${name}:${buildId}`

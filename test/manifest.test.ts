@@ -133,4 +133,16 @@ describe("manifest 流程（api-contract §7 启动三步）", () => {
     expect(loaded?.buildId).toBe("b1");
     expect(currentBase()).toBe("https://www.baiwumm.com");
   });
+
+  it("形状守卫（D85 / S3）：manifest 结构不对 → ok:false，本地 manifest 不动", async () => {
+    mp.storage.set("manifest", JSON.stringify(mp.envelope(makeManifest("bOld"))));
+    // 200 但 data 缺 assetBase / site（结构坏）
+    mp.json(MANIFEST_URL, mp.envelope({ buildId: "bBad" }));
+
+    const res = await checkForUpdate();
+    expect(res).toEqual({ ok: false });
+    // cachedState 未被污染：loadLocalManifest 仍回 bOld
+    const local = await loadLocalManifest();
+    expect(local?.buildId).toBe("bOld");
+  });
 });

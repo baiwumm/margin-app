@@ -246,4 +246,28 @@ describe("缓存三态回归（loadWithCache 原语义不变）", () => {
     expect(await readCache("api:site:bNew")).toBeTruthy();
     expect(await readCache("api:site:bOld")).toBe(null);
   });
+
+  it("形状守卫（D85 / S3）：坏数据不落缓存、沿用旧值", async () => {
+    // 旧缓存先就位（UI 已渲染旧值）
+    mp.storage.set("api:site:b1", JSON.stringify(mp.envelope(sitePayload, "b1")));
+    // 网络返回结构坏的数据（site 缺 title，序列化错位 / 错端点的形态）
+    mp.json(SITE_URL, mp.envelope({ wrong: "shape" }, "b1"));
+
+    const seen: SitePayload[] = [];
+    getSite("b1", d => seen.push(d));
+    await flush();
+
+    // 只有缓存首渲的旧值（cache-first 语义不变）；坏数据不触发第二次 onData、不落缓存
+    expect(seen).toEqual([sitePayload]);
+    expect(await readCache("api:site:b1")).toBe(JSON.stringify(mp.envelope(sitePayload, "b1")));
+  });
+
+  it("形状守卫（D85 / S3）：数组端点收到非数组同样拦截", async () => {
+    mp.json(POSTS_URL, mp.envelope({ posts: "oops" }, "b1"));
+    const seen: PostMeta[][] = [];
+    getPostsIndex("b1", d => seen.push(d));
+    await flush();
+    expect(seen).toEqual([]);
+    expect(await readCache("api:posts-index:b1")).toBe(null);
+  });
 });

@@ -92,6 +92,16 @@ export async function checkForUpdate(): Promise<
     }
     const { envelope, etag: newEtag } = result;
     const manifest = envelope.data;
+    // 形状守卫（D85 / S3）：结构不对按失败处理（ok: false），cachedState 与
+    // KEY_MANIFEST 都不动，端上沿用旧 manifest（软降级口径 D24 不变）
+    if (
+      !manifest ||
+      typeof manifest.buildId !== "string" ||
+      typeof manifest.assetBase !== "string" ||
+      typeof manifest.site?.title !== "string"
+    ) {
+      return { ok: false };
+    }
     cachedState = { manifest, etag: newEtag };
     await writeCache(
       KEY_MANIFEST,
