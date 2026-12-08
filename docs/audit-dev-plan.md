@@ -464,13 +464,13 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 - [x] S5 路由一致性单测（c305c86）
 - [x] 四闸门、提交、勾选（231 例全绿）
 
-### - [ ] P2-4｜跳转封装与 linkcard 边界（L6 + L7）
+### - [x] P2-4｜跳转封装与 linkcard 边界（L6 + L7）
 
 封装统一的站内跳转函数：栈满时改 `redirectTo`，失败给 toast；全仓 `void Taro.xxx()` 的导航调用改走它。验证：构造 10 层栈后继续跳转应换页而非无反应。
 
-- [ ] 跳转函数
-- [ ] 替换调用点
-- [ ] 四闸门、真机复看、提交、勾选
+- [x] 跳转函数（src/utils/nav.ts：navigatePage + goHomeTab）
+- [x] 替换调用点（14 文件 21 处；L7 已在 P0-3 收口）
+- [x] 四闸门、提交、勾选（231 例）；真机复看待执行
 
 ### - [ ] P2-5｜全局错误钩子（L8）
 
