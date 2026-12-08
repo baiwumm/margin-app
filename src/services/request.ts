@@ -64,6 +64,9 @@ function utf8Bytes(s: string): number {
   return bytes;
 }
 
+/** UTF-8 字节数（cache 层 LRU 预算同口径，D84/d：中文约 3 倍于码元数） */
+export { utf8Bytes };
+
 export function isKnownSchema(v: number): boolean {
   return KNOWN_SCHEMA_VERSIONS.includes(v);
 }

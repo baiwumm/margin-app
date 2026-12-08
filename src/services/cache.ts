@@ -8,6 +8,7 @@
  *   （83 篇量级；正文条目实际 ≤100）
  */
 import { platform } from "./platform";
+import { utf8Bytes } from "./request";
 
 export const KEY_MANIFEST = "manifest";
 export const KEY_PREFS = "prefs";
@@ -64,17 +65,17 @@ export async function readCache(key: string): Promise<string | null> {
   const mem = memoryCache.get(key);
   if (mem !== undefined) {
     // 命中内存同样刷新 LRU 时间戳（fire-and-forget）
-    if (isEvictable(key)) void touchLru(key, mem.length);
+    if (isEvictable(key)) void touchLru(key, utf8Bytes(mem));
     return mem;
   }
   const raw = await platform().getStorage(key);
   if (raw === null) return null;
-  if (isEvictable(key)) await touchLru(key, raw.length);
+  if (isEvictable(key)) await touchLru(key, utf8Bytes(raw));
   return raw;
 }
 
 export async function writeCache(key: string, value: string): Promise<void> {
-  const bytes = value.length;
+  const bytes = utf8Bytes(value);
   memoryCache.set(key, value);
   if (isProtectedKey(key)) {
     await platform().setStorage(key, value);
@@ -102,6 +103,23 @@ export async function removeCache(key: string): Promise<void> {
   await platform().removeStorage(key).catch(() => {});
 }
 
+/* ── LRU 写入串行化（D84/d / L1）──────────────────────────────────── */
+
+/**
+ * touchLru / removeLru / evictByBudget 都是「读 meta → 改 → 写回」，并发写会互相
+ * 覆盖（丢的那条成为孤儿键，不计入预算）。模块级 Promise 队列串行所有 meta 修改；
+ * 回调内部不再 enqueue，无重入风险。
+ */
+let lruQueue: Promise<void> = Promise.resolve();
+function enqueueLru<T>(fn: () => Promise<T>): Promise<T> {
+  const next = lruQueue.then(fn, fn);
+  lruQueue = next.then(
+    () => undefined,
+    () => undefined
+  );
+  return next;
+}
+
 /* ── LRU ──────────────────────────────────────────────────────────── */
 
 async function loadLru(): Promise<LruMeta> {
@@ -119,39 +137,46 @@ async function saveLru(meta: LruMeta): Promise<void> {
 }
 
 async function touchLru(key: string, bytes: number): Promise<void> {
-  const meta = await loadLru();
-  meta[key] = { bytes, at: ++lruTick };
-  await saveLru(meta);
+  await enqueueLru(async () => {
+    const meta = await loadLru();
+    meta[key] = { bytes, at: ++lruTick };
+    await saveLru(meta);
+  });
 }
 
 async function removeLru(key: string): Promise<void> {
-  const meta = await loadLru();
-  if (meta[key] !== undefined) {
-    delete meta[key];
-    await saveLru(meta);
-  }
+  await enqueueLru(async () => {
+    const meta = await loadLru();
+    if (meta[key] !== undefined) {
+      delete meta[key];
+      await saveLru(meta);
+    }
+  });
 }
 
 /** 淘汰最旧条目直到 body 缓存总量 ≤ budget（返回被淘汰的键，测试用） */
-export async function evictByBudget(
+export function evictByBudget(
   budget: number = BODY_CACHE_BUDGET_BYTES
 ): Promise<string[]> {
-  const meta = await loadLru();
-  const entries = Object.entries(meta).filter(([k]) => isEvictable(k));
-  let total = entries.reduce((acc, [, v]) => acc + v.bytes, 0);
-  if (total <= budget) return [];
-  const evicted: string[] = [];
-  entries.sort((a, b) => a[1].at - b[1].at);
-  for (const [key] of entries) {
-    if (total <= budget) break;
-    total -= meta[key].bytes;
-    delete meta[key];
-    memoryCache.delete(key);
-    await platform().removeStorage(key).catch(() => {});
-    evicted.push(key);
-  }
-  await saveLru(meta);
-  return evicted;
+  // 与 touch/remove 同队列串行：淘汰期间的并发 touch 不再覆盖 meta（D84/d）
+  return enqueueLru(async () => {
+    const meta = await loadLru();
+    const entries = Object.entries(meta).filter(([k]) => isEvictable(k));
+    let total = entries.reduce((acc, [, v]) => acc + v.bytes, 0);
+    if (total <= budget) return [];
+    const evicted: string[] = [];
+    entries.sort((a, b) => a[1].at - b[1].at);
+    for (const [key] of entries) {
+      if (total <= budget) break;
+      total -= meta[key].bytes;
+      delete meta[key];
+      memoryCache.delete(key);
+      await platform().removeStorage(key).catch(() => {});
+      evicted.push(key);
+    }
+    await saveLru(meta);
+    return evicted;
+  });
 }
 
 /* ── 水位守卫（读 getStorageInfo，不写死配额）─────────────────────── */

@@ -113,4 +113,21 @@ describe("cache buildId 失效清理", () => {
     expect(mp.storage.get("prefs")).toBe("p");
     expect(mp.storage.get("prefs:schema")).toBe("s");
   });
+
+  it("并发写 N 键：LRU 元数据条目 = N，无孤儿键（D84/d / L1）", async () => {
+    // 触发并发：N 个 writeCache 同时发起，touchLru 经队列串行
+    const N = 20;
+    await Promise.all(
+      Array.from({ length: N }, (_, i) =>
+        writeCache(keyOf("post-" + i, "b1"), "v".repeat(10))
+      )
+    );
+    const lru = JSON.parse((await readCache("api:lru")) ?? "{}");
+    const entries = Object.keys(lru).filter(k => k.startsWith("api:post-"));
+    expect(entries).toHaveLength(N);
+    // 字节口径 = utf8Bytes（D84/d）：中文 10 字符 ≈ 30 字节而非 10
+    await writeCache(keyOf("中文", "b1"), "中".repeat(10));
+    const lru2 = JSON.parse((await readCache("api:lru")) ?? "{}");
+    expect(lru2[keyOf("中文", "b1")].bytes).toBe(30);
+  });
 });
