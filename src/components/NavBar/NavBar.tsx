@@ -93,6 +93,7 @@ export default function NavBar({ alpha = 0 }: NavBarProps) {
             <View
               className='nav-action'
               hoverClass='row-press'
+              aria-label='搜索'
               onClick={onSearch}
             >
               <Image
@@ -103,6 +104,7 @@ export default function NavBar({ alpha = 0 }: NavBarProps) {
             <View
               className='nav-action'
               hoverClass='row-press'
+              aria-label={dark ? "切换到浅色主题" : "切换到深色主题"}
               onClick={onToggleTheme}
             >
               <Image

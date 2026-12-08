@@ -237,6 +237,7 @@ export default function PostDetailPage() {
             className={`sub-nav-action ${faved ? "sub-nav-action-on" : ""}`}
             hoverClass='row-press'
             hoverStayTime={80}
+            aria-label={faved ? "取消收藏" : "收藏"}
             onClick={() => {
               if (!slug) return;
               const on = toggleFavorite(slug);

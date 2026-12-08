@@ -45,11 +45,11 @@ import userNormalDark from "../assets/tabbar/user-normal-dark.png";
 import userActiveDark from "../assets/tabbar/user-active-dark.png";
 
 const TABS = [
-  { path: "/pages/home/index", normal: homeNormal, active: homeActive, normalDark: homeNormalDark, activeDark: homeActiveDark },
-  { path: "/pages/tags/index", normal: tagNormal, active: tagActive, normalDark: tagNormalDark, activeDark: tagActiveDark },
-  { path: "/pages/gallery/index", normal: galleryNormal, active: galleryActive, normalDark: galleryNormalDark, activeDark: galleryActiveDark },
-  { path: "/pages/moment/index", normal: momentNormal, active: momentActive, normalDark: momentNormalDark, activeDark: momentActiveDark },
-  { path: "/pages/mine/index", normal: userNormal, active: userActive, normalDark: userNormalDark, activeDark: userActiveDark },
+  { path: "/pages/home/index", label: "首页", normal: homeNormal, active: homeActive, normalDark: homeNormalDark, activeDark: homeActiveDark },
+  { path: "/pages/tags/index", label: "标签", normal: tagNormal, active: tagActive, normalDark: tagNormalDark, activeDark: tagActiveDark },
+  { path: "/pages/gallery/index", label: "图库", normal: galleryNormal, active: galleryActive, normalDark: galleryNormalDark, activeDark: galleryActiveDark },
+  { path: "/pages/moment/index", label: "瞬间", normal: momentNormal, active: momentActive, normalDark: momentNormalDark, activeDark: momentActiveDark },
+  { path: "/pages/mine/index", label: "我的", normal: userNormal, active: userActive, normalDark: userNormalDark, activeDark: userActiveDark },
 ];
 
 /** margin 令牌内联值（light/dark）：surface 底 + 发丝线（border 20%），
@@ -99,6 +99,7 @@ export default function CustomTabBar() {
               className='tabbar-item'
               hoverClass='tabbar-press'
               hoverStayTime={80}
+              aria-label={tab.label}
               onClick={() => switchTo(idx)}
             >
               <View
