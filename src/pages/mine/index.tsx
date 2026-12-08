@@ -73,7 +73,7 @@ export default function Mine() {
   useDidShow(() => setSelectedTab(4));
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const site = useSiteData(buildId);
+  const { data: site } = useSiteData(buildId);
   const [stats, setStats] = useState<Stats | null>(null);
   const [accent, setAccentState] = useState<AccentKey>(getAccent());
   // 导航滚动渐显（0.05 档量化，控制重渲染频率）

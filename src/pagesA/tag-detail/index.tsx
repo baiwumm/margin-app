@@ -27,7 +27,7 @@ export default function TagDetailPage() {
   const tag = params.tag ?? "";
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const posts = usePostsIndex(buildId);
+  const { data: posts, failed, retry } = usePostsIndex(buildId);
   const [alpha, setAlpha] = useState(0);
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));
 
@@ -63,7 +63,20 @@ export default function TagDetailPage() {
           ) : null}
         </View>
 
-        {posts === null ? (
+        {posts === null && failed ? (
+          <View className='empty'>
+            <Text className='empty-title'>内容没能加载出来</Text>
+            <Text className='empty-desc'>网络不通或数据还没同步，可以重试一下。</Text>
+            <View
+              className='empty-retry'
+              hoverClass='row-press'
+              hoverStayTime={80}
+              onClick={retry}
+            >
+              重试
+            </View>
+          </View>
+        ) : posts === null ? (
           <Text className='tag-loading'>加载中…</Text>
         ) : (
           <>

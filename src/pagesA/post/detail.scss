@@ -9,16 +9,6 @@
   font-size: var(--fs-sm);
   color: var(--c-fg-45);
 }
-.detail-retry {
-  margin-top: var(--sp-3);
-  padding: 12rpx 40rpx;
-  border: 1rpx solid var(--c-accent-30);
-  border-radius: var(--r-full);
-  background-color: var(--c-accent-8);
-  font-size: var(--fs-sm);
-  color: var(--c-accent);
-}
-
 /* 阅读模式（D7：margin 的 r 键转偏好开关）。隐藏项对齐 margin ReadMode.astro:534-547
  * 的 html[data-read-mode] 清单——装饰层 / 上下篇 /（步 6 的 TOC 与进度条也归这里撤）
  * 只留正文；.post-header 下移 2.5rem 同 margin「标题别贴着顶」那条。

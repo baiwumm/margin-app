@@ -42,10 +42,12 @@ export default function Home() {
     // 步 7：检索第一层后台预热（不在 Promise.all 里——46.3KB 慢网也不得拖首屏取数）
     void warmSearchTitles();
   }, []);
-  const { manifest, loading } = useManifest();
+  const { manifest, loading, retry: retryManifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const site = useSiteData(buildId);
-  const posts = usePostsIndex(buildId);
+  const siteState = useSiteData(buildId);
+  const postsState = usePostsIndex(buildId);
+  const site = siteState.data;
+  const posts = postsState.data;
   // 导航滚动渐显（0.05 档量化，控制重渲染频率）
   const [alpha, setAlpha] = useState(0);
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));
@@ -73,6 +75,34 @@ export default function Home() {
 
   if (loading && !site) {
     return <View className={`page page-bg ${rootCls}`} />;
+  }
+
+  // 失败态（M3 / P1-1）：manifest 与集合层都超时未到 → 空壳给出口（重试拉起全链）
+  if (!loading && !site && siteState.failed) {
+    return (
+      <View className={`page page-bg ${rootCls}`}>
+        <PageBackdrop />
+        <NavBar alpha={alpha} />
+        <View className='page-body home'>
+          <View className='empty'>
+            <Text className='empty-title'>首页没能加载出来</Text>
+            <Text className='empty-desc'>网络不通或数据还没同步，可以重试一下。</Text>
+            <View
+              className='empty-retry'
+              hoverClass='row-press'
+              hoverStayTime={80}
+              onClick={() => {
+                retryManifest();
+                siteState.retry();
+                postsState.retry();
+              }}
+            >
+              重试
+            </View>
+          </View>
+        </View>
+      </View>
+    );
   }
 
   return (
@@ -139,7 +169,20 @@ export default function Home() {
               </View>
             ))}
           </View>
-          {recent.length === 0 && posts ? (
+          {postsState.failed && !posts ? (
+            <View className='empty'>
+              <Text className='empty-title'>文章列表没能加载出来</Text>
+              <Text className='empty-desc'>网络不通或数据还没同步，可以重试一下。</Text>
+              <View
+                className='empty-retry'
+                hoverClass='row-press'
+                hoverStayTime={80}
+                onClick={postsState.retry}
+              >
+                重试
+              </View>
+            </View>
+          ) : recent.length === 0 && posts ? (
             <View className='empty'>
               <Text className='empty-title'>这里还什么都没有</Text>
               <Text className='empty-desc'>文章正在路上，敬请期待。</Text>

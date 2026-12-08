@@ -27,7 +27,7 @@ export default function ArchivePage() {
   const rootCls = useRootClass();
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const posts = usePostsIndex(buildId);
+  const { data: posts, failed, retry } = usePostsIndex(buildId);
   const [alpha, setAlpha] = useState(0);
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));
 
@@ -43,7 +43,20 @@ export default function ArchivePage() {
       <PageBackdrop />
       <SubNavBar title='归档' alpha={alpha} />
       <View className='page-body archive'>
-        {posts === null ? (
+        {posts === null && failed ? (
+          <View className='empty'>
+            <Text className='empty-title'>归档没能加载出来</Text>
+            <Text className='empty-desc'>网络不通或数据还没同步，可以重试一下。</Text>
+            <View
+              className='empty-retry'
+              hoverClass='row-press'
+              hoverStayTime={80}
+              onClick={retry}
+            >
+              重试
+            </View>
+          </View>
+        ) : posts === null ? (
           <Text className='archive-loading'>加载中…</Text>
         ) : (
           <>

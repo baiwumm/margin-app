@@ -24,14 +24,28 @@ export default function FriendsPage() {
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
   const [groups, setGroups] = useState<FriendGroupPayload[] | null>(null);
+  // 失败态（M3 / P1-1）：getFriends 吞错误，超时仍无数据判失败；重试 = 重新拉取
+  const [failed, setFailed] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [alpha, setAlpha] = useState(0);
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));
 
   useEffect(() => {
-    if (!buildId) return;
-    // 既有 service 回调模式（同 getMoments/getGalleryDetail），不新增 hook
-    getFriends(buildId, setGroups);
-  }, [buildId]);
+    let got = false;
+    setFailed(false);
+    if (buildId) {
+      // 既有 service 回调模式（同 getMoments/getGalleryDetail），不新增 hook；
+      // 回调到达才置 got，超时仍无数据判失败（同集合层口径）
+      getFriends(buildId, d => {
+        got = true;
+        setGroups(d);
+      });
+    }
+    const timer = setTimeout(() => {
+      if (!got) setFailed(true);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [buildId, reloadKey]);
 
   const total = useMemo(
     () => (groups ?? []).reduce((s, g) => s + g.items.length, 0),
@@ -51,7 +65,20 @@ export default function FriendsPage() {
       <PageBackdrop />
       <SubNavBar title='友链' alpha={alpha} />
       <View className='page-body friends'>
-        {groups === null ? (
+        {groups === null && failed ? (
+          <View className='empty'>
+            <Text className='empty-title'>友链没能加载出来</Text>
+            <Text className='empty-desc'>网络不通或数据还没同步，可以重试一下。</Text>
+            <View
+              className='empty-retry'
+              hoverClass='row-press'
+              hoverStayTime={80}
+              onClick={() => setReloadKey(k => k + 1)}
+            >
+              重试
+            </View>
+          </View>
+        ) : groups === null ? (
           <Text className='friends-loading'>加载中…</Text>
         ) : (
           <>

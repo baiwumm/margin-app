@@ -30,7 +30,7 @@ export default function Gallery() {
   useDidShow(() => setSelectedTab(2));
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const galleries = useGalleriesIndex(buildId);
+  const { data: galleries, failed, retry } = useGalleriesIndex(buildId);
   const [filter, setFilter] = useState<string>("all");
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
   // 导航滚动渐显（0.05 档量化，控制重渲染频率）
@@ -79,7 +79,7 @@ export default function Gallery() {
           title='画廊'
           desc='图片合集，记录瞬间与项目。'
           badges={[
-            `${galleries?.length ?? 0} 个画廊`,
+            ...(galleries ? [`${galleries.length} 个画廊`] : []),
             ...(totalPhotos > 0 ? [`${totalPhotos} 张图片`] : []),
           ]}
         >
@@ -172,7 +172,20 @@ export default function Gallery() {
           </View>
         )}
 
-        {galleries && galleries.length === 0 ? (
+        {failed && !galleries ? (
+          <View className='empty'>
+            <Text className='empty-title'>画廊没能加载出来</Text>
+            <Text className='empty-desc'>网络不通或数据还没同步，可以重试一下。</Text>
+            <View
+              className='empty-retry'
+              hoverClass='row-press'
+              hoverStayTime={80}
+              onClick={retry}
+            >
+              重试
+            </View>
+          </View>
+        ) : galleries && galleries.length === 0 ? (
           <View className='empty'>
             <Text className='empty-title'>这里还什么都没有</Text>
             <Text className='empty-desc'>画廊正在路上，敬请期待。</Text>

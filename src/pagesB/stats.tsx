@@ -64,6 +64,19 @@ function formatWords(n: number): string {
   return n >= 10000 ? `${(n / 10000).toFixed(1)}w` : String(n);
 }
 
+/** 分区失败态（M3 / P1-1）：复用全局 .empty / .empty-retry，不新造样式 */
+function StatsRetry({ onRetry }: { onRetry: () => void }) {
+  return (
+    <View className='empty'>
+      <Text className='empty-title'>这一区没能加载出来</Text>
+      <Text className='empty-desc'>网络不通或数据还没同步，可以重试一下。</Text>
+      <View className='empty-retry' hoverClass='row-press' hoverStayTime={80} onClick={onRetry}>
+        重试
+      </View>
+    </View>
+  );
+}
+
 export default function Stats() {
   const rootCls = useRootClass();
   const theme = useTheme();
@@ -71,8 +84,8 @@ export default function Stats() {
   useEffect(() => subscribeAccent(setAccentState), []);
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const posts = usePostsIndex(buildId);
-  const tags = useTags(buildId);
+  const { data: posts, failed: postsFailed, retry: retryPosts } = usePostsIndex(buildId);
+  const { data: tags, failed: tagsFailed, retry: retryTags } = useTags(buildId);
   const [stats, setStats] = useState<Stats | null>(null);
   const [win, setWin] = useState<WinKey>("1y");
   const [anchor, setAnchor] = useState("");
@@ -171,7 +184,9 @@ export default function Stats() {
             </Text>
           ))}
         </View>
-        {stats === null ? (
+        {stats === null && postsFailed ? (
+          <StatsRetry onRetry={retryPosts} />
+        ) : stats === null ? (
           <Text className='stats-loading'>加载中…</Text>
         ) : heat.cols.length === 0 ? (
           <View className='empty'>
@@ -258,7 +273,9 @@ export default function Stats() {
 
         {/* ③ 发文节奏（按年 12 月柱） */}
         <SectionTitle title='发文节奏' />
-        {posts === null ? (
+        {posts === null && postsFailed ? (
+          <StatsRetry onRetry={retryPosts} />
+        ) : posts === null ? (
           <Text className='stats-loading'>加载中…</Text>
         ) : (
           <View className='rhythm-card'>
@@ -297,7 +314,9 @@ export default function Stats() {
 
         {/* ④ 标签 Top 10 */}
         <SectionTitle title='标签 Top 10' />
-        {tags === null ? (
+        {tags === null && tagsFailed ? (
+          <StatsRetry onRetry={retryTags} />
+        ) : tags === null ? (
           <Text className='stats-loading'>加载中…</Text>
         ) : (
           <View className='tag-rank'>
@@ -322,7 +341,9 @@ export default function Stats() {
 
         {/* ⑤ 数字小结 */}
         <SectionTitle title='数字小结' />
-        {stats === null || posts === null ? (
+        {stats === null || (posts === null && postsFailed) ? (
+          <StatsRetry onRetry={retryPosts} />
+        ) : stats === null || posts === null ? (
           <Text className='stats-loading'>加载中…</Text>
         ) : (
           <View className='summary-card'>

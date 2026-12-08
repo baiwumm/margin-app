@@ -182,7 +182,7 @@ export default function About() {
   useEffect(() => subscribeAccent(setAccentState), []);
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const site = useSiteData(buildId);
+  const { data: site } = useSiteData(buildId);
   const [stats, setStats] = useState<Stats | null>(null);
   const [alpha, setAlpha] = useState(0);
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));

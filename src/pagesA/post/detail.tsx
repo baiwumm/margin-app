@@ -282,7 +282,7 @@ export default function PostDetailPage() {
             <Text className='empty-title'>这篇没能加载出来</Text>
             <Text className='empty-desc'>网络不通或正文还没同步，可以重试一下。</Text>
             <View
-              className='detail-retry'
+              className='empty-retry'
               hoverClass='row-press'
               hoverStayTime={80}
               onClick={() => setReloadKey(k => k + 1)}

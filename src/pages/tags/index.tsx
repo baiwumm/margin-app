@@ -24,7 +24,7 @@ export default function Tags() {
   // 同步 tabBar 选中态（组件内不可用页面级 hook）
   useDidShow(() => setSelectedTab(1));
   const { manifest } = useManifest();
-  const tags = useTags(manifest?.buildId ?? null);
+  const { data: tags, failed, retry } = useTags(manifest?.buildId ?? null);
   // 导航滚动渐显（0.05 档量化，控制重渲染频率）
   const [alpha, setAlpha] = useState(0);
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));
@@ -44,7 +44,7 @@ export default function Tags() {
           trail='ls -la'
           title='Tags'
           desc='浏览全部话题，每个标签都是一个内容宇宙。'
-          badges={[`${tags?.length ?? 0} 个标签`]}
+          badges={tags ? [`${tags.length} 个标签`] : []}
         />
         <View className='tag-grid'>
           {(tags ?? []).map((tag, i) => (
@@ -76,7 +76,20 @@ export default function Tags() {
             </View>
           ))}
         </View>
-        {tags && tags.length === 0 ? (
+        {failed && !tags ? (
+          <View className='empty'>
+            <Text className='empty-title'>标签没能加载出来</Text>
+            <Text className='empty-desc'>网络不通或数据还没同步，可以重试一下。</Text>
+            <View
+              className='empty-retry'
+              hoverClass='row-press'
+              hoverStayTime={80}
+              onClick={retry}
+            >
+              重试
+            </View>
+          </View>
+        ) : tags && tags.length === 0 ? (
           <View className='empty'>
             <Text className='empty-title'>这里还什么都没有</Text>
             <Text className='empty-desc'>标签正在路上，敬请期待。</Text>

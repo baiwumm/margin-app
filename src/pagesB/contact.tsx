@@ -24,7 +24,7 @@ export default function ContactPage() {
   const rootCls = useRootClass();
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const site = useSiteData(buildId);
+  const { data: site } = useSiteData(buildId);
   const [alpha, setAlpha] = useState(0);
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));
 

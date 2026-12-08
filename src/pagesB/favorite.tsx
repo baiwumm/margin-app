@@ -31,7 +31,7 @@ export default function FavoritePage() {
   const rootCls = useRootClass();
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const posts = usePostsIndex(buildId);
+  const { data: posts, failed, retry } = usePostsIndex(buildId);
   const [items, setItems] = useState<FavoriteItem[]>(getFavorites());
   const [hydrated, setHydrated] = useState(false);
   const [alpha, setAlpha] = useState(0);
@@ -75,7 +75,22 @@ export default function FavoritePage() {
       <PageBackdrop />
       <SubNavBar title='我的收藏' alpha={alpha} />
       <View className='page-body fav'>
-        {!hydrated || (items.length > 0 && posts === null) ? (
+        {!hydrated ? (
+          <Text className='fav-loading'>加载中…</Text>
+        ) : items.length > 0 && posts === null && failed ? (
+          <View className='empty'>
+            <Text className='empty-title'>收藏没能加载出来</Text>
+            <Text className='empty-desc'>文章列表没同步，可以重试一下。</Text>
+            <View
+              className='empty-retry'
+              hoverClass='row-press'
+              hoverStayTime={80}
+              onClick={retry}
+            >
+              重试
+            </View>
+          </View>
+        ) : items.length > 0 && posts === null ? (
           <Text className='fav-loading'>加载中…</Text>
         ) : items.length === 0 ? (
           <View className='empty'>

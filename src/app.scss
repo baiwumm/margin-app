@@ -164,6 +164,17 @@ page {
   color: var(--c-fg-mid);
 }
 
+/* 失败态重试按钮（M3 / P1-1）：原详情页 .detail-retry 原值提升为全局，各集合页复用 */
+.empty-retry {
+  margin-top: var(--sp-3);
+  padding: 12rpx 40rpx;
+  border: 1rpx solid var(--c-accent-30);
+  border-radius: var(--r-full);
+  background-color: var(--c-accent-8);
+  font-size: var(--fs-sm);
+  color: var(--c-accent);
+}
+
 /* ── accent 五色圆点（margin accent-dots：激活 = fg75 描边 + accent 辉光）
  * 「我的」页与偏好页两处消费，故放全局层。 ───────────────────────────── */
 .accent-dot {

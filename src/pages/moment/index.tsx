@@ -47,6 +47,9 @@ export default function MomentPage() {
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
   const [moments, setMoments] = useState<Moment[] | null>(null);
+  // 失败态（M3 / P1-1）：getMoments 吞错误，超时仍无数据判失败；重试 = 重新拉取
+  const [momentsFailed, setMomentsFailed] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [month, setMonth] = useState<string>("");
   const [winStart, setWinStart] = useState<string>("");
   // 导航滚动渐显（0.05 档量化，控制重渲染频率）
@@ -54,17 +57,25 @@ export default function MomentPage() {
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));
 
   useEffect(() => {
-    if (!buildId) return;
-    getMoments(buildId, list => {
-      if (list && list.length > 0) {
-        setMoments(list);
-        // 默认选中最近有数据的月份，窗口对齐到所在半年
-        const first = monthKey(list[0].pubDatetime);
-        setMonth(first);
-        setWinStart(windowStartFor(first));
-      }
-    });
-  }, [buildId]);
+    let got = false;
+    setMomentsFailed(false);
+    if (buildId) {
+      getMoments(buildId, list => {
+        got = true;
+        if (list && list.length > 0) {
+          setMoments(list);
+          // 默认选中最近有数据的月份，窗口对齐到所在半年
+          const first = monthKey(list[0].pubDatetime);
+          setMonth(first);
+          setWinStart(windowStartFor(first));
+        }
+      });
+    }
+    const timer = setTimeout(() => {
+      if (!got) setMomentsFailed(true);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [buildId, reloadKey]);
 
   /** 数据边界与窗口月份：逻辑挪进 utils/momentMonths（那边单测覆盖跨年窗口与钳制边界） */
   const bounds = useMemo(
@@ -178,7 +189,20 @@ export default function MomentPage() {
               ) : null}
             </View>
           ))}
-          {moments && visible.length === 0 ? (
+          {momentsFailed && !moments ? (
+            <View className='empty'>
+              <Text className='empty-title'>瞬间没能加载出来</Text>
+              <Text className='empty-desc'>网络不通或数据还没同步，可以重试一下。</Text>
+              <View
+                className='empty-retry'
+                hoverClass='row-press'
+                hoverStayTime={80}
+                onClick={() => setReloadKey(k => k + 1)}
+              >
+                重试
+              </View>
+            </View>
+          ) : moments && visible.length === 0 ? (
             <View className='empty'>
               <Text className='empty-title'>这个月还没有动态</Text>
               <Text className='empty-desc'>换个月份看看，或敬请期待新动态。</Text>

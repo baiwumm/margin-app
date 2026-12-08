@@ -31,7 +31,7 @@ export default function HistoryPage() {
   const rootCls = useRootClass();
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const posts = usePostsIndex(buildId);
+  const { data: posts, failed, retry } = usePostsIndex(buildId);
   const [items, setItems] = useState<ReadHistoryItem[]>(getReadHistory());
   const [ready, setReady] = useState(false);
   const [alpha, setAlpha] = useState(0);
@@ -71,7 +71,22 @@ export default function HistoryPage() {
       <PageBackdrop />
       <SubNavBar title='阅读记录' alpha={alpha} />
       <View className='page-body hist'>
-        {!ready || (items.length > 0 && posts === null) ? (
+        {!ready ? (
+          <Text className='hist-loading'>加载中…</Text>
+        ) : items.length > 0 && posts === null && failed ? (
+          <View className='empty'>
+            <Text className='empty-title'>阅读记录没能加载出来</Text>
+            <Text className='empty-desc'>文章列表没同步，可以重试一下。</Text>
+            <View
+              className='empty-retry'
+              hoverClass='row-press'
+              hoverStayTime={80}
+              onClick={retry}
+            >
+              重试
+            </View>
+          </View>
+        ) : items.length > 0 && posts === null ? (
           <Text className='hist-loading'>加载中…</Text>
         ) : visible.length === 0 ? (
           <View className='empty'>

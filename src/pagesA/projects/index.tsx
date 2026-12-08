@@ -27,14 +27,28 @@ export default function ProjectsPage() {
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
   const [projects, setProjects] = useState<ProjectPayload[] | null>(null);
+  // 失败态（M3 / P1-1）：getProjects 吞错误，超时仍无数据判失败；重试 = 重新拉取
+  const [failed, setFailed] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [alpha, setAlpha] = useState(0);
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));
 
   useEffect(() => {
-    if (!buildId) return;
-    // 既有 service 回调模式（同 getMoments/getGalleryDetail），不新增 hook
-    getProjects(buildId, setProjects);
-  }, [buildId]);
+    let got = false;
+    setFailed(false);
+    if (buildId) {
+      // 既有 service 回调模式（同 getMoments/getGalleryDetail），不新增 hook；
+      // 回调到达才置 got，超时仍无数据判失败（同集合层口径）
+      getProjects(buildId, d => {
+        got = true;
+        setProjects(d);
+      });
+    }
+    const timer = setTimeout(() => {
+      if (!got) setFailed(true);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [buildId, reloadKey]);
 
   /** hero 徽章（D66：站点新口径 = 全账号 Stars + 加入 GitHub 时长；旧数据自动回退合计口径） */
   const badges = useMemo(
@@ -52,7 +66,20 @@ export default function ProjectsPage() {
       <PageBackdrop />
       <SubNavBar title='项目' alpha={alpha} />
       <View className='page-body projects'>
-        {projects === null ? (
+        {projects === null && failed ? (
+          <View className='empty'>
+            <Text className='empty-title'>项目没能加载出来</Text>
+            <Text className='empty-desc'>网络不通或数据还没同步，可以重试一下。</Text>
+            <View
+              className='empty-retry'
+              hoverClass='row-press'
+              hoverStayTime={80}
+              onClick={() => setReloadKey(k => k + 1)}
+            >
+              重试
+            </View>
+          </View>
+        ) : projects === null ? (
           <Text className='projects-loading'>加载中…</Text>
         ) : (
           <>

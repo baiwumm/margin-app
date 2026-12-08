@@ -14,6 +14,7 @@ export function useManifest() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [loading, setLoading] = useState(true);
   const [cacheHit, setCacheHit] = useState<boolean | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   const bootstrap = useCallback(async () => {
     try {
@@ -42,8 +43,8 @@ export function useManifest() {
   }, []);
 
   useEffect(() => {
-    void bootstrap();
-  }, [bootstrap]);
+    bootstrap().catch(() => {});
+  }, [bootstrap, reloadKey]);
 
-  return { manifest, loading, cacheHit };
+  return { manifest, loading, cacheHit, retry: () => setReloadKey(k => k + 1) };
 }

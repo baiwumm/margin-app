@@ -40,7 +40,7 @@ export default function SearchPage() {
   const rootCls = useRootClass();
   const { manifest } = useManifest();
   const buildId = manifest?.buildId ?? null;
-  const posts = usePostsIndex(buildId);
+  const { data: posts, failed, retry } = usePostsIndex(buildId);
   const [query, setQuery] = useState("");
   const [titles, setTitles] = useState<SearchTitlesPayload | null>(null);
   const [terms, setTerms] = useState<SearchTermsPayload["terms"] | null>(null);
@@ -173,9 +173,22 @@ export default function SearchPage() {
             <Text className='empty-title'>没有找到与「{norm}」相关的内容</Text>
             <Text className='empty-desc'>换个更短的关键词试试？</Text>
           </View>
-        ) : (
+        ) : failed && posts === null ? (
+          /* 集合层失败态（M3 / P1-1）：posts index 超时未到；检索可先用 titles 层，不阻塞输入 */
+          <View className='empty'>
+            <Text className='empty-title'>文章索引没能加载出来</Text>
+            <Text className='empty-desc'>可以先用标题检索，或稍后重试全文数据。</Text>
+            <View
+              className='empty-retry'
+              hoverClass='row-press'
+              hoverStayTime={80}
+              onClick={retry}
+            >
+              重试
+            </View>
+          </View>
+        ) : titles !== null ? (
           /* 结果列表（含加载中：titles 未到先不出列表） */
-          titles !== null ? (
             <View className='search-results'>
               <View className='search-meta'>
                 <Text className='search-meta-text'>
@@ -226,9 +239,8 @@ export default function SearchPage() {
                 })}
               </View>
             </View>
-          ) : (
-            <Text className='search-loading'>加载中…</Text>
-          )
+        ) : (
+          <Text className='search-loading'>加载中…</Text>
         )}
       </View>
     </View>
