@@ -1,0 +1,22 @@
+# 依赖治理（P2-2 / S1，对齐 margin P1-09）
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      # minor + patch 一组：低风险升级合并为一个 PR，major 仍单开
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    open-pull-requests-limit: 5
+    ignore:
+      # Taro 4.3 与 vitest 3 升级另立单元（audit P1-8 口径），不让 Dependabot 自动跳
+      - dependency-name: "@tarojs/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: vitest
+        update-types: ["version-update:semver-major"]

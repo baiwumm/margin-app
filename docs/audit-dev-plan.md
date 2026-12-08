@@ -445,15 +445,15 @@ Taro 4.3 与 vitest 的升级**不在本项内**，另立单元并带全量回�
 - [x] 负向用例（注入未声明页面 + process. + @supports，3 项全抓，恢复后 0）
 - [x] 提交、勾选（巡检脚本自身无门禁面，四闸门不涉及）
 
-### - [ ] P2-2｜治理对齐（S1）
+### - [x] P2-2｜治理对齐（S1）
 
 Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minutes` 与 `concurrency`；增加 `pnpm audit` 步骤（先告警不阻断，观察一个周期再决定阈值）；补 `SECURITY.md`。分支保护**暂不做**——`release.yml` 目前用 `GITHUB_TOKEN` 推送发版提交，要先换 PAT（margin 侧已改用 `RELEASE_TOKEN`）。
 
-- [ ] Dependabot
-- [ ] `ci.yml` 超时与并发
-- [ ] audit 步骤
-- [ ] `SECURITY.md`
-- [ ] 提交、勾选
+- [x] Dependabot（周更 + minor/patch 分组 + 7 天 cooldown；Taro major 与 vitest major 排除）
+- [x] `ci.yml` 超时（20min）与并发（同分支取消旧 run）
+- [x] audit 步骤（continue-on-error 先告警）
+- [x] `SECURITY.md`
+- [x] 提交、勾选
 
 ### - [ ] P2-3｜测试补齐（S3 + S4 + S5）
 
