@@ -26,9 +26,27 @@ import {
   readCache,
   writeCache,
   getWaterLevel,
+  removeCache,
 } from "../cache";
 import { getJson } from "../request";
+import { platform } from "../platform";
 import { currentBase } from "./manifest";
+
+/**
+ * 驱逐时序（D84/a）：新键写成功后按端点清理旧 buildId 键。
+ * 直接扫描 storage（与 evictStaleBuildIds 同判定，但只删本端点），避免部署沿
+ * 30 秒内断网时「新键空、旧键删」的空白窗口；每端点独立清理 ⇒ 部署后首个
+ * 到达的端点先换新，其余端点继续用旧键服务直到各自到达。
+ */
+async function evictStaleKeysFor(name: string, currentBuildId: string): Promise<void> {
+  const info = await platform().getStorageInfo();
+  const prefix = `api:${name}:`;
+  for (const key of info.keys) {
+    if (!key.startsWith(prefix)) continue;
+    if (key === `${prefix}${currentBuildId}`) continue;
+    await removeCache(key);
+  }
+}
 
 /** 首屏两端点（warmFirstScreen 用；URL 与 buildId 无关 ⇒ 可与 manifest 并发） */
 const SITE_PATH = "/api/v1/site.json";
@@ -46,15 +64,15 @@ async function fetchAndCache<T>(
       return cached ? (JSON.parse(cached) as { data: T }).data : null;
     }
     const { envelope } = result;
-    if (buildId && envelope.buildId === buildId) {
-      await writeCache(`api:${name}:${buildId}`, JSON.stringify(envelope));
-    } else {
-      // buildId 未落定（首屏预热）或已变（manifest 稍后清旧）：直接写信封自带的 buildId
-      await writeCache(
-        `api:${name}:${envelope.buildId}`,
-        JSON.stringify(envelope)
-      );
-    }
+    const targetKey =
+      buildId && envelope.buildId === buildId
+        ? `api:${name}:${buildId}`
+        : // buildId 未落定（首屏预热）或已变（manifest 稍后清旧）：写信封自带的 buildId
+          `api:${name}:${envelope.buildId}`;
+    await writeCache(targetKey, JSON.stringify(envelope));
+    // 驱逐时序（D84/a）：新键写成功后再删旧 buildId 的同名端点键——部署沿内
+    // 断网时旧键仍在，页面照常；每端点独立清理，先到达者先换新
+    await evictStaleKeysFor(name, envelope.buildId);
     return envelope.data;
   } catch {
     return null; // 失败模式好：最坏读旧缓存（调用方已先给缓存）

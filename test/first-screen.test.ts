@@ -162,7 +162,7 @@ describe("缓存三态回归（loadWithCache 原语义不变）", () => {
     expect(mp.requestLog.filter(u => u === SITE_URL)).toHaveLength(1);
   });
 
-  it("buildId 变更驱逐：旧键清、新键写、订阅从新键渲染", async () => {
+  it("buildId 变更驱逐：新键写成功后同名旧键才清（D84/a）", async () => {
     mp.storage.set(
       "manifest",
       JSON.stringify(mp.envelope(makeManifest("bOld")))
@@ -176,7 +176,8 @@ describe("缓存三态回归（loadWithCache 原语义不变）", () => {
 
     const res = await checkForUpdate();
     expect(res).toMatchObject({ ok: true, changed: true, buildId: "bNew" });
-    expect(await readCache("api:site:bOld")).toBe(null); // 旧 buildId 键已清
+    // D84/a：manifest 步不删旧键——部署沿断网时旧键仍在服务
+    expect(await readCache("api:site:bOld")).toBeTruthy();
 
     const seen: SitePayload[] = [];
     getSite("bNew", d => seen.push(d));
@@ -184,5 +185,32 @@ describe("缓存三态回归（loadWithCache 原语义不变）", () => {
 
     expect(seen[seen.length - 1]).toEqual(sitePayload);
     expect(await readCache("api:site:bNew")).toBeTruthy();
+    // 新键写成功后，同名端点的旧键才被清理
+    expect(await readCache("api:site:bOld")).toBe(null);
+  });
+
+  it("驱逐期间断网：新键写失败旧键仍在（D84/a 部署沿保护）", async () => {
+    mp.storage.set(
+      "manifest",
+      JSON.stringify(mp.envelope(makeManifest("bOld")))
+    );
+    mp.storage.set(
+      "api:site:bOld",
+      JSON.stringify(mp.envelope(sitePayload, "bOld"))
+    );
+    mp.json(MANIFEST_URL, mp.envelope(makeManifest("bNew")), '"e2"');
+    // site 拉取失败（断网）
+    mp.route(SITE_URL, () => new Error("offline"));
+
+    const res = await checkForUpdate();
+    expect(res).toMatchObject({ ok: true, changed: true });
+
+    const seen: SitePayload[] = [];
+    getSite("bNew", d => seen.push(d));
+    await flush();
+
+    // 拉取失败 → 无新键；旧键必须原样保留（读旧缓存服务）
+    expect(await readCache("api:site:bOld")).toBeTruthy();
+    expect(seen).toEqual([]);
   });
 });

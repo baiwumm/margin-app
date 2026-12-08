@@ -10,7 +10,6 @@
 import type { ApiEnvelope, Manifest } from "@/types/api";
 import {
   KEY_MANIFEST,
-  evictStaleBuildIds,
   readCache,
   writeCache,
 } from "../cache";
@@ -70,12 +69,14 @@ export async function loadLocalManifest(): Promise<Manifest | null> {
  * 版本比对（启动第二步，后台调用）：
  * - 网络/HTTP 失败 → 返回 { ok: false }（继续用本地缓存，失败模式好）
  * - 304 → { ok: true, changed: false }
- * - 200 → 更新 manifest + ETag；buildId 变 → 清旧键 → { ok: true, changed: true }
+ * - 200 → 更新 manifest + ETag；buildId 变 → { ok: true, changed: true }
+ *   （旧键不再在此处删——驱逐时序改为「新键写成功后再删旧键」（D84/a），
+ *   由集合层 fetchAndCache 写入新键后按端点清理，避免部署沿 30 秒断网页面空白）
  */
 export async function checkForUpdate(): Promise<
   | { ok: false }
   | { ok: true; changed: false; buildId: string }
-  | { ok: true; changed: true; buildId: string; evicted: string[] }
+  | { ok: true; changed: true; buildId: string }
 > {
   const etag = cachedState?.etag ?? (await readCache(KEY_MANIFEST_ETAG)) ?? null;
   // prevBuildId 以「本地已存 manifest」为准（含未加载进内存的重启场景）
@@ -98,8 +99,7 @@ export async function checkForUpdate(): Promise<
     );
     if (newEtag) await writeCache(KEY_MANIFEST_ETAG, newEtag);
     if (prevBuildId && prevBuildId !== manifest.buildId) {
-      const evicted = await evictStaleBuildIds(manifest.buildId);
-      return { ok: true, changed: true, buildId: manifest.buildId, evicted };
+      return { ok: true, changed: true, buildId: manifest.buildId };
     }
     return { ok: true, changed: false, buildId: manifest.buildId };
   } catch {

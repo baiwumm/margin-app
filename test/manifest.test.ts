@@ -50,15 +50,15 @@ describe("manifest 流程（api-contract §7 启动三步）", () => {
     expect(await loadLocalManifest()).toBe(null);
   });
 
-  it("200 → 存 manifest + etag；buildId 变 → 清旧 buildId 键", async () => {
+  it("200 → 存 manifest + etag；buildId 变 → 标记 changed（旧键由集合层写新后清，D84/a）", async () => {
     mp.storage.set("manifest", JSON.stringify(mp.envelope(makeManifest("bOld"))));
     mp.storage.set("api:site:bOld", "old-envelope");
     mp.json(MANIFEST_URL, mp.envelope(makeManifest("bNew")), '"etag-1"');
 
     const res = await checkForUpdate();
     expect(res).toMatchObject({ ok: true, changed: true, buildId: "bNew" });
-    if ("evicted" in res) expect(res.evicted).toContain("api:site:bOld");
-    expect(mp.storage.has("api:site:bOld")).toBe(false);
+    // D84/a：manifest 步不再删旧键——部署沿断网时旧键仍在服务
+    expect(mp.storage.has("api:site:bOld")).toBe(true);
     expect(mp.storage.get("manifest:etag")).toBe('"etag-1"');
     // base 更新后仍指向同一 host
     expect(currentBase()).toBe("https://www.baiwumm.com");
