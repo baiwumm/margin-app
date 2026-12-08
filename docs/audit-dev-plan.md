@@ -69,11 +69,11 @@ P1-9 契约文档 ── 无依赖，纯文档，可随时穿插
 
 **验证方式**：本地 `pnpm install --frozen-lockfile` 通过；推送后 Actions 全绿（推送由用户执行）。
 
-- [ ] 改 `ci.yml`
-- [ ] 本地 `pnpm install --frozen-lockfile` 通过
-- [ ] 提交（建议 `ci: 修复 pnpm/action-setup 与 packageManager 版本冲突`）
+- [x] 改 `ci.yml`
+- [x] 本地 `pnpm install --frozen-lockfile` 通过
+- [x] 提交（`ci: 修复 pnpm/action-setup 与 packageManager 版本冲突` @ 8c63d22）
 - [ ] 用户推送后确认 Actions 全绿
-- [ ] 勾选本项，记录，进入下一项
+- [x] 勾选本项，记录，进入下一项（推送确认后补勾第 4 条）
 
 ---
 
@@ -619,6 +619,5 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 
 | 项 | 完成日期 | commit | 四闸门 | 真机复看 | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-
 | 前置 | 2026-12-08 | 3385b9f | docs（审计文档入库） | - | 非计划项；两份审计文档先入库 |
+| P0-1 | 2026-12-08 | 8c63d22 | ✅（install 验证） | - | 待用户推送后确认 Actions 全绿 |
