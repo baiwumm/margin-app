@@ -53,6 +53,17 @@ if (legacyPrefs) {
 function App({ children }: PropsWithChildren) {
   useLaunch(() => {
     // M1-b：启动流程接 manifest 版本比对（读缓存渲染 → 后台 checkForUpdate）
+    //
+    // 全局错误钩子（L8 / P2-5）：渲染 / 异步异常至少落到日志，避免整页白屏
+    // 无任何线索。两端各一条：onError 捕同步渲染异常，onUnhandledRejection
+    // 捕未处理 Promise 拒绝（H2 修前那类）。只记日志不吞吐——个人主体无
+    // 后端上报通道（D8），控制台 + 开发版 vConsole 可查。
+    Taro.onError(error => {
+      console.error("[app] error:", error);
+    });
+    Taro.onUnhandledRejection(({ reason }) => {
+      console.error("[app] unhandledRejection:", reason);
+    });
   });
 
   // children 是即将要渲染的页面（Taro 约定）
