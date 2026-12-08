@@ -343,7 +343,7 @@ P1-9 契约文档 ── 无依赖，纯文档，可随时穿插
 
 ---
 
-### - [ ] P1-8｜依赖卫生（M8）
+### - [x] P1-8｜依赖卫生（M8）
 
 - **对应审计项**：M8
 - **涉及文件**：`package.json`、`pnpm-lock.yaml`
@@ -608,7 +608,14 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 
 > 执行过程中顺带发现、不在本计划范围内的问题记在这里，不在当时的项目里顺手修。
 
-（空）
+| # | 发现 | 处置 |
+| --- | --- | --- |
+| 1 | pnpm 12 不再读取 package.json 的 `pnpm` 字段，overrides 必须落在 pnpm-workspace.yaml（P1-8 步骤 3 首版写错位置，install 时告警） | 已迁移，记录在 23baf02 commit 正文 |
+| 2 | `cross-spawn` 钉 `>=7.1.0` 会解析到 ESM-only 版本，破坏 execa 的 CJS 互操作（pnpm test 直接报 `does not provide an export named 'default'`） | 改为精确钉 7.0.6 |
+| 3 | `http-proxy-middleware` 2.x 修复线实为 2.0.9，audit 报的 `>=2.0.12` 属 7.x/3.x 线；`webpack-dev-middleware` 5.x 终版为 5.3.4（5.4.5 不存在） | 按实际可安装版本钉 2.0.9 / 5.3.4 |
+| 4 | 审计 L13 说「sharp 候选路径不考虑 MARGIN_REPO」不够准确：margin 路径两处已 honor MARGIN_REPO，只是 sharp 候选数组没有 | P2-9 已把 MARGIN_REPO 纳入候选首位 |
+| 5 | 审计 M9 预估 42/6/1（skip/video/banner），实测为 45/3/1 —— grid div 的 Tailwind 类含 `>`，纯标签判定需允许属性值内 `>` | D83 以实测值定档 |
+| 6 | decisions.md D33/D34 两处 wiki 链接 `[[reference-local-toolchain-quirks]]` 指向不存在的文档（实际为 docs/toolchain-quirks.md） | 随 P2-3 一并修正（笔误级） |
 
 ## 勾选记录
 
