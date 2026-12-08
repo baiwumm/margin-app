@@ -286,11 +286,11 @@ P1-9 契约文档 ── 无依赖，纯文档，可随时穿插
 
 **验证方式**：慢网节流打开多图长文，观察无跳动且目录跳转落点正确；iOS 与 Android 各一台真机确认 `widthFix` 在 `aspect-ratio` 容器内不变形；画廊、瞬间、画廊详情几处 `aspectFill` 的尺寸不变。不支持 `aspect-ratio` 的机型退化为现状，不应更差。
 
-- [ ] 改 `CacheImage.tsx` 与头注释
-- [ ] 四闸门
+- [x] 改 `CacheImage.tsx` 与头注释
+- [x] 四闸门
 - [ ] 真机复看（慢网长文 + aspectFill 三处）
-- [ ] 提交（建议 `fix: 正文图按原图比例占位`）
-- [ ] 勾选本项，记录，进入下一项
+- [x] 提交（`fix: 正文图按原图比例占位` @ ed23dda）
+- [x] 勾选本项，记录，进入下一项（真机复看后补勾）
 
 ---
 
@@ -626,3 +626,4 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 | P1-9 | 2026-12-08 | c3869c0 | ✅（199 例） | 不涉及 | 预算/数量/环境事实全按 2026-12-08 线上实量；snapshot 描述留 P1-10 |
 | P1-1 | 2026-12-08 | afa6330 | ✅（199 例 + 三态回归 20 例） | 待复看（离线逐页 + 恢复重试 + 首屏基线） | hook 层统一 { data, failed, retry }；useManifest 加 retry；.empty-retry 全局化 |
 | P1-6 | 2026-12-08 | 36e7752 | ✅（199 例） | 待复看（切换 / 重启 / 首帧） | changeTheme 单一入口；system 档不持久化口径保留 |
+| P1-5 | 2026-12-08 | ed23dda | ✅（199 例） | 待复看（慢网长文 + aspectFill 三处） | 原图 height/width 统一占位；aspectFill 定高容器不受影响 |
