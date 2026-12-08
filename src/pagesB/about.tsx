@@ -19,6 +19,7 @@ import PageBackdrop from "@/components/deco/PageBackdrop";
 import SectionTitle from "@/components/deco/SectionTitle";
 import SubNavBar from "@/components/NavBar/SubNavBar";
 import { navAlpha } from "@/components/NavBar/NavBar";
+import { currentBase } from "@/services/api/manifest";
 import { MINI_PROGRAM_BEIAN, BEIAN_SITE_URL } from "@/config/site";
 import {
   getAccent,
@@ -186,12 +187,12 @@ export default function About() {
             <View className='about-avatar-ring'>
               <Image
                 className='about-avatar'
-                src={site?.avatar || 'https://www.baiwumm.com/avatar.png'}
+                src={site?.avatar || `${currentBase()}/avatar.png`}
                 mode='aspectFill'
               />
             </View>
             <Text className='about-greeting'>Hi! I&apos;m</Text>
-            <Text className='about-name glow-text'>白雾茫茫丶</Text>
+            <Text className='about-name glow-text'>{site?.author ?? "白雾茫茫丶"}</Text>
             <View className='about-badges'>
               {HERO_BADGES.map(b => (
                 <View key={b.label} className='about-badge'>
@@ -363,7 +364,7 @@ export default function About() {
             这是个人学习记录工具，不提供新闻采编、出版发布与评论服务。
           </Text>
           <Text className='about-copyright'>
-            © {new Date().getFullYear()} Margin · 白雾茫茫丶
+            © {new Date().getFullYear()} {site?.title ?? "Margin"} · {site?.author ?? ""}
           </Text>
           <Text
             className='about-beian'

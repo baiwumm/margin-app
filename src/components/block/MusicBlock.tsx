@@ -33,7 +33,17 @@ function fmt(sec: number): string {
 }
 
 export default function MusicBlock({ block }: MusicBlockProps) {
-  const src = block.audio ? `${currentBase()}${block.audio}` : "";
+  // L9：audio 若已是绝对地址就不重复拼 base
+  const src = block.audio
+    ? block.audio.startsWith("http")
+      ? block.audio
+      : `${currentBase()}${block.audio}`
+    : "";
+  // L9：无 audio 时的回退链接按平台给（原恒为网易域名，QQ 曲目会复制错地址）
+  const fallbackUrl =
+    block.platform === "qq"
+      ? `https://y.qq.com/n/ryqq/songDetail/${block.id}`
+      : `https://music.163.com/#/song?id=${block.id}`;
   const [playing, setPlaying] = useState(false);
   const [now, setNow] = useState(0);
   const [total, setTotal] = useState(0);
@@ -41,7 +51,15 @@ export default function MusicBlock({ block }: MusicBlockProps) {
   const ctxRef = useRef<ReturnType<typeof Taro.createInnerAudioContext> | null>(null);
 
   useEffect(() => {
-    if (!src) return undefined;
+    // L9：同一实例换块时重置播放/进度/错误态（原只换 src 不重置）
+    setPlaying(false);
+    setNow(0);
+    setTotal(0);
+    if (!src) {
+      setBroken(true);
+      return undefined;
+    }
+    setBroken(false);
     const ctx = Taro.createInnerAudioContext();
     ctx.src = src;
     ctx.onPlay(() => setPlaying(true));
@@ -69,7 +87,7 @@ export default function MusicBlock({ block }: MusicBlockProps) {
 
   const copySource = () => {
     void Taro.setClipboardData({
-      data: src || `https://music.163.com/#/song?id=${block.id}`,
+      data: src || fallbackUrl,
     });
     void Taro.showToast({ title: "已复制歌曲地址", icon: "none" });
   };

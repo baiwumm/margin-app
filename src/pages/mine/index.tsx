@@ -28,6 +28,7 @@ import {
 } from "@/config/accent";
 import { setSelectedTab } from "@/custom-tab-bar/store";
 import { BEIAN_SITE_URL, MINI_PROGRAM_BEIAN } from "@/config/site";
+import { currentBase } from "@/services/api/manifest";
 import { setPrefs } from "@/utils/prefs";
 import { fullHeatmap, heatLevel, pruneMonthLabels } from "@/utils/statsData";
 import {
@@ -189,7 +190,7 @@ export default function Mine() {
           <View className='mine-avatar-ring'>
             <Image
               className='mine-avatar'
-              src={site?.avatar || "https://www.baiwumm.com/avatar.png"}
+              src={site?.avatar || `${currentBase()}/avatar.png`}
               mode='aspectFill'
             />
           </View>
