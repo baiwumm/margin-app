@@ -394,7 +394,7 @@ Taro 4.3 与 vitest 的升级**不在本项内**，另立单元并带全量回�
 
 ---
 
-### - [ ] P1-10｜数据层评审单元（M6 + L1–L4）
+### - [x] P1-10｜数据层评审单元（M6 + L1–L4）
 
 - **对应审计项**：M6、L1、L2、L3、L4
 - **涉及文件**：`src/services/cache.ts`、`src/services/api/manifest.ts`、`src/services/api/collections.ts`、`src/services/request.ts`、`src/hooks/useManifest.ts`、相关测试
@@ -419,15 +419,15 @@ Taro 4.3 与 vitest 的升级**不在本项内**，另立单元并带全量回�
 
 **验证方式**：每个子步骤都跑三态回归并补对应用例——「驱逐期间断网」「超水位主动淘汰」「并发写 N 键后元数据条目等于 N」「备忘命中旧 build」「连续进出 5 页 manifest 请求次数为 1」。g 完成后真机复看冷启动与页面切换。
 
-- [ ] `docs/decisions.md` 表尾记档（一次写清 a–g 的口径）
-- [ ] a 驱逐时序（独立提交）
-- [ ] b 水位接线（独立提交）
-- [ ] c 快照拍板并落地（独立提交）
-- [ ] d LRU 串行化与字节口径（独立提交）
-- [ ] e 写盘失败不吞数据（独立提交）
-- [ ] f 备忘校验 buildId（独立提交）
-- [ ] g 共享 bootstrap（独立提交）
-- [ ] 每步三态回归 + 四闸门；g 之后真机复看
+- [x] `docs/decisions.md` 表尾记档（D84，一次写清 a–g 口径）
+- [x] a 驱逐时序（08865d3）
+- [x] b 水位接线（66f96e7）
+- [x] c 快照拍板并落地——用户拍板「不做」（006962d）
+- [x] d LRU 串行化与字节口径（e2a6837）
+- [x] e 写盘失败不吞数据（87df8ab）
+- [x] f 备忘校验 buildId（ff71a28）
+- [x] g 共享 bootstrap（c83ae60）
+- [x] 每步三态回归 + 四闸门（215 例全绿）；g 之后真机复看待执行
 - [ ] 勾选本项，记录，进入下一项
 
 ---
@@ -632,3 +632,4 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 | P1-3 | 2026-12-08 | 683ad8b | ✅（205 例） | ✅ 2026-12-08 | D82 已记档；uid 清洗 + poster 过 base + min-height |
 | P1-7 | 2026-12-08 | dd16482 | ✅（210 例） | ✅ 2026-12-08 | D83 已记档；49 → 1 横幅（45 skip / 3 video / 1 banner） |
 | P1-8 | 2026-12-08 | 0ac2749 / 44cbf25 / 23baf02 | ✅（每步 210 例 + build） | 待冒烟（babel 产物） | audit 138→54；残留 54 条原因见 commit 正文 |
+| P1-10 | 2026-12-08 | 006962d / 08865d3 / 66f96e7 / e2a6837 / 87df8ab / ff71a28 / c83ae60 | ✅（每步三态回归 + 全量 215 例） | 待复看（连续 5 页 manifest 请求 = 1；tab 页更新刷新） | D84 记档 a–g；c 拍板「不做」；g 为共享 bootstrap |
