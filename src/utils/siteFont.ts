@@ -14,6 +14,8 @@ import { siteFontUrls } from "./siteFontData";
 
 /** 本会话是否已发起过加载（幂等；不在意失败 —— 下一次冷启动会再试） */
 let requested = false;
+/** 失败告警是否已报过（L14：一次性，不逐家族刷屏） */
+let warned = false;
 
 /** 偏好开启时调用；幂等、失败不打断 UI（留 [siteFont] 日志供 vConsole 取证：
  * 真机已知「global 对已打开页面不保证生效，冷启动路径才可靠」——
@@ -26,8 +28,13 @@ export function loadSiteFont(): void {
       family,
       source: `url("${url}")`,
       global: true,
-      success: () => console.log(`[siteFont] loaded ${family}`),
-      fail: ({ errMsg }) => console.warn(`[siteFont] fail ${family}: ${errMsg}`),
+      // 成功不再打日志（L17：D63/D75 取证已完成，生产包不留噪音）；
+      // 失败保留一次性告警（L14：切片 404 时能一眼看出「字体没生效」）
+      fail: ({ errMsg }) => {
+        if (warned) return;
+        warned = true;
+        console.error(`[siteFont] 切片加载失败（字体回落系统栈）：${errMsg}`);
+      },
     }).catch(() => undefined);
   }
 }
