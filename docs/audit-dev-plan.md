@@ -332,14 +332,14 @@ P1-9 契约文档 ── 无依赖，纯文档，可随时穿插
 
 **验证方式**：夹具逐条断言归类（42 → skip，6 → video，1 → banner）；`m7k3q9x2` 真机无横幅且正文文字与站点对照无缺失。
 
-- [ ] `docs/decisions.md` 表尾记档
-- [ ] 线上 49 处 raw 存入金标准夹具
-- [ ] 新增 `classifyUnknown` 与单测
-- [ ] `BlockRenderer` 接入
-- [ ] 四闸门
+- [x] `docs/decisions.md` 表尾记档（D83，终值按实测 45/3/1）
+- [x] 线上 49 处 raw 存入金标准夹具
+- [x] 新增 `classifyUnknown` 与单测
+- [x] `BlockRenderer` 接入
+- [x] 四闸门（210 例）
 - [ ] 真机复看（`m7k3q9x2`、`uecwnwzd` 对照站点）
-- [ ] 提交（建议 `fix: unknown 块按内容归类，无内容标签不再出横幅（D 编号）`）
-- [ ] 勾选本项，记录，进入下一项
+- [x] 提交（`fix: unknown 块按内容归类，无内容标签不再出横幅（D83）` @ dd16482）
+- [x] 勾选本项，记录，进入下一项（真机复看后补勾）
 
 ---
 
@@ -630,3 +630,4 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 | P1-4 | 2026-12-08 | 52336df | ✅（199 例） | 待复看（输入「的」/ 计数 80 / terms 兑底） | 150ms 防抖 + 30 条切片；L5 定时器独立 effect |
 | P1-2 | 2026-12-08 | c5ba610 | ✅（203 例，含对比度 4 例） | 待复看（5 accent × 明暗） | D81 已记档（撤回 D23）；.theme-dark 强制类一并同步 |
 | P1-3 | 2026-12-08 | 683ad8b | ✅（205 例） | 待复看（4 自托管块可播 + 瞬间页不回退） | D82 已记档；uid 清洗 + poster 过 base + min-height |
+| P1-7 | 2026-12-08 | dd16482 | ✅（210 例） | 待复看（m7k3q9x2 / uecwnwzd 对照站点） | D83 已记档；49 → 1 横幅（45 skip / 3 video / 1 banner） |
