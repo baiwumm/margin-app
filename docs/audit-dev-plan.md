@@ -479,14 +479,14 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 - [x] 接入（Taro.onError + onUnhandledRejection）
 - [x] 四闸门、提交、勾选
 
-### - [ ] P2-6｜MusicBlock 边界（L9）
+### - [~] P2-6｜MusicBlock 边界（L9）
 
 按 platform 选回退域名；状态随 src 重置；音频上下文延迟到首次点击创建。先真机验证「挂载即设 src」是否触发预加载流量，再决定是否做第三点。
 
-- [ ] 真机验证预加载流量
-- [ ] 回退域名与状态重置
+- [ ] 真机验证预加载流量（待用户：挂载即设 src 是否触发后台流量）
+- [x] 回退域名与状态重置（+ 绝对地址不重复拼 base）
 - [ ] 视验证结果决定是否延迟创建上下文
-- [ ] 四闸门、提交、勾选
+- [x] 四闸门、提交、勾选（83454bd）
 
 ### - [x] P2-7｜重复实现去重（L11）
 
@@ -498,13 +498,13 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 - [ ] store 工厂（未做：4 个本地 store + accent/theme/tabBar 订阅样板，改动面大于收益，建议另立单元）
 - [x] 每步四闸门、提交、勾选
 
-### - [ ] P2-8｜硬编码清理（L12）
+### - [~] P2-8｜硬编码清理（L12）
 
 头像兜底 URL 改走 `currentBase()`；昵称取 `site.author`；邮箱需先拍板——接受为端上自有内容并记档，或等 margin 侧补字段。
 
-- [ ] 兜底 URL
-- [ ] 昵称
-- [ ] 邮箱拍板
+- [x] 兜底 URL（currentBase()）
+- [x] 昵称（site.author）
+- [ ] 邮箱拍板（待用户：接受为端上自有内容并记档，或等 margin 补字段）
 - [ ] 四闸门、提交、勾选
 
 ### - [x] P2-9｜资产脚本（L13）
