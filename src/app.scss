@@ -199,3 +199,15 @@ page {
     transform: translateY(0);
   }
 }
+
+/* 读屏器可见文本（P2-15a）：Taro 4.2.1 不透传 aria-label（vdom 有 ariaLabel、
+ * 产物零输出，2026-12-08 探针实证），故纯图标控件改用「视觉隐藏但可读」的
+ * 文本节点——读屏器读文本，不走 aria 属性。1px 盒 + overflow 裁掉，不影响布局。 */
+.a11y-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

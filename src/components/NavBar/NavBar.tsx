@@ -6,7 +6,7 @@
  * 透明度随 navAlpha 渐显（页面 usePageScroll 传入，0.05 档量化控制重渲染）。
  * 高度 = 状态栏 + 88rpx。
  */
-import { View, Image } from "@tarojs/components";
+import { View, Image, Text } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { useEffect, useState } from "react";
 
@@ -122,6 +122,7 @@ export default function NavBar({ alpha = 0 }: NavBarProps) {
                 className='nav-action-icon'
                 src={dark ? searchDark : searchLight}
               />
+              <Text className='a11y-text'>搜索</Text>
             </View>
             <View
               className='nav-action'
@@ -133,6 +134,7 @@ export default function NavBar({ alpha = 0 }: NavBarProps) {
                 className='nav-action-icon'
                 src={dark ? sunDark : moonLight}
               />
+              <Text className='a11y-text'>{dark ? "切换到浅色主题" : "切换到深色主题"}</Text>
             </View>
           </View>
         </View>

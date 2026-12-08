@@ -9,7 +9,7 @@
  * index.scss 只留几何（不用任何 var）。
  * 选中态同步：页面 useDidShow → store.setSelectedTab → 本组件订阅回显。
  */
-import { View, Image } from "@tarojs/components";
+import { View, Image, Text } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { useEffect, useState } from "react";
 
@@ -112,6 +112,8 @@ export default function CustomTabBar() {
               >
                 <Image className='tabbar-icon' src={src} />
               </View>
+              {/* 读屏器可读文本（P2-15a：Taro 不伝传 aria-label，改用隐藏文本） */}
+              <Text className='a11y-text'>{tab.label}</Text>
             </View>
           );
         })}

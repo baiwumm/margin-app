@@ -565,6 +565,7 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 纯图标按钮与 tabBar 项补 `aria-label`。
 
 - [x] 补标签（NavBar 2 + 收藏 1 + tabBar 5）
+- [x] 修正：aria-label 在 Taro 4.2.1 不透传（探针实证）⇒ 改隐藏文本节点 .a11y-text（D90）；读屏器朗读需真机确认
 - [x] 四闸门、提交、勾选
 
 ### - [ ] P2-16｜系列导航与画廊单图元数据（S9）——跨仓库

@@ -248,6 +248,7 @@ export default function PostDetailPage() {
             }}
           >
             <Text>{faved ? "★" : "☆"}</Text>
+            <Text className='a11y-text'>{faved ? "取消收藏" : "收藏"}</Text>
           </View>
         }
       />
