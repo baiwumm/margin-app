@@ -5,7 +5,7 @@
 | 项目代号 | margin-app |
 | 文档版本 | **v1.3**（2026-10-17，上线收尾 D78）；v1.2（里程碑行瘦身）；v1.1（2026-10-16，勘误对齐现状）；v1.0（2026-09-29，文档组重建）：UI 唯一基准 = **margin 博客原设计**（转向决策 D1，uni-halo/demo 基准作废） |
 | 项目状态 | M0–M5 全部完结：已发布上线（2026-10-17，D78）；后续随 margin 站点仓库一起开源。里程碑明细见 §9 |
-| 内容源 | margin 博客仓库（Astro 7 纯静态博客，线上 https://www.baiwumm.com/）。**本机实际路径 `F:\projects\margin`**；历史文档写的 `E:\personal-project\margin` 在本机不存在 |
+| 内容源 | margin 博客仓库（Astro 7 纯静态博客，线上 https://www.baiwumm.com/）。本机实际路径 `E:\personal-project\margin`（`F:\projects\margin` 为另一台机器的路径，脚本经 `MARGIN_REPO`/`SHARP_PATH` 兼容两处） |
 | 视觉基准 | **margin 原设计**：源码为唯一事实（`src/styles/global.css` 令牌 + 页面/组件样式），线上站移动端（≤640px 断点）样式为端上排版参考；无独立设计稿 |
 | 配套文件 | [api-contract.md](api-contract.md) · [design.md](design.md) · [compliance.md](compliance.md) · [decisions.md](decisions.md) · [research.md](research.md) |
 
@@ -20,7 +20,7 @@
 ### 1.1 背景
 
 - `margin` 是纯静态站：Astro SSG，内容为本地 Markdown/MDX（`src/data/blog|galleries|moments`），部署在 Cloudflare Workers Static Assets，**无任何运行时后端**。
-- 内容规模（动态口径，端上零硬编码计数、全部走 stats/manifest 读取，D66）：2026-10-16 线上实测文章 **76** 篇、画廊 **3** 个（75 图）、瞬间 **9** 条（16 图）、标签 **62** 个（blog+galleries 口径）。
+- 内容规模（动态口径，端上零硬编码计数、全部走 stats/manifest 读取，D66）：2026-12-08 线上实测文章 **83** 篇、画廊 **3** 个、瞬间 **9** 条、标签 **67** 个（blog+galleries 口径）、正文图引用 **272** 个。
 - 站点自带成熟设计体系：终端/等宽气质（全站 Maple Mono CN）、细边框极简卡片、双主题、五色 accent 轮换、aurora/网格/噪点装饰层——**这就是小程序要对齐的全部**。
 - uni-halo 曾作结构与视觉参考（至 2026-09-29），现**全面转向 margin 原设计**，不再作为任何基准（D1）。
 - 站内搜索是 Pagefind（WASM 分片），小程序不可复用，检索自建（§5.5）。
@@ -338,7 +338,7 @@ margin-app/
 
 #### margin ↔ 端上功能对齐核对（2026-10-15，M5 提审前，offpeak-9521c2ad）
 
-核对方法：站点 margin 仓库（本机 `F:\projects\margin`）`src/pages` 全量（13 个页面 + comment-titles.json.ts / api / og.png.ts / rss.xml.ts / robots.txt.ts 辅助端点）× 端上 19 页（`src/app.config.ts`）× decisions.md 刻意不做清单。只列事实与依据；缺口不自行拍板。
+核对方法：站点 margin 仓库（本机 `E:\personal-project\margin`）`src/pages` 全量（13 个页面 + comment-titles.json.ts / api / og.png.ts / rss.xml.ts / robots.txt.ts 辅助端点）× 端上 19 页（`src/app.config.ts`）× decisions.md 刻意不做清单。只列事实与依据；缺口不自行拍板。
 
 **已对齐（12 项）**：
 
@@ -457,3 +457,4 @@ margin-app/
 - **v1.0（2026-09-29）**：文档组整体重建。起因 = UI 方向转向（D1：放弃 uni-halo 基准，全量对齐 margin 博客原设计），旧版（requirements v1.0–v3.6、决策旧编号 D1–D55、archive 快照、demo/）删除，git 历史可考古。重建时把仍然有效的历史结论浓缩为 decisions.md D8–D22，契约与合规事实原样承接。
 - **v1.1（2026-10-16）**：勘误对齐现状——内容源本机路径（`F:\projects\margin`）、状态管理实现（自研单例 store，非 Zustand）、云开发砍掉口径统一（D73）、站点字体默认开启（D75）、分包归属（about/disclaimer 在 pagesB，D64）、目录结构与组件清单对齐 `src/` 实际（移除未实现的 usePagination / base 等组件名）、补记漏记决策 D76（trustPolicy）/D77（lazyCodeLoading 移除）、标注未实现的规划项（正文预取/省流/下拉刷新/内置 site 兜底）、内容规模改动态口径。
 - **v1.2（2026-10-17）**：§9 里程碑行瘦身为状态行（过程叙事以 git 历史与 decisions.md 为准）；新增 `docs/toolchain-quirks.md`（工具链怪癖速查）与 GitHub Actions 四闸门 CI；`package.json` 增加 `typecheck` script。
+- **v1.4（2026-12-08，审计 P1-9）**：环境事实按本机现实改写（margin 仓库实际在 `E:\personal-project\margin`，`F:\projects\margin` 为另一台机器路径，脚本经 `MARGIN_REPO`/`SHARP_PATH` 兼容两处）；内容规模复测更新（83 篇 / 67 标签 / 272 图，动态口径不变）；§12 核对方法路径同步。历史行不回改，仅追加。

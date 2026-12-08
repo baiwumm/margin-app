@@ -222,29 +222,11 @@ export interface Manifest {
     termsMinChars: 2;
     strategy: "bigram";
   };
+  /** 代码块配色表（675d1a7 起下发，线上 38 条；CodeToken.c 为下标）。缺失（旧版本站点）时端上回退单色 */
+  codeColors?: CodeColors[];
 }
 
 /* ── 检索索引 ─────────────────────────────────────────────────────── */
-
-export interface TitleIndex {
-  buildId: string;
-  docs: {
-    slug: string;
-    title: string;
-    tags: string[];
-    desc: string;
-    headings: string[];
-    pinyin: string;
-    pubDatetime: string;
-  }[];
-}
-
-export interface TermIndex {
-  buildId: string;
-  fields: ["title", "tags", "description", "headings", "body"];
-  terms: Record<string, string>;
-  strategy: "bigram";
-}
 
 /* ── site.json ────────────────────────────────────────────────────── */
 
@@ -273,7 +255,7 @@ export interface SearchTitleDoc {
 }
 
 export interface SearchTitlesPayload {
-  /** margin 未填充（实测恒空串）——真实 buildId 在信封上 */
+  /** 内层 buildId 已填充（2026-12-08 实测 = 信封 buildId）；端上仍以信封为准 */
   buildId: string;
   docs: SearchTitleDoc[];
 }

@@ -15,31 +15,31 @@ interface ApiEnvelope<T> {
 }
 ```
 
-- **全量不分页**：所有列表端点一次给全量，`ApiEnvelope` 不含 `page / hasNext / total`。74 篇量级上取消分页；将来超 400 KB 硬线再引入 `?cursor=`，届时按新编号补记。端上列表分页因此是**纯端上切片**（页码从 1 起，`hasNext = 已渲染 < 全量`）。
+- **全量不分页**：所有列表端点一次给全量，`ApiEnvelope` 不含 `page / hasNext / total`。当前 83 篇量级上取消分页；将来超 400 KB 硬线再引入 `?cursor=`，届时按新编号补记。端上列表分页因此是**纯端上切片**（页码从 1 起，`hasNext = 已渲染 < 全量`）。
 - **assetBase**：`https://www.baiwumm.com`（**无尾斜杠**）。裸域所有路径 301 → www，任何请求不得依赖 301；JSON 里 `path` 类字段仍是站点相对路径。
-- **URL 断言（构建内硬规则）**：产物 JSON 中任何 URL 不得出现 `//_astro/`、不得出现 `https://baiwumm.com/`。
+- **URL 断言（构建内硬规则）**：产物 JSON 中任何 URL 不得出现 `//_astro/`、不得出现裸域 `https://baiwumm.com/`（实际基址带 www；子域如 `nav.baiwumm.com` 属站点自身内容，不受此限）。
 - **体积硬线**：单请求 ≤ 400 KB（gzip 前）；首页所需 JSON 合计 ≤ 120 KB（gzip 后）。
 - **图片路径口径**：`AssetRef.src/md/thumb` 填**站点已产出的变体文件名**（§5），不保证宽度等于目标值；缺档按「≤目标宽度的最大可用档」回落，并如实写实际宽度。
 
 ## 2. 端点清单（13 个，构建期由 `src/pages/api/v1/**` 落盘为静态文件）
 
-> 体积预算列中「实测」为 M0 全量构建数字（74 篇）；端上真实流量以 gzip 后为准（manifest ≈ 4KB、titles ≈ 12KB）。
+> 体积预算列中「实测」为 2026-12-08 线上复测（UTF-8 字节）；数量动态口径（D66），端上不硬编码计数。
 
 | 端点 | 内容 | 体积预算（gzip 前） |
 | --- | --- | --- |
-| `GET /api/v1/manifest.json` | 版本与资源清单（结构见 §3.3 Manifest） | ≤ 24 KB（实测 14.5KB） |
+| `GET /api/v1/manifest.json` | 版本与资源清单（结构见 §3.3 Manifest，含 `codeColors`） | ≤ 24 KB（实测 18.1KB） |
 | `GET /api/v1/site.json` | 站点配置：标题/描述/作者/头像（avatar）/社交链接/导航/hero 文案/`announcement`（单条或 null）/首页 layout 开关/主题令牌 + 色板 | < 6 KB（实测 0.8KB） |
-| `GET /api/v1/posts/index.json` | 文章列表元数据（**不含正文**），74 篇全量 | < 80 KB（实测 37.6KB） |
-| `GET /api/v1/posts/<slug>.json` | 文章详情（含 Block AST 正文） | 单篇 ≤ 200 KB（实测 3.8–42.6KB，中位 12KB） |
-| `GET /api/v1/galleries/index.json` | 画廊列表（`photoCount` / `cover` / `tags`） | < 4 KB（实测 3.6KB） |
+| `GET /api/v1/posts/index.json` | 文章列表元数据（**不含正文**）全量 | < 80 KB（实测 41.6KB） |
+| `GET /api/v1/posts/<slug>.json` | 文章详情（含 Block AST 正文） | 单篇 ≤ 200 KB（实测 3.7–61.7KB，中位 14.2KB） |
+| `GET /api/v1/galleries/index.json` | 画廊列表（`photoCount` / `cover` / `tags`） | < 4 KB（实测 2.2KB） |
 | `GET /api/v1/galleries/<slug>.json` | 画廊详情（`photos: GalleryPhoto[]`，一份文件给全不分片） | ≤ 200 KB（实测 ≤ 42.6KB） |
-| `GET /api/v1/moments/index.json` | 瞬间全量（9 条 / 16 图，单文件不分片；月份分组由端上按 `pubDatetime` 算） | < 60 KB（实测 14.6KB） |
-| `GET /api/v1/tags/index.json` | 标签聚合（blog + galleries = 62 个；含 `count` / `slug` / `color` / `colorDark` / `ink`） | < 12 KB（实测 6.6KB） |
+| `GET /api/v1/moments/index.json` | 瞬间全量（单文件不分片；月份分组由端上按 `pubDatetime` 算） | < 60 KB（实测 7.4KB） |
+| `GET /api/v1/tags/index.json` | 标签聚合（blog + galleries；含 `count` / `slug` / `color` / `colorDark` / `ink`） | < 12 KB（实测 6.9KB） |
 | `GET /api/v1/friends.json` | 友链分组 | < 16 KB（实测 7.5KB） |
-| `GET /api/v1/projects.json` | 项目列表（stars/forks 构建期已刷新） | < 8 KB（实测 1.8KB） |
-| `GET /api/v1/stats.json` | 数据看板（热力图按 `pubDatetime` 聚合） | < 16 KB（实测 3.3KB） |
-| `GET /api/v1/search/titles.json` | 检索第一层：标题/标签/摘要/小标题 + 拼音 | ≤ 48 KB（实测 46.3KB） |
-| `GET /api/v1/search/terms.json` | 检索第二层：全文倒排，输入 ≥2 字懒加载（bigram） | ≤ 400 KB（实测 376–379KB，两批次口径均低于硬线；正文只索引前 28 段，§6 授权的收缩手段） |
+| `GET /api/v1/projects.json` | 项目列表（stars/forks 构建期已刷新） | < 8 KB（实测 4.5KB） |
+| `GET /api/v1/stats.json` | 数据看板（热力图按 `pubDatetime` 聚合） | < 16 KB（实测 3.5KB） |
+| `GET /api/v1/search/titles.json` | 检索第一层：标题/标签/摘要/小标题 + 拼音 | ≤ 64 KB（实测 52.4KB；生产方 BUDGETS = 64KB） |
+| `GET /api/v1/search/terms.json` | 检索第二层：全文倒排，输入 ≥2 字懒加载（bigram） | ≤ 400 KB（实测 342.1KB，低于硬线；正文只索引前 28 段，§6 授权的收缩手段） |
 
 ## 3. 类型定义
 
@@ -154,6 +154,7 @@ interface Manifest {
   resources: Resource[];                // 端上按 hash 做细粒度失效
   searchIndex: { titlesPath: string; titlesHash: string; termsPath: string; termsHash: string;
                  termsMinChars: 2; strategy: 'bigram' };
+  codeColors?: { light: string; dark: string }[];  // 代码块配色表（675d1a7 起；线上 38 条；CodeToken.c 为下标）
 }
 ```
 
@@ -171,7 +172,7 @@ parseVideoCard(node: MdNode): VideoCardAttrs | null   // { id?, src?, poster?, t
 
 非指令段落一律返回 `null`；插件本体 = 「parse → TDK/resolve → buildHtml」。等价性以同环境双管线逐字节比对证明（research.md）。导出层在 Markdown AST 层先摘出指令节点、旁路调 `parse*`，其余节点走 hast 降维。
 
-**M0 实测行为定档（全量 74 篇验证）**：
+**M0 实测行为定档（M0 时 35 处/10 篇；2026-12-08 线上复测 49 处/11 篇，绝大多数为无文字的包裹 / 布局标签，端上兜底降噪见审计 P1-7）**：
 
 - `linkcard`：站内链填 frontmatter TDK（禁联网）+ `icon` = `/posts/<slug>/index.png`；外链**只填** `href` + 作者手写 `title`（override/note），无手写时标题降级为域名（fetchTdk 不重跑的代价）。
 - `video`：B 站链接自动提取 BV 号；非 B 站 `id`（无 `src`）离线降级为 `linkcard`（b23.tv 短链因禁联网保留原样，端上 M2 处理）。

@@ -3,17 +3,14 @@
  *
  * 背景：`CodeToken.c` 是**索引**，指向 margin 构建期按文章渲染顺序累积去重的
  * `globalColors`（markdown.ts:128-148），所以配色表必须与同一批正文同源，端上无法自建。
- * 契约 §4 写着「配色表由 manifest 下发」，但那是 675d1a7 才接上的字段（此前 manifestData
- * 从未调用 codeColors()）⇒ 数据层红线不动 `src/types/api.ts`，这里用局部只读交叉类型读它；
- * 字段缺失（旧版本站点）时返回空表，代码块自然退回单色，不报错。
+ * 配色表由 manifest 下发（675d1a7 起），`Manifest.codeColors` 已是契约字段
+ * （加性可选，2026-12-08 P1-9 对齐）；字段缺失（旧版本站点）时返回空表，
+ * 代码块自然退回单色，不报错。
  */
 import type { CodeColors, Manifest } from "@/types/api";
 
-/** manifest 的 additive 可选字段（schemaVersion 未变，老客户端忽略未知键） */
-type ManifestWithColors = Manifest & { codeColors?: CodeColors[] };
-
 export function readCodeColors(manifest: Manifest | null | undefined): CodeColors[] {
-  const table = (manifest as ManifestWithColors | null | undefined)?.codeColors;
+  const table = manifest?.codeColors;
   return Array.isArray(table) ? table : [];
 }
 

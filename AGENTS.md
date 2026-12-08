@@ -42,7 +42,7 @@ margin-app = Margin 博客（baiwumm.com）的微信小程序阅读端：Taro 4.
 - `test/fixtures/` 已被 gitignore；金标准语料放 `test/golden/`。
 
 ## 环境事实
-- margin 站点仓库（视觉唯一基准 + sharp 来源）本机实际路径 = `F:\projects\margin`；历史文档写的 `E:\personal-project\margin` 在本机不存在。
+- margin 站点仓库（视觉唯一基准 + sharp 来源）本机可能路径 = `E:\personal-project\margin`（当前本机实际存在此路径；`F:\projects\margin` 为另一台机器的路径，本机不存在）。`scripts/gen-assets.mjs` 两处路径均兼容（`MARGIN_REPO` / `SHARP_PATH` 可覆盖，默认候选 `../margin` 命中 E: 实际路径）。
 - `pnpm-workspace.yaml` 的 `trustPolicy: off` 等字段是既定决策（D76），不要改。
 
 ## WXSS / 端上原语硬约束（违反 = 真机缺陷；细则见 design.md §7 与 D19/D20/D38/D41/D45/D47）
