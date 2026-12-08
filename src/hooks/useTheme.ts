@@ -13,6 +13,7 @@ import {
   subscribeAccent,
   type AccentKey,
 } from "@/config/accent";
+import { setPrefs } from "@/utils/prefs";
 
 export type Theme = "light" | "dark";
 export type ThemePreference = "system" | Theme;
@@ -55,6 +56,15 @@ function bindSystem(): void {
 export function setThemePreference(p: ThemePreference): void {
   preference = p;
   notify();
+}
+
+/**
+ * 完整切换（M7 / P1-6）：写运行时单例 + 落 prefs 持久化，单一入口。
+ * NavBar 快捷切换与偏好页都必须走这里，避免「切了不保存」的两个状态源。
+ */
+export function changeTheme(p: Exclude<ThemePreference, "system">): void {
+  setThemePreference(p);
+  setPrefs({ theme: p });
 }
 
 export function useTheme(): Theme {

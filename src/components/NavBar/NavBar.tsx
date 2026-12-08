@@ -8,7 +8,7 @@
  */
 import { View, Image } from "@tarojs/components";
 import Taro from "@tarojs/taro";
-import { setThemePreference, useTheme } from "@/hooks/useTheme";
+import { changeTheme, useTheme } from "@/hooks/useTheme";
 import { searchUrl } from "@/utils/routes";
 
 import markLight from "@/assets/logo/mark-light.png";
@@ -66,7 +66,8 @@ export default function NavBar({ alpha = 0 }: NavBarProps) {
     void Taro.navigateTo({ url: searchUrl() });
   };
   const onToggleTheme = () => {
-    setThemePreference(dark ? "light" : "dark");
+    // M7：写运行时单例 + 落 prefs，与偏好页同一状态源（杀进程重进仍是新主题）
+    changeTheme(dark ? "light" : "dark");
   };
 
   return (

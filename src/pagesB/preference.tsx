@@ -21,6 +21,7 @@ import {
   type AccentKey,
 } from "@/config/accent";
 import {
+  changeTheme,
   setThemePreference,
   useRootClass,
   useTheme,
@@ -60,10 +61,12 @@ export default function Preference() {
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));
   useEffect(() => subscribePrefs(setP), []);
 
-  /** 改值同时落到运行时单例（theme/accent 由各自模块广播，prefs 负责持久化） */
+  /** 改值同时落到运行时单例（theme/accent 由各自模块广播，prefs 负责持久化）；
+   *  theme 走 changeTheme 单一入口（M7），避免偏好页与 NavBar 两个状态源 */
   const patch = (p: Partial<Prefs>) => {
     if (p.accent) setAccent(p.accent);
-    if (p.theme) setThemePreference(p.theme);
+    if (p.theme === "light" || p.theme === "dark") changeTheme(p.theme);
+    else if (p.theme) setThemePreference(p.theme);
     // D4：站点字体开 ⇒ 立即发起切片加载（幂等；关时不卸载，本会话留着无感）
     if (p.siteFont) loadSiteFont();
     setPrefs(p);
