@@ -54,6 +54,7 @@ interface PostMeta {
   title: string;
   description: string;
   tags: string[];
+  series?: string;           // 文章系列名（加性可选，D91）：margin 有值才写；未写系列的文章无此键
   pubDatetime: string;       // ISO8601（Asia/Shanghai）
   modDatetime: string | null;
   featured: boolean;         // 对应 frontmatter featured → 端上 FEATURED 区 + 琥珀语义色
@@ -105,7 +106,7 @@ interface Gallery {
   cover: AssetRef;                      // 站点封面档为 800/1200/1600
   photos: GalleryPhoto[];
 }
-interface GalleryPhoto { asset: AssetRef; alt: string; name: string }   // name = 去掉数字前缀的语义名，供网格左下叠字
+interface GalleryPhoto { asset: AssetRef; alt: string; name: string }   // name = 去掉数字前缀的语义名，供网格左下叠字；alt = frontmatter images 覆盖优先，否则同 name（P2-04 已下发）
 
 interface Moment {
   id: string;                           // moments 无 slug，用文件名派生的稳定 id

@@ -31,7 +31,49 @@
   margin-top: 80rpx;
 }
 
-/* 上下篇（margin .post-pagination：grid-cols-2 gap-3 + rounded-2xl 描边卡） */
+/* 系列导航（P2-16 / D91）：同名 series 的文章按发布时间升序，当前篇高亮。
+ * 只在该系列 ≥2 篇时渲染（与站点 SeriesNav 同口径），无 series 的文章不受影响。 */
+.post-series {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-top: 64rpx;
+  padding: 32rpx 32rpx 24rpx;
+  border: 1rpx solid var(--c-border-20);
+  border-radius: var(--r-card);
+  background-color: var(--c-fg-5);
+}
+.post-series-head {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-fg-mid);
+  margin-bottom: 8rpx;
+}
+.post-series-item {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  padding: 12rpx 0;
+  min-width: 0;
+}
+.post-series-index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-accent);
+  min-width: 32rpx;
+}
+.post-series-title {
+  font-size: var(--fs-body);
+  color: var(--c-fg);
+  flex: 1;
+  min-width: 0;
+}
+.post-series-current .post-series-title {
+  color: var(--c-accent);
+  font-weight: 600;
+}
+
+/* 上下篇(margin .post-pagination:grid-cols-2 gap-3 + rounded-2xl 描边卡) */
 .post-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;

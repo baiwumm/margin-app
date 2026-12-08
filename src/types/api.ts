@@ -20,6 +20,8 @@ export interface PostMeta {
   title: string;
   description: string;
   tags: string[];
+  /** 文章系列名（加性可选，D91）：margin 导出层有值才写；未写系列的文章无此键 */
+  series?: string;
   pubDatetime: string;
   modDatetime: string | null;
   featured: boolean;

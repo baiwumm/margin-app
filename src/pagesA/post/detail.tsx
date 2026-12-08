@@ -6,7 +6,7 @@
  * TOC/进度、字号行距与阅读模式、代码配色、图片预览、指令块视觉、分享在后续单元。
  */
 import { Text, View } from "@tarojs/components";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Taro, {
   usePageScroll,
   useRouter,
@@ -38,12 +38,14 @@ import {
 } from "@/utils/readHistory";
 import { useManifest } from "@/hooks/useManifest";
 import { useRootClass } from "@/hooks/useTheme";
+import { usePostsIndex } from "@/hooks/useCollection";
 import { getPostDetail } from "@/services/api/collections";
 import { readCache } from "@/services/cache";
 import { postDetailUrl } from "@/utils/routes";
 import { getPrefs, prefsClass, subscribePrefs } from "@/utils/prefs";
 import type { PostDetail, PostMeta } from "@/types/api";
 import { navigatePage } from "@/utils/nav";
+import { seriesMembers } from "@/utils/series";
 import "./detail.scss";
 
 /** 视口高（滚动进度分母与「返回顶部」浮现阈值用） */
@@ -194,6 +196,14 @@ export default function PostDetailPage() {
     navigatePage(postDetailUrl(next));
   };
 
+  /* ── 系列导航（P2-16 / D91）────────────────────────────────────
+   * 契约 `PostMeta.series`（margin 加性下发）命中时，从 posts-index 取出同系列
+   * 全部文章按发布时间**升序**排列（与站点 SeriesNav 同口径）；只渲一篇不渲。
+   * posts-index 走缓存优先（首页通常已预热），不占正文关键路径。 */
+  const { data: postsIndex } = usePostsIndex(buildId);
+  const seriesSlug = detail?.meta.series ?? "";
+  const seriesList = useMemo(() => seriesMembers(postsIndex, seriesSlug), [postsIndex, seriesSlug]);
+
   /* ── 分享（M2 步 10）────────────────────────────────────────────
    * 卡图这一版**不传 imageUrl** ⇒ 微信用「当前页截图」当封面。原因实测过：站点 OG 图是
    * 1200×630，而转发位显示比例 5:4、朋友圈位 1:1，居中裁完只剩 65.7% / 52.5% 的宽度，
@@ -262,6 +272,27 @@ export default function PostDetailPage() {
             <BlockAssetsProvider assets={detail.assets}>
               <BlockRenderer blocks={detail.blocks} />
             </BlockAssetsProvider>
+            {seriesList.length > 0 ? (
+              <View className='post-series'>
+                <Text className='post-series-head'>系列 · {seriesSlug}</Text>
+                {seriesList.map((m, i) => (
+                  <View
+                    key={m.slug}
+                    className={`post-series-item ${
+                      m.slug === detail.meta.slug ? "post-series-current" : ""
+                    }`}
+                    hoverClass='row-press'
+                    hoverStayTime={80}
+                    onClick={() => {
+                      if (m.slug !== detail.meta.slug) open(m.slug);
+                    }}
+                  >
+                    <Text className='post-series-index'>{i + 1}</Text>
+                    <Text className='post-series-title'>{m.title}</Text>
+                  </View>
+                ))}
+              </View>
+            ) : null}
             <View className='post-nav'>
               {detail.prev ? (
                 <PostNavItem post={detail.prev} label='上一篇' onClick={open} />
