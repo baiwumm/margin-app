@@ -19,3 +19,29 @@ allowBuilds:
   core-js: true
   core-js-pure: true
   esbuild: true
+
+# 供应链修复（P1-8 / M8 步骤 3）：只影响构建与测试链，钉到含安全修复的版本。
+# 危险钉不做：swiper 11→12 ESM-only（Taro 组件编译期消费）；vitest 1.x 升级
+# 另立单元（audit 里的 vitest/tinypool/vite 三项随升级解决）。
+overrides:
+  'cross-spawn@<7.1.0': '7.0.6'
+  'shell-quote@<1.11.0': '1.11.0'
+  'websocket-driver@<0.8.0': '0.8.3'
+  'adm-zip@<0.6.0': '0.6.1'
+  'body-parser@<1.20.9': '1.20.9'
+  'follow-redirects@<1.16.1': '1.16.2'
+  'http-cache-semantics@<4.1.1': '4.1.1'
+  'http-proxy-middleware@<2.0.12': '2.0.9' # 2.x 终版；>=2.0.12 不存在
+  'joi@<17.13.9': '17.13.9'
+  'launch-editor@<2.14.2': '2.14.2'
+  'node-forge@<1.4.1': '1.4.4'
+  'basic-ftp@<6.2.1': '6.2.1'
+  'decode-uri-component@<0.5.1': '0.5.1'
+  'glob@<9': '10.4.5'
+  'minimatch@<9.0.7': '9.0.7'
+  'tinypool@<2.1.2': '2.1.2'
+  'webpack-dev-middleware@<5.3.4': '5.3.4'
+  'postcss@<8.5.18': '8.5.18'
+  'source-map-js@<1.2.2': '1.2.2'
+  'undici@<7.30.1': '7.30.1'
+  'ws@>=8 <8.23.0': '8.23.0'
