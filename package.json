@@ -59,7 +59,7 @@
     "react-refresh": "^0.14.0",
     "release-it": "^20.2.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5.4.5",
+    "typescript": "^7.0.2",
     "vitest": "^1.5.0",
     "weapp-tailwindcss": "^5.5.11"
   }
