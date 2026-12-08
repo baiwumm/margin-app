@@ -40,7 +40,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.16",
     "@babel/preset-react": "^7.24.1",
-    "@babel/preset-typescript": "^7.24.1",
+    "@babel/preset-typescript": "^7.29.16",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.11",
     "@release-it/conventional-changelog": "^11.0.1",
     "@tarojs/cli": "4.2.1",
