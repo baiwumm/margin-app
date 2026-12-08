@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import type { Manifest } from "@/types/api";
+import { enforceWaterMark } from "@/services/cache";
 import {
   checkForUpdate,
   loadLocalManifest,
@@ -37,8 +38,10 @@ export function useManifest() {
         }
       }
     } finally {
-      // 收尾必达：manifest 失败不再卡住首屏 loading（H2）
+      // 收尾必达：manifest 失败不再卡住首屏 loading（H2）；
+      // 水位接线（D84/b）：>70% 主动淘汰在此真正生效
       setLoading(false);
+      void enforceWaterMark();
     }
   }, []);
 

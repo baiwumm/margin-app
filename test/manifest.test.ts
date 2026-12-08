@@ -7,7 +7,13 @@ import {
   loadLocalManifest,
   resetManifestState,
 } from "@/services/api/manifest";
-import { resetMemoryCache } from "@/services/cache";
+import {
+  enforceWaterMark,
+  getWaterLevel,
+  readCache,
+  writeCache,
+  resetMemoryCache,
+} from "@/services/cache";
 import { setPlatformAdapter } from "@/services/platform";
 import type { Manifest } from "@/types/api";
 import { MockPlatform } from "./helpers/mock-platform.ts";
@@ -98,6 +104,26 @@ describe("manifest 流程（api-contract §7 启动三步）", () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it("enforceWaterMark：>70% 水位触发主动淘汰（D84/b）", async () => {
+    // limit 4MB：4 条 × 900KB ≈ 3.6MB ⇒ 水位 0.9 > 0.7
+    mp.limitSizeKb = 4 * 1024;
+    const chunk = "x".repeat(900 * 1024);
+    for (const k of ["a", "b", "c", "d"]) {
+      await writeCache("api:post-" + k + ":b1", chunk);
+    }
+    // 人为膨胀 LRU 元数据（模拟漂移）：4 × 1.2MB = 4.8MB > 4MB 预算
+    const lru = JSON.parse((await readCache("api:lru")) ?? "{}");
+    for (const k of Object.keys(lru)) lru[k].bytes = 1.2 * 1024 * 1024;
+    await writeCache("api:lru", JSON.stringify(lru));
+
+    const level = await getWaterLevel();
+    expect(level.shouldEvict).toBe(true);
+    await enforceWaterMark();
+    // 最旧的 a 被主动淘汰（预算压回 4MB 内），最新的 d 保留
+    expect(await readCache("api:post-a:b1")).toBe(null);
+    expect(await readCache("api:post-d:b1")).toBeTruthy();
   });
 
   it("loadLocalManifest 从 storage 恢复（重启场景）", async () => {
