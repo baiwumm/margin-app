@@ -6,7 +6,9 @@
  * terms 首次懒加载 376KB，水位 >90% 时第二层缺席照常出 titles 结果）→ 无结果空态。
  * 结果卡复用 PostCard（highlight 可选 prop，缺省渲染与旧版一致）；与 posts index
  * 按 slug 合出日期/阅读时长；拼音命中出「拼音」标识、仅正文命中出「正文」标识。
- * 查询即输即搜（真语料基准 <1ms，无需防抖）；确认或点结果时记历史。
+ * 查询即输即搜：检索计算真语料基准 <1ms，但渲染不是（单字命中可达 83 张卡）——
+ * 输入 150ms 防抖、结果先渲前 30 条 +「加载更多」（M4 / P1-4）；计数仍展示完整命中数。
+ * 确认或点结果时记历史。
  */
 import { Input, Text, View } from "@tarojs/components";
 import Taro, { usePageScroll } from "@tarojs/taro";
@@ -36,6 +38,9 @@ import type {
 } from "@/types/api";
 import "./index.scss";
 
+/** 渲染切片每页条数（M4 / P1-4） */
+const RESULT_PAGE = 30;
+
 export default function SearchPage() {
   const rootCls = useRootClass();
   const { manifest } = useManifest();
@@ -63,33 +68,49 @@ export default function SearchPage() {
   }, []);
 
   const norm = query.trim();
-  const tokens = useMemo(() => queryTokens(norm), [norm]);
+  // 防抖查询（M4 / P1-4）：检索 <1ms 但每键整页 diff + setData 掉帧，延后 150ms 渲染；
+  // 输入框 value 仍用 query（打字不掉字），只有结果跟随 debounced
+  const [debounced, setDebounced] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => setDebounced(norm), 150);
+    return () => clearTimeout(t);
+  }, [norm]);
+  const tokens = useMemo(() => queryTokens(debounced), [debounced]);
   /** 高亮词 = 完整短语优先（整词命中优先于 bigram 局部），tokens 兜底 */
   const hlTokens = useMemo(() => {
-    if (!norm) return [];
-    return [...new Set([norm.toLowerCase(), ...tokens])];
-  }, [norm, tokens]);
+    if (!debounced) return [];
+    return [...new Set([debounced.toLowerCase(), ...tokens])];
+  }, [debounced, tokens]);
 
   const results = useMemo(() => {
-    if (!titles || !norm) return [];
+    if (!titles || !debounced) return [];
     // terms 只在 ≥2 字且已就绪时参与（水位缺席 = titles 层兜底）
-    return searchAll(norm, titles.docs, terms ?? undefined);
-  }, [titles, terms, norm]);
+    return searchAll(debounced, titles.docs, terms ?? undefined);
+  }, [titles, terms, debounced]);
 
-  /** ≥2 字且 terms 还没就绪 ⇒ 触发首次懒加载（一次性 376KB，水位守卫在 service 层） */
+  /** 渲染切片（M4 / P1-4）：单字命中可达 83 张卡，先渲 30 条，「加载更多」续页；计数不截断 */
+  const [shown, setShown] = useState(RESULT_PAGE);
+  useEffect(() => setShown(RESULT_PAGE), [debounced]);
+  const visibleResults = useMemo(() => results.slice(0, shown), [results, shown]);
+
+  /** ≥2 字且 terms 还没就绪 ⇒ 触发首次懒加载（一次性 376KB，水位守卫在 service 层）；
+   *  触发依 debounced（防抖后），避免打字过程中每键重跑 */
   useEffect(() => {
-    if (!buildId || norm.length < 2 || termsState !== "idle") return;
+    if (!buildId || debounced.trim().length < 2 || termsState !== "idle") return;
     setTermsState("loading");
     getSearchTerms(buildId, payload => {
       setTerms(payload.terms);
       setTermsState("ready");
     });
-    // loadWithCache 高水位时静默不回调 ⇒ 用超时把状态落到「不可用」（titles 兜底）
-    const timer = setTimeout(() => {
-      setTermsState(s => (s === "loading" ? "unavailable" : s));
-    }, 8000);
+  }, [buildId, debounced, termsState]);
+
+  /** 兑底定时器独立 effect（L5）：原实现依赖 termsState，idle → loading 一提交
+   *  就重跑、cleanup 清掉刚武装的定时器，8 秒兑底永不触发（全文层不可用分支不可达） */
+  useEffect(() => {
+    if (termsState !== "loading") return;
+    const timer = setTimeout(() => setTermsState("unavailable"), 8000);
     return () => clearTimeout(timer);
-  }, [buildId, norm, termsState]);
+  }, [termsState]);
 
   const remember = (q: string) => {
     if (q.trim()) addSearchHistory(q);
@@ -201,7 +222,7 @@ export default function SearchPage() {
                 </Text>
               </View>
               <View className='post-list'>
-                {results.map(r => {
+                {visibleResults.map(r => {
                   const meta = byslug.get(r.doc.slug);
                   return (
                     <View key={r.doc.slug}>
@@ -237,6 +258,18 @@ export default function SearchPage() {
                     </View>
                   );
                 })}
+                {results.length > shown ? (
+                  <View
+                    className='search-more'
+                    hoverClass='row-press'
+                    hoverStayTime={80}
+                    onClick={() => setShown(n => n + RESULT_PAGE)}
+                  >
+                    <Text className='search-more-text'>
+                      加载更多（已示 {shown} / {results.length}）
+                    </Text>
+                  </View>
+                ) : null}
               </View>
             </View>
         ) : (

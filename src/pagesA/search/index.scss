@@ -112,3 +112,17 @@
   font-size: 20rpx;
   color: var(--c-accent);
 }
+
+/* 加载更多（M4 / P1-4）：结果切片续页，样式同空态重试按钮的弱化版 */
+.search-more {
+  display: flex;
+  justify-content: center;
+  padding: 20rpx 0 8rpx;
+}
+.search-more-text {
+  padding: 12rpx 40rpx;
+  border: 1rpx solid var(--c-border-40);
+  border-radius: var(--r-full);
+  font-size: var(--fs-sm);
+  color: var(--c-fg-mid);
+}
