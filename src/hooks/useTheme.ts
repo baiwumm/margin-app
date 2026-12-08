@@ -1,7 +1,7 @@
 /**
- * 主题 hook：系统暗色（onThemeChange）+ 偏好覆盖接口（M2 偏好设置页接入）。
+ * 主题 hook：系统暗色（onThemeChange）+ 偏好覆盖接口（偏好设置页已接入）。
  * - system：跟随系统（Taro.onThemeChange，app.json darkmode:true）
- * - preference：'system' | 'light' | 'dark'（M2 从 prefs 读取注入 setPreference）
+ * - preference：'system' | 'light' | 'dark'（app.ts 启动时从 prefs 水合注入）
  * 页面用法：root View 挂 `theme-dark` 类（tokens.css 的 .theme-dark 覆盖变量）。
  * 自定义 tabBar 在页面树内，变量自动继承；其自身的类切换由本 store 同步。
  */
@@ -20,7 +20,7 @@ export type ThemePreference = "system" | Theme;
 
 type Listener = (theme: Theme) => void;
 
-let preference: ThemePreference = "system"; // M2 接偏好设置持久化
+let preference: ThemePreference = "system"; // app.ts 启动水合 + changeTheme 持久化
 let system: Theme = "light";
 const listeners = new Set<Listener>();
 let bound = false;
@@ -52,7 +52,7 @@ function bindSystem(): void {
   }
 }
 
-/** M2 偏好设置页调用：切换强制浅/深 */
+/** 偏好设置页 / NavBar 快捷切换：强制浅/深（仅运行时，不落盘） */
 export function setThemePreference(p: ThemePreference): void {
   preference = p;
   notify();
@@ -82,7 +82,7 @@ export function useTheme(): Theme {
   return theme;
 }
 
-/** 当前 accent（D5：模块级状态，默认 blue；M2 偏好页接 setAccent 持久化） */
+/** 当前 accent（D5：模块级状态，默认 blue；偏好页 / app 启动水合负责持久化） */
 export function useAccent(): AccentKey {
   const [accent, setAccentState] = useState<AccentKey>(getAccent());
 

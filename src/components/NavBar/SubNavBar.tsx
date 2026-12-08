@@ -11,7 +11,7 @@ import Taro from "@tarojs/taro";
 import { goHomeTab } from "@/utils/nav";
 import type { ReactNode } from "react";
 
-import { CAP_RIGHT, STATUS_BAR } from "./NavBar";
+import { useNavMetrics } from "./NavBar";
 import "./NavBar.scss";
 import "./SubNavBar.scss";
 
@@ -26,6 +26,8 @@ interface SubNavBarProps {
 }
 
 export default function SubNavBar({ title, alpha = 0, progress = 0, action }: SubNavBarProps) {
+  // 顶栏几何跟随窗口变化（L16：折叠屏 / 分屏 / PC 微信）
+  const { statusBar, capRight } = useNavMetrics();
   // 返回兜底（H4 / P0-4）：分享卡片 / 朋友圈直达时页面栈只有 1 层，navigateBack
   // 无页可退 → switchTab 回首页；两个调用都补失败处理（栈满 / 页面不存在）
   const onBack = () => {
@@ -40,7 +42,7 @@ export default function SubNavBar({ title, alpha = 0, progress = 0, action }: Su
     <>
       <View className='nav-root'>
         <View className='nav-bg' style={{ opacity: alpha }} />
-        <View className='nav-row' style={{ paddingTop: `${STATUS_BAR}px`, paddingRight: `${CAP_RIGHT}px` }}>
+        <View className='nav-row' style={{ paddingTop: `${statusBar}px`, paddingRight: `${capRight}px` }}>
           <View
             className='sub-nav-back'
             hoverClass='row-press'
@@ -65,7 +67,7 @@ export default function SubNavBar({ title, alpha = 0, progress = 0, action }: Su
       </View>
       <View
         className='nav-spacer'
-        style={{ height: `calc(${STATUS_BAR}px + 88rpx)` }}
+        style={{ height: `calc(${statusBar}px + 88rpx)` }}
       />
     </>
   );

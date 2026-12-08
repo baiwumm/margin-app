@@ -8,6 +8,8 @@
  */
 import { View, Image } from "@tarojs/components";
 import Taro from "@tarojs/taro";
+import { useEffect, useState } from "react";
+
 import { changeTheme, useTheme } from "@/hooks/useTheme";
 import { searchUrl } from "@/utils/routes";
 
@@ -23,29 +25,48 @@ import { navigatePage } from "@/utils/nav";
 
 import "./NavBar.scss";
 
-/** 状态栏高度（px）——SubNavBar 复用同一套顶栏几何 */
-export const STATUS_BAR = (() => {
+/** 读一次顶栏几何（px）：状态栏高度 + 右上角胶囊占掉的右侧宽度 */
+function readMetrics(): { statusBar: number; capRight: number } {
+  let statusBar = 44;
+  let capRight = 0;
   try {
-    return Taro.getWindowInfo().statusBarHeight ?? 44;
+    // 状态栏高度；取不到时回落 44（iPhone 基准，不破坏原几何）
+    statusBar = Taro.getWindowInfo().statusBarHeight ?? 44;
   } catch {
-    return 44;
+    statusBar = 44;
   }
-})();
-
-/**
- * 微信右上角胶囊按钮占掉的右侧宽度（+8px 呼吸位），顶栏右侧内容必须让开它。
- * 实测 iPhone 12/13 档 cap.left=296 / windowWidth=390 ⇒ 预留 102px；取不到时回落 0
- * （不破坏原几何）。NavBar 与 SubNavBar 共用这一份，避免两栏各算各的。
- */
-export const CAP_RIGHT = (() => {
   try {
+    // 微信右上角胶囊按钮占宽（+8px 呼吸位）；实测 iPhone 12/13 档
+    // cap.left=296 / windowWidth=390 ⇒ 102px；取不到时回落 0
     const cap = Taro.getMenuButtonBoundingClientRect();
     const win = Taro.getWindowInfo().windowWidth;
-    return cap && cap.left ? Math.max(0, win - cap.left + 8) : 0;
+    capRight = cap && cap.left ? Math.max(0, win - cap.left + 8) : 0;
   } catch {
-    return 0;
+    capRight = 0;
   }
-})();
+  return { statusBar, capRight };
+}
+
+/** 初始快照（非 hook 消费方用：detail 的 SPY_LINE 等模块级常量）。
+ *  shortcut: 非 hook 消费方在折叠屏 / 分屏切换后仍是首帧值，升级时机 =
+ *  真机上发现锚点偏差时改为随 useNavMetrics 派生。 */
+const INITIAL_METRICS = readMetrics();
+/** 状态栏高度（px）——SubNavBar 复用同一套顶栏几何 */
+export const STATUS_BAR = INITIAL_METRICS.statusBar;
+/** 右上角胶囊占宽（px）——NavBar 与 SubNavBar 共用这一份 */
+export const CAP_RIGHT = INITIAL_METRICS.capRight;
+
+/** 顶栏几何 hook（L16）：折叠屏 / 分屏 / PC 微信窗口变化时跟随更新。
+ *  窗口尺寸不变时不触发重渲染（readMetrics 返回同值 ⇒ 对象新建但数值同）。 */
+export function useNavMetrics(): { statusBar: number; capRight: number } {
+  const [metrics, setMetrics] = useState(INITIAL_METRICS);
+  useEffect(() => {
+    const onChange = () => setMetrics(readMetrics());
+    Taro.onWindowResize(onChange);
+    return () => Taro.offWindowResize(onChange);
+  }, []);
+  return metrics;
+}
 
 /** 滚动渐显 alpha（scrollY/360 封顶 1），量化到 0.05 档 */
 export function navAlpha(scrollTop: number): number {
@@ -61,6 +82,7 @@ interface NavBarProps {
 export default function NavBar({ alpha = 0 }: NavBarProps) {
   const theme = useTheme();
   const dark = theme === "dark";
+  const { statusBar, capRight } = useNavMetrics();
 
   const onSearch = () => {
     // 步 7 接真：双层检索页（titles 后台预热已由首页 mount 发起）
@@ -78,8 +100,8 @@ export default function NavBar({ alpha = 0 }: NavBarProps) {
         <View
           className='nav-row'
           style={{
-            paddingTop: `${STATUS_BAR}px`,
-            paddingRight: `${CAP_RIGHT}px`,
+            paddingTop: `${statusBar}px`,
+            paddingRight: `${capRight}px`,
           }}
         >
           <View className='nav-logo'>
@@ -117,7 +139,7 @@ export default function NavBar({ alpha = 0 }: NavBarProps) {
       </View>
       <View
         className='nav-spacer'
-        style={{ height: `calc(${STATUS_BAR}px + 88rpx)` }}
+        style={{ height: `calc(${statusBar}px + 88rpx)` }}
       />
     </>
   );
