@@ -57,34 +57,49 @@ async function fetchAndCache<T>(
   path: string,
   buildId: string | null
 ): Promise<T | null> {
-  let fetched: T | null = null;
   try {
     const result = await getJson<T>(`${currentBase()}${path}`, { memo: true });
     if ("notModified" in result) {
       const cached = buildId ? await readCache(`api:${name}:${buildId}`) : null;
       return cached ? (JSON.parse(cached) as { data: T }).data : null;
     }
-    const { envelope } = result;
-    fetched = envelope.data;
-    const targetKey =
-      buildId && envelope.buildId === buildId
-        ? `api:${name}:${buildId}`
-        : // buildId 未落定（首屏预热）或已变（manifest 稍后清旧）：写信封自带的 buildId
-          `api:${name}:${envelope.buildId}`;
-    // 写盘单独隔离（D84/e）：网络成功但落盘失败（配额满等）不再吞掉已到手的数据，
-    // 照常返回给 UI；旧键清理也跳过（下次成功写入再收）
-    try {
-      await writeCache(targetKey, JSON.stringify(envelope));
-      // 驱逐时序（D84/a）：新键写成功后再删旧 buildId 的同名端点键——部署沿内
-      // 断网时旧键仍在，页面照常；每端点独立清理，先到达者先换新
-      await evictStaleKeysFor(name, envelope.buildId);
-    } catch {
-      // 落盘失败不降级返回 null（L2）：UI 拿到本次数据，缓存下次再收
+    let envelope = result.envelope;
+    // 备忘与 buildId（D84/f / L3）：memo 按 URL 键不感知 buildId，部署沿 30 秒内
+    // 会回放旧 envelope 并重建刚被驱逐的旧键。信封 buildId 与调用方期望不一致时
+    // 弃用备忘重发（memo: false）；重发仍不一致则如实接受（站点本身换了版本）
+    if (buildId && envelope.buildId !== buildId) {
+      const fresh = await getJson<T>(`${currentBase()}${path}`, {
+        memo: false,
+        dedupe: false,
+      });
+      if (!("notModified" in fresh)) envelope = fresh.envelope;
     }
-    return fetched;
+    return await persistAndReturn(name, buildId, envelope);
   } catch {
     return null; // 网络/解析失败：最坏读旧缓存（调用方已先给缓存）
   }
+}
+
+/** 写缓存 + 按端点清旧键 + 返回数据；写盘失败不吞数据（D84/e） */
+async function persistAndReturn<T>(
+  name: string,
+  buildId: string | null,
+  envelope: { buildId: string; data: T }
+): Promise<T> {
+  const targetKey =
+    buildId && envelope.buildId === buildId
+      ? `api:${name}:${buildId}`
+      : // buildId 未落定（首屏预热）或已变：写信封自带的 buildId
+        `api:${name}:${envelope.buildId}`;
+  try {
+    await writeCache(targetKey, JSON.stringify(envelope));
+    // 驱逐时序（D84/a）：新键写成功后再删旧 buildId 的同名端点键——部署沿内
+    // 断网时旧键仍在，页面照常；每端点独立清理，先到达者先换新
+    await evictStaleKeysFor(name, envelope.buildId);
+  } catch {
+    // 落盘失败不降级返回 null（L2）：UI 拿到本次数据，缓存下次再收
+  }
+  return envelope.data;
 }
 
 async function cachedData<T>(name: string, buildId: string): Promise<T | null> {

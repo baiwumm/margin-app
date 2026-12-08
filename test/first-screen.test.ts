@@ -225,4 +225,25 @@ describe("缓存三态回归（loadWithCache 原语义不变）", () => {
     await flush();
     expect(seen[seen.length - 1]).toEqual(sitePayload);
   });
+
+  it("备忘不回放旧 buildId（D84/f / L3）：部署沿 30 秒内重发新 envelope", async () => {
+    // 先以 bOld 热身（memo 记录 bOld envelope）
+    mp.json(SITE_URL, mp.envelope(sitePayload, "bOld"));
+    await warmFirstScreen();
+    await flush();
+
+    // 部署：manifest 变 bNew，site 返回 bNew envelope；bOld 键已被驱逐时序清掉
+    mp.json(MANIFEST_URL, mp.envelope(makeManifest("bNew")), '"e2"');
+    mp.json(SITE_URL, mp.envelope(sitePayload, "bNew"));
+    await checkForUpdate();
+
+    // 订阅 bNew：memo 命中回放 bOld envelope ⇒ 应弃用重发 bNew，不再重建旧键
+    const seen: SitePayload[] = [];
+    getSite("bNew", d => seen.push(d));
+    await flush();
+
+    expect(seen[seen.length - 1]).toEqual(sitePayload);
+    expect(await readCache("api:site:bNew")).toBeTruthy();
+    expect(await readCache("api:site:bOld")).toBe(null);
+  });
 });
