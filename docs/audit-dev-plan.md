@@ -96,14 +96,14 @@ P1-9 契约文档 ── 无依赖，纯文档，可随时穿插
 - 三态回归全过。
 - 真机：飞行模式冷装，首页不再是纯空白容器。
 
-- [ ] 改 `manifest.ts` catch 块
-- [ ] 改 `useManifest.ts` 收尾
-- [ ] 新增失败路径单测
-- [ ] `dist/` 检索 `process.` 为 0
-- [ ] 三态回归 + 四闸门
+- [x] 改 `manifest.ts` catch 块
+- [x] 改 `useManifest.ts` 收尾
+- [x] 新增失败路径单测
+- [x] `dist/` 检索 `process.` 为 0
+- [x] 三态回归 + 四闸门
 - [ ] 真机飞行模式冷装复看
-- [ ] 提交（建议 `fix: 移除 manifest 失败分支的 process.env 残留`）
-- [ ] 勾选本项，记录，进入下一项
+- [x] 提交（`fix: 移除 manifest 失败分支的 process.env 残留，bootstrap 收尾必达` @ 0cd27eb）
+- [x] 勾选本项，记录，进入下一项（真机复看后补勾）
 
 ---
 
@@ -621,3 +621,4 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 | --- | --- | --- | --- | --- | --- |
 | 前置 | 2026-12-08 | 3385b9f | docs（审计文档入库） | - | 非计划项；两份审计文档先入库 |
 | P0-1 | 2026-12-08 | 8c63d22 | ✅（install 验证） | - | 待用户推送后确认 Actions 全绿 |
+| P0-2 | 2026-12-08 | 0cd27eb | ✅（192 例，含三态回归） | 待复看（飞行模式冷装） | dist 检索 process. 0 命中 |
