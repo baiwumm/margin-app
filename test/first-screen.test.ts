@@ -213,4 +213,16 @@ describe("缓存三态回归（loadWithCache 原语义不变）", () => {
     expect(await readCache("api:site:bOld")).toBeTruthy();
     expect(seen).toEqual([]);
   });
+
+  it("写盘失败不吞数据（D84/e / L2）：网络成功落盘失败仍回 UI", async () => {
+    mp.json(SITE_URL, mp.envelope(sitePayload, "b1"));
+    // setStorage 抛错（配额满等）
+    mp.adapter.setStorage = async () => {
+      throw new Error("quota exceeded");
+    };
+    const seen: SitePayload[] = [];
+    getSite("b1", d => seen.push(d));
+    await flush();
+    expect(seen[seen.length - 1]).toEqual(sitePayload);
+  });
 });
