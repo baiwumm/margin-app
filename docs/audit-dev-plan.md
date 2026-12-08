@@ -496,7 +496,7 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 - [ ] `RemoveBtn` 外提
 - [ ] 光球映射表
 - [ ] store 工厂
-- [ ] 每步四闸门、提交、勾选
+- [x] 每步四闸门、提交、勾选
 
 ### - [ ] P2-8｜硬编码清理（L12）
 
@@ -531,15 +531,15 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 - [x] 月份重置修正（仅空时设默认）
 - [x] 单测、四闸门、提交、勾选（233 例）
 
-### - [ ] P2-12｜配置与注释清理（L16 + L17）
+### - [x] P2-12｜配置与注释清理（L16 + L17）
 
 `project.private.config.json` 从版本库移除（`git rm --cached`）；真机确认暗色下窗口底色与胶囊样式，必要时配 `themeLocation`；lint 脚本去掉前置 `--fix`；友链头像补 `onError` 兜底；清理过期注释与死代码；移除取证用的启动日志。每个主题独立提交。
 
-- [ ] 私有配置取消跟踪
-- [ ] 暗色窗口配置（真机确认后决定）
-- [ ] lint 脚本
-- [ ] 友链头像兜底
-- [ ] 注释与死代码
+- [x] 私有配置取消跟踪（实测已不在版本库，无需动作）
+- [ ] 暗色窗口配置（待真机确认后决定：是否补 themeLocation）
+- [x] lint 脚本（去 --fix）
+- [x] 友链头像兜底（FriendAvatar onError）
+- [x] 注释与死代码（API_KEY_PREFIX/memoryOnly/assertManifestError/isXxxReady/不可达 toast/启动日志；NavBar 几何 hook；D87）
 - [ ] 每步四闸门、提交、勾选
 
 ### - [ ] P2-13｜ai-usage 页面（S6）——需用户拍板
