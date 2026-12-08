@@ -37,12 +37,12 @@ describe("cache 读写", () => {
     expect(await readCache(keyOf("post-a", "b1"))).toBe(big);
   });
 
-  it("protected 键（manifest/prefs/snapshot）直写不参与 LRU", async () => {
+  it("protected 键（manifest/prefs/prefs:schema/api:lru）直写不参与 LRU", async () => {
     await writeCache("prefs", "{}");
-    await writeCache("snapshot", "{}");
+    await writeCache("prefs:schema", "{}");
     const lru = JSON.parse((await readCache("api:lru")) ?? "{}");
     expect(lru["prefs"]).toBeUndefined();
-    expect(lru["snapshot"]).toBeUndefined();
+    expect(lru["prefs:schema"]).toBeUndefined();
   });
 });
 
@@ -105,12 +105,12 @@ describe("cache buildId 失效清理", () => {
     mp.storage.set(keyOf("site", "bNew"), "new");
     mp.storage.set("manifest", "m");
     mp.storage.set("prefs", "p");
-    mp.storage.set("snapshot", "s");
+    mp.storage.set("prefs:schema", "s");
     const removed = await evictStaleBuildIds("bNew");
     expect(removed).toEqual([keyOf("site", "bOld")]);
     expect(mp.storage.has(keyOf("site", "bNew"))).toBe(true);
     expect(mp.storage.get("manifest")).toBe("m");
     expect(mp.storage.get("prefs")).toBe("p");
-    expect(mp.storage.get("snapshot")).toBe("s");
+    expect(mp.storage.get("prefs:schema")).toBe("s");
   });
 });

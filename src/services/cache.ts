@@ -1,11 +1,11 @@
 /**
  * 缓存层（api-contract §7 / D30）：
- * - 键约定：`api:<name>:<buildId>`（随版本失效）、`manifest`、`prefs`、`snapshot`
+ * - 键约定：`api:<name>:<buildId>`（随版本失效）、`manifest`、`prefs`
  * - 正文缓存 4MB 按字节 LRU（不按篇数）；单篇 >1MB 只留内存不落盘
- * - 快照与 prefs 不参与淘汰（D30：快照是备案万一失效的唯一兜底）
+ * - manifest 与 prefs 不参与淘汰（D30）；离线快照不做（D84：manifest/prefs 双键跨版本保留已兜底）
  * - 水位守卫：读 getStorageInfo（不写死配额），>70% 主动淘汰、>90% 停预取
  * - LRU 元数据存独立键 `api:lru`（{ key: { bytes, at } }），O(n) 淘汰足够
- *   （74 篇量级；正文条目实际 ≤100）
+ *   （83 篇量级；正文条目实际 ≤100）
  */
 import { platform } from "./platform";
 
@@ -13,10 +13,9 @@ export const KEY_MANIFEST = "manifest";
 export const KEY_PREFS = "prefs";
 /** prefs 结构版本戳（D75：siteFont 默认反转的一次性迁移），不参与淘汰 */
 export const KEY_PREFS_SCHEMA = "prefs:schema";
-export const KEY_SNAPSHOT = "snapshot";
 export const KEY_LRU = "api:lru";
 export const API_KEY_PREFIX = "api:";
-/** 可淘汰键 = api:<name>:<buildId>（lru/manifest/prefs/snapshot 排除） */
+/** 可淘汰键 = api:<name>:<buildId>（lru/manifest/prefs 排除） */
 const EVICTABLE_RE = /^api:[^:]+:[^:]+$/;
 
 /** 正文缓存字节预算（api-contract §7：4MB） */
@@ -51,7 +50,6 @@ function isProtectedKey(key: string): boolean {
     key === KEY_MANIFEST ||
     key === KEY_PREFS ||
     key === KEY_PREFS_SCHEMA ||
-    key === KEY_SNAPSHOT ||
     key === KEY_LRU
   );
 }
@@ -183,7 +181,7 @@ export async function enforceWaterMark(): Promise<void> {
 
 /* ── buildId 失效清理（api-contract §7：200 且 buildId 变 → 刷旧）──── */
 
-/** 删除所有非当前 buildId 的 api:<name>:<buildId> 键；manifest/prefs/snapshot 不动 */
+/** 删除所有非当前 buildId 的 api:<name>:<buildId> 键；manifest/prefs 不动 */
 export async function evictStaleBuildIds(currentBuildId: string): Promise<string[]> {
   const info = await platform().getStorageInfo();
   const removed: string[] = [];

@@ -271,8 +271,8 @@ interface TermIndex {
 | 版本标识 | buildId = git short sha + 内容 hash；**内容 hash 是主键**（浅克隆只影响可读性）；热力图按 `pubDatetime` 聚合，零 git 依赖 |
 | 服务端缓存 | ① 图片 `/_astro/*`：`max-age=31536000, immutable`（已上线生产，只加这一组）；② JSON `/api/v1/**`：维持 `max-age=0, must-revalidate` + 已有 ETag（304 只回头部），**不加长缓存**（路径不含 hash，强缓存会让新版发布后端上读到旧版） |
 | 端上启动 | ① 读本地缓存渲染（0 等待）② 后台 GET manifest（If-None-Match）③ 304 结束；200 且 buildId 变 → 后台刷新 + 清旧版本缓存 |
-| 存储键 | `api:<name>:<buildId>`、`manifest`、`prefs`（跨版本保留）；另有 `snapshot` / `api:lru` / `prefs:schema` / `manifest:etag` 及本地 store 键（`favorites` / `read-history` / `search-history`），全量以 `services/cache.ts` 常量为准 |
-| 正文缓存 | 总预算 **4 MB** 按字节 LRU，超出淘汰最旧；单篇 >1 MB 只留内存不缓存；**离线快照与 prefs 不参与淘汰**（快照是备案万一失效的唯一兜底） |
+| 存储键 | `api:<name>:<buildId>`、`manifest`、`prefs`（跨版本保留）；另有 `api:lru` / `prefs:schema` / `manifest:etag` 及本地 store 键（`favorites` / `read-history` / `search-history`），全量以 `services/cache.ts` 常量为准。离线快照不做（D84：manifest/prefs 双键跨版本保留已兜底） |
+| 正文缓存 | 总预算 **4 MB** 按字节 LRU，超出淘汰最旧；单篇 >1 MB 只留内存不缓存；**manifest 与 prefs 不参与淘汰** |
 | 存储上限 | 以 `wx.setStorage` 单 key ≈1 MB / 总配额 ≈10 MB 为设计边界；真机实测 10240 KB，代码读 `wx.getStorageInfo` 不写死常量 |
 | 水位守卫 | 冷启动读 `getStorageInfo`：已用 >70% 提前触发 LRU 淘汰；>90% 禁用预取 + 偏好设置给清理入口 |
 | 预取 / 省流 | **规划项未实现**（端上已实现的是 site/index 预热与水位停预取）：可见首屏预取前 3 篇正文，WiFi 放宽 6 篇；省流模式 = 列表与正文都用 `thumb` + 不预取 |

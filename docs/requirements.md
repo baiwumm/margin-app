@@ -249,8 +249,8 @@ graph TB
 | buildId | git short sha（可读标签）+ 内容 hash（**主键**）；热力图按 `pubDatetime` 聚合 |
 | 服务端缓存 | 图片 `/_astro/*` immutable；JSON 维持 must-revalidate + ETag（304） |
 | 启动流程 | ① 读缓存渲染（0 等待）② 后台 GET manifest（If-None-Match）③ 304 结束 / 200 且 buildId 变 → 后台刷新 + 清旧 |
-| 存储键 | `api:<name>:<buildId>` / `manifest` / `prefs`（跨版本保留）；另有 `snapshot` / `api:lru` / `prefs:schema` / `manifest:etag` 与本地 store 键（`favorites` / `read-history` / `search-history`），全量清单以 `services/cache.ts` 常量为准 |
-| 正文缓存 | 4 MB 按字节 LRU；单篇 >1MB 只留内存；**快照与 prefs 不参与淘汰** |
+| 存储键 | `api:<name>:<buildId>` / `manifest` / `prefs`（跨版本保留）；另有 `api:lru` / `prefs:schema` / `manifest:etag` 与本地 store 键（`favorites` / `read-history` / `search-history`），全量清单以 `services/cache.ts` 常量为准；离线快照不做（D84） |
+| 正文缓存 | 4 MB 按字节 LRU；单篇 >1MB 只留内存；**manifest 与 prefs 不参与淘汰** |
 | 水位守卫 | `getStorageInfo`：>70% 触发淘汰、>90% 停预取（真机实测配额 10MB） |
 | 预取 / 省流 | **规划项，未实现**（M0 时期设计留档）：首屏预取 3 篇（WiFi 6 篇）；省流 = 全用 thumb + 不预取。已实现的是 `warmFirstScreen`（site/index 预热）与 >90% 水位停预取 |
 
@@ -270,7 +270,7 @@ src/services/
 | --- | --- |
 | 统一响应 | 只认 HTTP 状态 + `ApiEnvelope`；4xx/5xx/超时/解析失败/schemaVersion 不认识 → 归一为 `LocalError` 枚举 |
 | 并发去重 | 同资源飞行中请求共享同一 Promise |
-| 降级 | 网络失败 → 缓存；无缓存 → 空态 + 重试（无内置 site 兜底对象）；**上次成功全量快照写 storage 且不随 buildId 清空** |
+| 降级 | 网络失败 → 缓存；无缓存 → 空态 + 重试（无内置 site 兜底对象）；manifest/prefs 跨版本保留（离线快照不做，D84） |
 | 域名 | `assetBase` 与 API baseURL 同取 `manifest.assetBase`，零硬编码 |
 | 错误上报 | 仅本地记录 + 微信自带数据，不接第三方埋点 |
 
