@@ -95,7 +95,23 @@ export function fullHeatmap(
   return { cols, months, years, max, total, rendered };
 }
 
-/** 热力图强度档（0–4）：0 = 无文空格；其余按 max 线性四档（mine 页同款） */
+/** 月份标签防碰撞（L11 去重：原实现只在 mine 页内联）：从左到右贪心，
+ *  相邻标签间距不足 minGap 列的直接不标——宁可少标也不叠字。返回新数组。 */
+export function pruneMonthLabels(
+  months: readonly (string | null)[],
+  minGap = 5
+): (string | null)[] {
+  const out = [...months];
+  let lastLabelCol = -99;
+  for (let i = 0; i < out.length; i++) {
+    if (out[i] === null) continue;
+    if (i - lastLabelCol < minGap) out[i] = null;
+    else lastLabelCol = i;
+  }
+  return out;
+}
+
+/** 热力图强度档（0–4）：0 = 无文空格；其余按 max 线性四档（mine / stats 同款） */
 export function heatLevel(count: number, max: number): 0 | 1 | 2 | 3 | 4 {
   if (count <= 0) return 0;
   if (max <= 0) return 1;

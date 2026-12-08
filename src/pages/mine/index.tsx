@@ -29,6 +29,7 @@ import {
 import { setSelectedTab } from "@/custom-tab-bar/store";
 import { BEIAN_SITE_URL, MINI_PROGRAM_BEIAN } from "@/config/site";
 import { setPrefs } from "@/utils/prefs";
+import { fullHeatmap, heatLevel, pruneMonthLabels } from "@/utils/statsData";
 import {
   PREFERENCE,
   aboutUrl,
@@ -99,50 +100,21 @@ export default function Mine() {
     [accent, theme]
   );
 
-  /** heatmap（稀疏：只含有文日）→ 近 53 周密集网格（GitHub 日历口径）：周日起始、
-   * 缺文日补 0、未来日不渲染。顺带算出月份标签落哪一列（GitHub 规则 = 含当月 1 号的列）
-   * 和窗口内单日最大值——强度按它线性分档，否则一年最多 3 篇时整张图只用得上最淡两档。 */
+  /** 近 53 周密集网格（GitHub 日历口径）：周日起始、缺文日补 0、未来日不渲染。
+   *  L11 去重：网格构建与月份标签防碰撞改用 utils/statsData 的 fullHeatmap /
+   *  pruneMonthLabels（原为 mine 页内联副本，与 stats 页已经分叉）。 */
   const heat = useMemo(() => {
-    const days = stats?.heatmap ?? [];
-    if (days.length === 0) return { cols: [], months: [], max: 0 };
-    const counts = new Map(days.map(d => [d.date, d.count]));
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const cur = new Date(today);
-    cur.setDate(cur.getDate() - cur.getDay() - (HEAT_WEEKS - 1) * 7);
-    const cols: number[][] = [];
-    const months: (string | null)[] = [];
-    let max = 0;
-    for (let w = 0; w < HEAT_WEEKS && cur <= today; w++) {
-      const col: number[] = [];
-      let monthStart = -1;
-      for (let i = 0; i < 7 && cur <= today; i++) {
-        if (cur.getDate() === 1) monthStart = cur.getMonth();
-        const key = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}-${String(cur.getDate()).padStart(2, "0")}`;
-        const c = counts.get(key) ?? 0;
-        if (c > max) max = c;
-        col.push(c);
-        cur.setDate(cur.getDate() + 1);
-      }
-      cols.push(col);
-      months.push(monthStart >= 0 ? `${monthStart + 1}月` : null);
-    }
-    /* 标签防碰撞：53 列摊 12 个月 ≈ 每 4.3 列一个，而「10月」宽约 2.7 列 ⇒ 相邻月必叠
-     * （实测 9月/10月 撞成「9月0月」）。按 GitHub 的做法从左到右贪心，间距不足 5 列的
-     * 直接不标——宁可少标也不叠字，且不需要「末列右对齐」那种特例。 */
-    let lastLabelCol = -99;
-    for (let i = 0; i < months.length; i++) {
-      if (months[i] === null) continue;
-      if (i - lastLabelCol < 5) months[i] = null;
-      else lastLabelCol = i;
-    }
-    return { cols, months, max };
+    const grid = fullHeatmap(stats?.heatmap ?? [], HEAT_WEEKS);
+    return {
+      cols: grid.cols,
+      months: pruneMonthLabels(grid.months),
+      max: grid.max,
+    };
   }, [stats]);
   const weeks = heat.cols;
 
-  /** 单日强度：按窗口内最大值线性分 1–4 档（最忙那天必落最深档） */
-  const levelOf = (count: number) =>
-    Math.min(4, Math.max(1, Math.ceil((count / (heat.max || 1)) * 4)));
+  /** 单日强度：按窗口内最大值线性分 1–4 档（共用 statsData.heatLevel） */
+  const levelOf = (count: number) => heatLevel(count, heat.max);
 
   /** 小节计数 = 窗口内贡献数（标题已标「近一年」，与 GitHub「N contributions in the
    * last year」同口径；全量 74 在上方统计卡） */

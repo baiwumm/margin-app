@@ -27,6 +27,27 @@ import {
 import type { PostMeta } from "@/types/api";
 import "./favorite.scss";
 
+/** 移除按钮（L11：原定义在 FavoritePage 渲染函数内，每次滚动渐变 alpha 变化都会
+ *  整组卸载重建；外提后引用稳定，与 memo 子卡搭配不重挂） */
+function RemoveBtn({
+  slug,
+  onRemove,
+}: {
+  slug: string;
+  onRemove: (slug: string) => void;
+}) {
+  return (
+    <View
+      className='fav-remove'
+      hoverClass='row-press'
+      hoverStayTime={80}
+      onClick={() => onRemove(slug)}
+    >
+      <Text>移除</Text>
+    </View>
+  );
+}
+
 export default function FavoritePage() {
   const rootCls = useRootClass();
   const { manifest } = useManifest();
@@ -55,17 +76,6 @@ export default function FavoritePage() {
     removeFavorite(slug);
     void Taro.showToast({ title: "已移除", icon: "none" });
   };
-
-  const RemoveBtn = ({ slug }: { slug: string }) => (
-    <View
-      className='fav-remove'
-      hoverClass='row-press'
-      hoverStayTime={80}
-      onClick={() => remove(slug)}
-    >
-      <Text>移除</Text>
-    </View>
-  );
 
   const live = items.filter(x => byslug.has(x.slug));
   const gone = items.filter(x => !byslug.has(x.slug));
@@ -108,7 +118,7 @@ export default function FavoritePage() {
                 return (
                   <View key={item.slug} className='fav-item'>
                     <PostCard post={meta} />
-                    <RemoveBtn slug={item.slug} />
+                    <RemoveBtn slug={item.slug} onRemove={remove} />
                   </View>
                 );
               })}
@@ -116,7 +126,7 @@ export default function FavoritePage() {
                 <View key={item.slug} className='fav-gone'>
                   <Text className='fav-gone-slug'>{item.slug}</Text>
                   <Text className='fav-gone-hint'>文章已不存在</Text>
-                  <RemoveBtn slug={item.slug} />
+                  <RemoveBtn slug={item.slug} onRemove={remove} />
                 </View>
               ))}
             </View>

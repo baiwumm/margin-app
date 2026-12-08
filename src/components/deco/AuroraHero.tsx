@@ -16,47 +16,12 @@ import {
 } from "@/config/accent";
 import { useEffect, useState } from "react";
 
-import orb1BlueLight from "@/assets/aurora/orb-1-blue-light.png";
-import orb1BlueDark from "@/assets/aurora/orb-1-blue-dark.png";
-import orb1GreenLight from "@/assets/aurora/orb-1-green-light.png";
-import orb1GreenDark from "@/assets/aurora/orb-1-green-dark.png";
-import orb1PurpleLight from "@/assets/aurora/orb-1-purple-light.png";
-import orb1PurpleDark from "@/assets/aurora/orb-1-purple-dark.png";
-import orb1OrangeLight from "@/assets/aurora/orb-1-orange-light.png";
-import orb1OrangeDark from "@/assets/aurora/orb-1-orange-dark.png";
-import orb1RoseLight from "@/assets/aurora/orb-1-rose-light.png";
-import orb1RoseDark from "@/assets/aurora/orb-1-rose-dark.png";
-import orb3BlueLight from "@/assets/aurora/orb-3-blue-light.png";
-import orb3BlueDark from "@/assets/aurora/orb-3-blue-dark.png";
-import orb3GreenLight from "@/assets/aurora/orb-3-green-light.png";
-import orb3GreenDark from "@/assets/aurora/orb-3-green-dark.png";
-import orb3PurpleLight from "@/assets/aurora/orb-3-purple-light.png";
-import orb3PurpleDark from "@/assets/aurora/orb-3-purple-dark.png";
-import orb3OrangeLight from "@/assets/aurora/orb-3-orange-light.png";
-import orb3OrangeDark from "@/assets/aurora/orb-3-orange-dark.png";
-import orb3RoseLight from "@/assets/aurora/orb-3-rose-light.png";
-import orb3RoseDark from "@/assets/aurora/orb-3-rose-dark.png";
-import orb2Light from "@/assets/aurora/orb-2-light.png";
-import orb2Dark from "@/assets/aurora/orb-2-dark.png";
 
+import { ORB1, ORB2, ORB3 } from "@/config/auroraOrbs";
 import TerminalBadge from "./TerminalBadge";
 import "./AuroraHero.scss";
 
-/** 光球素材表：orb1/orb3 跟 accent（margin 25%/12% 峰值已烘焙），orb2 跟主题 */
-const ORB1: Record<AccentKey, { light: string; dark: string }> = {
-  blue: { light: orb1BlueLight, dark: orb1BlueDark },
-  green: { light: orb1GreenLight, dark: orb1GreenDark },
-  purple: { light: orb1PurpleLight, dark: orb1PurpleDark },
-  orange: { light: orb1OrangeLight, dark: orb1OrangeDark },
-  rose: { light: orb1RoseLight, dark: orb1RoseDark },
-};
-const ORB3: Record<AccentKey, { light: string; dark: string }> = {
-  blue: { light: orb3BlueLight, dark: orb3BlueDark },
-  green: { light: orb3GreenLight, dark: orb3GreenDark },
-  purple: { light: orb3PurpleLight, dark: orb3PurpleDark },
-  orange: { light: orb3OrangeLight, dark: orb3OrangeDark },
-  rose: { light: orb3RoseLight, dark: orb3RoseDark },
-};
+/** 光球素材表已抽到 @/config/auroraOrbs（L11 去重），此处只保留数据消费 */
 
 interface AuroraHeroProps {
   /** 终端徽章路径段（/tags、/galleries…） */
@@ -85,7 +50,7 @@ export default function AuroraHero({
   return (
     <View className='aurora-hero'>
       <Image className='aurora-orb aurora-orb-1' src={ORB1[accent][theme]} />
-      <Image className='aurora-orb aurora-orb-2' src={theme === "dark" ? orb2Dark : orb2Light} />
+      <Image className='aurora-orb aurora-orb-2' src={ORB2[theme]} />
       <Image className='aurora-orb aurora-orb-3' src={ORB3[accent][theme]} />
       <View className='aurora-hero-body'>
         <TerminalBadge path={path} trail={trail} />
