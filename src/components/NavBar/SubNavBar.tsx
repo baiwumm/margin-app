@@ -24,6 +24,16 @@ interface SubNavBarProps {
 }
 
 export default function SubNavBar({ title, alpha = 0, progress = 0, action }: SubNavBarProps) {
+  // 返回兜底（H4 / P0-4）：分享卡片 / 朋友圈直达时页面栈只有 1 层，navigateBack
+  // 无页可退 → switchTab 回首页；两个调用都补失败处理（栈满 / 页面不存在）
+  const onBack = () => {
+    if (Taro.getCurrentPages().length > 1) {
+      void Taro.navigateBack({ fail: () => void Taro.switchTab({ url: "/pages/home/index" }) });
+      return;
+    }
+    void Taro.switchTab({ url: "/pages/home/index" });
+  };
+
   return (
     <>
       <View className='nav-root'>
@@ -33,7 +43,7 @@ export default function SubNavBar({ title, alpha = 0, progress = 0, action }: Su
             className='sub-nav-back'
             hoverClass='row-press'
             hoverStayTime={80}
-            onClick={() => void Taro.navigateBack()}
+            onClick={onBack}
           >
             <View className='sub-nav-chevron' />
           </View>
