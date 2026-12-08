@@ -16,6 +16,7 @@ import { currentBase } from "@/services/api/manifest";
 import { resolveInlineLink } from "@/utils/inlineLink";
 import { postDetailUrl } from "@/utils/routes";
 import type { Block } from "@/types/api";
+import { navigatePage } from "@/utils/nav";
 
 type CardData = {
   title: string;
@@ -38,7 +39,7 @@ export default function LinkCardBlock({ data }: { data: CardData }) {
 
   const onTap = () => {
     if (inSitePost) {
-      void Taro.navigateTo({ url: postDetailUrl(inSitePost.slug) });
+      navigatePage(postDetailUrl(inSitePost.slug));
       return;
     }
     void Taro.showToast({ title: `已复制 ${data.action === "打开链接" ? "链接" : "视频地址"}`, icon: "none" });

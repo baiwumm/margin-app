@@ -11,7 +11,7 @@
  * 确认或点结果时记历史。
  */
 import { Input, Text, View } from "@tarojs/components";
-import Taro, { usePageScroll } from "@tarojs/taro";
+import { usePageScroll } from "@tarojs/taro";
 import { useEffect, useMemo, useState } from "react";
 
 import PageBackdrop from "@/components/deco/PageBackdrop";
@@ -36,6 +36,7 @@ import type {
   SearchTermsPayload,
   SearchTitlesPayload,
 } from "@/types/api";
+import { navigatePage } from "@/utils/nav";
 import "./index.scss";
 
 /** 渲染切片每页条数（M4 / P1-4） */
@@ -246,9 +247,7 @@ export default function SearchPage() {
                           hoverStayTime={80}
                           onClick={() => {
                             remember(query);
-                            void Taro.navigateTo({
-                              url: `/pagesA/post/detail?slug=${encodeURIComponent(r.doc.slug)}`,
-                            });
+                            navigatePage(`/pagesA/post/detail?slug=${encodeURIComponent(r.doc.slug)}`);
                           }}
                         >
                           <Text className='post-card-title'>{r.doc.title}</Text>

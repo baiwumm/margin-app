@@ -42,6 +42,7 @@ import {
   statsUrl,
 } from "@/utils/routes";
 import type { Stats } from "@/types/api";
+import { navigatePage } from "@/utils/nav";
 import "./mine.scss";
 
 /** 功能列表行（design.md §3；路由 M2 偏好 / M4 已就绪八行，「关于」为步 5 新增） */
@@ -153,43 +154,43 @@ export default function Mine() {
   const onRow = (key: string, label: string) => {
     // M2 偏好 / M4 步 1/3/4/5 归档·友链·项目·关于·免责已就绪；其余（收藏/历史/联系）后续步骤
     if (key === "prefs") {
-      void Taro.navigateTo({ url: PREFERENCE });
+      navigatePage(PREFERENCE);
       return;
     }
     if (key === "favorites") {
-      void Taro.navigateTo({ url: favoriteUrl() });
+      navigatePage(favoriteUrl());
       return;
     }
     if (key === "history") {
-      void Taro.navigateTo({ url: historyUrl() });
+      navigatePage(historyUrl());
       return;
     }
     if (key === "archive") {
-      void Taro.navigateTo({ url: archiveUrl() });
+      navigatePage(archiveUrl());
       return;
     }
     if (key === "friends") {
-      void Taro.navigateTo({ url: friendsUrl() });
+      navigatePage(friendsUrl());
       return;
     }
     if (key === "projects") {
-      void Taro.navigateTo({ url: projectsUrl() });
+      navigatePage(projectsUrl());
       return;
     }
     if (key === "stats") {
-      void Taro.navigateTo({ url: statsUrl() });
+      navigatePage(statsUrl());
       return;
     }
     if (key === "contact") {
-      void Taro.navigateTo({ url: contactUrl() });
+      navigatePage(contactUrl());
       return;
     }
     if (key === "about") {
-      void Taro.navigateTo({ url: aboutUrl() });
+      navigatePage(aboutUrl());
       return;
     }
     if (key === "disclaimer") {
-      void Taro.navigateTo({ url: disclaimerUrl() });
+      navigatePage(disclaimerUrl());
       return;
     }
     void Taro.showToast({ title: `${label}即将上线`, icon: "none" });

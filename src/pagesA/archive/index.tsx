@@ -10,7 +10,7 @@
  * 二级页用紧凑头（画廊详情同款先例）。
  */
 import { Text, View } from "@tarojs/components";
-import Taro, { usePageScroll } from "@tarojs/taro";
+import { usePageScroll } from "@tarojs/taro";
 import { useMemo, useState } from "react";
 
 import { navAlpha } from "@/components/NavBar/NavBar";
@@ -21,6 +21,7 @@ import { useManifest } from "@/hooks/useManifest";
 import { useRootClass } from "@/hooks/useTheme";
 import { archiveDay, archiveGroups } from "@/utils/archives";
 import { postDetailUrl } from "@/utils/routes";
+import { navigatePage } from "@/utils/nav";
 import "./index.scss";
 
 export default function ArchivePage() {
@@ -35,7 +36,7 @@ export default function ArchivePage() {
   const yearCount = groups.length;
 
   const open = (slug: string) => {
-    void Taro.navigateTo({ url: postDetailUrl(slug) });
+    navigatePage(postDetailUrl(slug));
   };
 
   return (

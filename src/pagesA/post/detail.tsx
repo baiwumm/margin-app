@@ -43,6 +43,7 @@ import { readCache } from "@/services/cache";
 import { postDetailUrl } from "@/utils/routes";
 import { getPrefs, prefsClass, subscribePrefs } from "@/utils/prefs";
 import type { PostDetail, PostMeta } from "@/types/api";
+import { navigatePage } from "@/utils/nav";
 import "./detail.scss";
 
 /** 视口高（滚动进度分母与「返回顶部」浮现阈值用） */
@@ -190,7 +191,7 @@ export default function PostDetailPage() {
 
   const open = (next: string) => {
     // 上下篇用 redirectTo 换页：连续翻文不会把页面栈堆到 10 层上限，返回仍回来源页
-    void Taro.redirectTo({ url: postDetailUrl(next) });
+    navigatePage(postDetailUrl(next));
   };
 
   /* ── 分享（M2 步 10）────────────────────────────────────────────

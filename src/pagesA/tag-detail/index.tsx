@@ -7,7 +7,7 @@
  * （PostMeta.tags 即显示名，探针 m4-tag-probe.mjs 实量 146/146）。
  */
 import { Text, View } from "@tarojs/components";
-import Taro, { usePageScroll, useRouter } from "@tarojs/taro";
+import { usePageScroll, useRouter } from "@tarojs/taro";
 import { useMemo, useState } from "react";
 
 import PageBackdrop from "@/components/deco/PageBackdrop";
@@ -19,6 +19,7 @@ import { useManifest } from "@/hooks/useManifest";
 import { useRootClass } from "@/hooks/useTheme";
 import { postsByTag, relatedTags } from "@/utils/tags";
 import { tagDetailUrl } from "@/utils/routes";
+import { navigatePage } from "@/utils/nav";
 import "./index.scss";
 
 export default function TagDetailPage() {
@@ -44,7 +45,7 @@ export default function TagDetailPage() {
   const related = useMemo(() => relatedTags(posts ?? [], displayName, 8), [posts, displayName]);
 
   const openTag = (name: string) => {
-    void Taro.navigateTo({ url: tagDetailUrl(name) });
+    navigatePage(tagDetailUrl(name));
   };
 
   return (

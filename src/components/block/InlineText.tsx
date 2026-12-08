@@ -10,6 +10,7 @@ import Taro from "@tarojs/taro";
 import { postDetailUrl, tagDetailUrl } from "@/utils/routes";
 import { resolveInlineLink } from "@/utils/inlineLink";
 import type { Inline } from "@/types/api";
+import { navigatePage } from "@/utils/nav";
 
 export function InlineText({ inlines }: { inlines: Inline[] }) {
   return (
@@ -39,11 +40,11 @@ function InlineNode({ inline }: { inline: Inline }) {
   const onClick = () => {
     const target = resolveInlineLink(link.href);
     if (target.kind === "post") {
-      void Taro.navigateTo({ url: postDetailUrl(target.slug) });
+      navigatePage(postDetailUrl(target.slug));
       return;
     }
     if (target.kind === "tag") {
-      void Taro.navigateTo({ url: tagDetailUrl(target.name) });
+      navigatePage(tagDetailUrl(target.name));
       return;
     }
     void Taro.showToast({ title: "已复制链接", icon: "none" });

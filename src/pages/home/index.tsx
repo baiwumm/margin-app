@@ -26,6 +26,7 @@ import { setSelectedTab } from "@/custom-tab-bar/store";
 import { archiveUrl } from "@/utils/routes";
 import PostCard from "@/components/business/PostCard";
 import type { PostMeta } from "@/types/api";
+import { navigatePage } from "@/utils/nav";
 import "./home.scss";
 
 /** RECENT 初始片量 = margin SITE.postPerIndex */
@@ -195,7 +196,7 @@ export default function Home() {
               className='home-cta'
               hoverClass='home-cta-press'
               hoverStayTime={80}
-              onClick={() => void Taro.navigateTo({ url: archiveUrl() })}
+              onClick={() => navigatePage(archiveUrl())}
             >
               <Text className='home-cta-text'>查看全部文章</Text>
               <Text className='home-cta-arrow'>→</Text>

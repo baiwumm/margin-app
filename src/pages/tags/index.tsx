@@ -6,8 +6,8 @@
  * 不用彩色块（D14：margin 标签卡 = 细边框 + accent 交互，契约三色字段不消费）。
  */
 import { View, Text } from "@tarojs/components";
+import { useDidShow, usePageScroll } from "@tarojs/taro";
 import { useMemo, useState } from "react";
-import Taro, { useDidShow, usePageScroll } from "@tarojs/taro";
 
 import NavBar, { navAlpha } from "@/components/NavBar/NavBar";
 import PageBackdrop from "@/components/deco/PageBackdrop";
@@ -17,6 +17,7 @@ import { useManifest } from "@/hooks/useManifest";
 import { useRootClass } from "@/hooks/useTheme";
 import { setSelectedTab } from "@/custom-tab-bar/store";
 import { tagDetailUrl } from "@/utils/routes";
+import { navigatePage } from "@/utils/nav";
 import "./tags.scss";
 
 export default function Tags() {
@@ -53,7 +54,7 @@ export default function Tags() {
               className='tag-card'
               hoverClass='tag-card-press'
               hoverStayTime={80}
-              onClick={() => void Taro.navigateTo({ url: tagDetailUrl(tag.name) })}
+              onClick={() => navigatePage(tagDetailUrl(tag.name))}
               style={{
                 animation: "rise-in 0.4s ease both",
                 animationDelay: `${Math.min(i * 50, 300)}ms`,

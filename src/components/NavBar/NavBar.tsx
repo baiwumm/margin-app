@@ -19,6 +19,7 @@ import searchLight from "@/assets/deco/icon-search-light.png";
 import searchDark from "@/assets/deco/icon-search-dark.png";
 import moonLight from "@/assets/deco/icon-moon-light.png";
 import sunDark from "@/assets/deco/icon-sun-dark.png";
+import { navigatePage } from "@/utils/nav";
 
 import "./NavBar.scss";
 
@@ -63,7 +64,7 @@ export default function NavBar({ alpha = 0 }: NavBarProps) {
 
   const onSearch = () => {
     // 步 7 接真：双层检索页（titles 后台预热已由首页 mount 发起）
-    void Taro.navigateTo({ url: searchUrl() });
+    navigatePage(searchUrl());
   };
   const onToggleTheme = () => {
     // M7：写运行时单例 + 落 prefs，与偏好页同一状态源（杀进程重进仍是新主题）

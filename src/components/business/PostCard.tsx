@@ -7,12 +7,12 @@
  * accent 字色）；缺省 undefined 时渲染与旧版逐字一致（home/标签详情不受影响）。
  */
 import { Text, View } from "@tarojs/components";
-import Taro from "@tarojs/taro";
 
 import { postDetailUrl } from "@/utils/routes";
 import { formatDateLocal } from "@/utils/date";
 import { highlightSegments } from "@/utils/search";
 import type { PostMeta } from "@/types/api";
+import { navigatePage } from "@/utils/nav";
 import "./PostCard.scss";
 
 export default function PostCard({
@@ -48,7 +48,7 @@ export default function PostCard({
       className={`post-card card ${featured ? "card-featured" : ""}`}
       hoverClass='card-press'
       hoverStayTime={80}
-      onClick={() => void Taro.navigateTo({ url: postDetailUrl(post.slug) })}
+      onClick={() => navigatePage(postDetailUrl(post.slug))}
     >
       <Text className='post-card-title'>{renderSegs(titleSegs, post.title)}</Text>
       <View className='post-card-meta'>

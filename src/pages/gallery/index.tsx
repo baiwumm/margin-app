@@ -22,6 +22,7 @@ import { useRootClass } from "@/hooks/useTheme";
 import { setSelectedTab } from "@/custom-tab-bar/store";
 import { galleryDetailUrl } from "@/utils/routes";
 import type { GalleryPhoto } from "@/types/api";
+import { navigatePage } from "@/utils/nav";
 import "./gallery.scss";
 
 export default function Gallery() {
@@ -114,7 +115,7 @@ export default function Gallery() {
                 className='gallery-card card card-gallery'
                 hoverClass='card-press'
                 hoverStayTime={80}
-                onClick={() => void Taro.navigateTo({ url: galleryDetailUrl(g.slug) })}
+                onClick={() => navigatePage(galleryDetailUrl(g.slug))}
                 style={{
                   animation: "rise-in 0.4s ease both",
                   animationDelay: `${Math.min(i * 50, 300)}ms`,

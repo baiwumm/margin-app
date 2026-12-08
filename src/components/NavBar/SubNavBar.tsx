@@ -7,6 +7,8 @@
  */
 import { Text, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
+
+import { goHomeTab } from "@/utils/nav";
 import type { ReactNode } from "react";
 
 import { CAP_RIGHT, STATUS_BAR } from "./NavBar";
@@ -28,10 +30,10 @@ export default function SubNavBar({ title, alpha = 0, progress = 0, action }: Su
   // 无页可退 → switchTab 回首页；两个调用都补失败处理（栈满 / 页面不存在）
   const onBack = () => {
     if (Taro.getCurrentPages().length > 1) {
-      void Taro.navigateBack({ fail: () => void Taro.switchTab({ url: "/pages/home/index" }) });
+      void Taro.navigateBack({ fail: goHomeTab });
       return;
     }
-    void Taro.switchTab({ url: "/pages/home/index" });
+    goHomeTab();
   };
 
   return (
