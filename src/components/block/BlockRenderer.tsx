@@ -8,6 +8,7 @@ import { memo } from "react";
 import type { Block } from "@/types/api";
 import MomentVideo from "@/components/media/MomentVideo";
 import { selfHostedVideoSrc } from "@/utils/momentVideo";
+import { classifyUnknown } from "@/utils/unknownBlock";
 import { CodeBlock } from "./CodeBlock";
 import { InlineText } from "./InlineText";
 import { BlockImage } from "./BlockImage";
@@ -26,13 +27,13 @@ export const BlockRenderer = memo(function BlockRenderer({
   return (
     <View className='blocks'>
       {blocks.map((block, i) => (
-        <BlockView key={i} block={block} />
+        <BlockView key={i} block={block} index={i} />
       ))}
     </View>
   );
 });
 
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, index }: { block: Block; index: number }) {
   switch (block.t) {
     case "p":
       return (
@@ -106,12 +107,24 @@ function BlockView({ block }: { block: Block }) {
       ) : (
         <VideoCard block={block} />
       );
-    case "unknown":
+    case "unknown": {
+      // 横幅降噪（D83）：纯标签不渲染；<Video … /> 转视频渲染；其余维持横幅
+      const cls = classifyUnknown(block.raw);
+      if (cls.kind === "skip") return null;
+      if (cls.kind === "video") {
+        const data = cls.data;
+        return selfHostedVideoSrc(data.src) ? (
+          <MomentVideo video={data} uid={`u${index}-${(data.src ?? data.id ?? "v").slice(-8)}`} />
+        ) : (
+          <VideoCard block={data} />
+        );
+      }
       return (
         <View className='block-unknown'>
           <View className='block-unknown-note'>该内容暂不支持在小程序内展示</View>
         </View>
       );
+    }
     default:
       return null;
   }
