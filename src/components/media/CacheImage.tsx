@@ -1,6 +1,8 @@
 /**
  * CacheImage 三态组件（requirements §4.1）：占位色（avgColor）→ 加载 → 完成/失败。
- * 布局不抖动：width/height 决定占位比例；加载不白闪：avgColor 垫底。
+ * 布局不抖动：aspectRatio 决定占位比例（M5 修复：无论 mode，都用原图
+ * height/width 下发——各变体等比，原图比例通用；此前只在 aspectFill 下发且
+ * 误用变体宽作分母，widthFix 完全没占位，长文滚动跳动）。加载不白闪：avgColor 垫底。
  * 懒加载 lazy；预览用 Taro.previewImage（design.md §4，M2 接长按保存）。
  */
 import { Image, View } from "@tarojs/components";
@@ -39,7 +41,7 @@ export function CacheImage({
 }: CacheImageProps) {
   const [state, setState] = useState<LoadState>("idle");
   const url = asset[variant];
-  const width = asset[`${variant}Width`];
+  const width = asset.width;
   const ratio = width > 0 && asset.height > 0 ? asset.height / width : 0;
 
   return (
@@ -47,9 +49,7 @@ export function CacheImage({
       className={`cache-image ${className ?? ""}`}
       style={{
         backgroundColor: asset.avgColor,
-        ...(ratio > 0 && mode === "aspectFill"
-          ? { aspectRatio: `${width} / ${asset.height}` }
-          : {}),
+        ...(ratio > 0 ? { aspectRatio: `${width} / ${asset.height}` } : {}),
       }}
     >
       <Image
