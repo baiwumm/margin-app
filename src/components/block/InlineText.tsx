@@ -1,9 +1,14 @@
 /**
  * Inline 文本渲染：text / code / br + bold / italic / strike / link 修饰。
- * link 一期不外跳（D2/D6）：站内链接留待 M2 路由，外链长按复制（视觉上区分色）。
+ * link 点击口径（D80，沿用 linkcard 的 D8 规则）：站内文章 / 标签进对应详情页，
+ * 其余复制地址 + toast。头注释原「长按复制」与外层 userSelect 的长按选择手势
+ * 冲突，放弃；<Text> 不支持按压态类，不加按压反馈。
  */
 import { Text } from "@tarojs/components";
+import Taro from "@tarojs/taro";
 
+import { postDetailUrl, tagDetailUrl } from "@/utils/routes";
+import { resolveInlineLink } from "@/utils/inlineLink";
 import type { Inline } from "@/types/api";
 
 export function InlineText({ inlines }: { inlines: Inline[] }) {
@@ -29,5 +34,24 @@ function InlineNode({ inline }: { inline: Inline }) {
   ]
     .filter(Boolean)
     .join(" ");
-  return <Text className={cls || undefined}>{inline.v}</Text>;
+  const link = inline.link;
+  if (!link) return <Text className={cls || undefined}>{inline.v}</Text>;
+  const onClick = () => {
+    const target = resolveInlineLink(link.href);
+    if (target.kind === "post") {
+      void Taro.navigateTo({ url: postDetailUrl(target.slug) });
+      return;
+    }
+    if (target.kind === "tag") {
+      void Taro.navigateTo({ url: tagDetailUrl(target.name) });
+      return;
+    }
+    void Taro.showToast({ title: "已复制链接", icon: "none" });
+    void Taro.setClipboardData({ data: target.url });
+  };
+  return (
+    <Text className={cls || undefined} onClick={onClick}>
+      {inline.v}
+    </Text>
+  );
 }

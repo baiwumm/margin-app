@@ -13,6 +13,7 @@ import { Image, Text, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 
 import { currentBase } from "@/services/api/manifest";
+import { resolveInlineLink } from "@/utils/inlineLink";
 import { postDetailUrl } from "@/utils/routes";
 import type { Block } from "@/types/api";
 
@@ -25,22 +26,19 @@ type CardData = {
   action: string;
 };
 
-function postSlug(href: string): string | null {
-  const m = /^\/posts\/([^/]+)/.exec(href);
-  return m ? decodeURIComponent(m[1]) : null;
-}
-
 function hostname(href: string): string {
   const m = /^https?:\/\/([^/]+)/.exec(href);
   return m ? m[1] : href;
 }
 
 export default function LinkCardBlock({ data }: { data: CardData }) {
-  const slug = postSlug(data.href);
+  // 站内判定收口到 resolveInlineLink（D80，L7）：相对与同域绝对地址都导航，子域视为外链
+  const target = resolveInlineLink(data.href);
+  const inSitePost = target.kind === "post" ? target : null;
 
   const onTap = () => {
-    if (slug) {
-      void Taro.navigateTo({ url: postDetailUrl(slug) });
+    if (inSitePost) {
+      void Taro.navigateTo({ url: postDetailUrl(inSitePost.slug) });
       return;
     }
     void Taro.showToast({ title: `已复制 ${data.action === "打开链接" ? "链接" : "视频地址"}`, icon: "none" });
@@ -65,7 +63,7 @@ export default function LinkCardBlock({ data }: { data: CardData }) {
       <View className='link-card-body'>
         <Text className='link-card-title'>{data.title}</Text>
         {data.desc ? <Text className='link-card-desc'>{data.desc}</Text> : null}
-        {!slug ? <Text className='link-card-domain'>{hostname(data.href)}</Text> : null}
+        {!inSitePost ? <Text className='link-card-domain'>{hostname(data.href)}</Text> : null}
       </View>
       <Text className='link-card-action'>{data.action}</Text>
     </View>
@@ -102,7 +100,7 @@ export function LinkCardOf({ block }: { block: Extract<Block, { t: "linkcard" }>
         desc: block.desc,
         icon: block.icon,
         href: block.href,
-        action: postSlug(block.href) ? "阅读" : "打开",
+        action: resolveInlineLink(block.href).kind === "post" ? "阅读" : "打开",
       }}
     />
   );

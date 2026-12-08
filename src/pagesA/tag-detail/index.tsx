@@ -31,8 +31,17 @@ export default function TagDetailPage() {
   const [alpha, setAlpha] = useState(0);
   usePageScroll(p => setAlpha(navAlpha(p.scrollTop)));
 
-  const list = useMemo(() => postsByTag(posts ?? [], tag), [posts, tag]);
-  const related = useMemo(() => relatedTags(posts ?? [], tag, 8), [posts, tag]);
+  // 行内 /tags/<slug>/ 链接携 slug 进入（D80）：slug 与显示名可能大小写/分隔符
+  // 不一致（线上 markdown vs Markdown、ai-编程 vs AI 编程）， posts 到位后按
+  // 归一化形式回揑显示名；站内其他入口传的本来就是显示名，恒为原值
+  const displayName = useMemo(() => {
+    if (!posts) return tag;
+    const norm = (s: string) => s.toLowerCase().replace(/[\s_-]+/g, "");
+    return [...new Set(posts.flatMap(p => p.tags))].find(t => norm(t) === norm(tag)) ?? tag;
+  }, [posts, tag]);
+
+  const list = useMemo(() => postsByTag(posts ?? [], displayName), [posts, displayName]);
+  const related = useMemo(() => relatedTags(posts ?? [], displayName, 8), [posts, displayName]);
 
   const openTag = (name: string) => {
     void Taro.navigateTo({ url: tagDetailUrl(name) });
@@ -41,12 +50,12 @@ export default function TagDetailPage() {
   return (
     <View className={`page page-bg ${rootCls}`}>
       <PageBackdrop />
-      <SubNavBar title={tag} alpha={alpha} />
+      <SubNavBar title={displayName} alpha={alpha} />
       <View className='page-body tag-detail'>
         <View className='tag-header'>
           <Text className='tag-header-eyebrow'>Tag:</Text>
-          <Text className='tag-header-name'>{tag}</Text>
-          <Text className='tag-header-desc'>包含标签「{tag}」的全部内容。</Text>
+          <Text className='tag-header-name'>{displayName}</Text>
+          <Text className='tag-header-desc'>包含标签「{displayName}」的全部内容。</Text>
           {posts ? (
             <View className='tag-header-count'>
               <Text className='tag-header-count-text'>{list.length} 篇</Text>
