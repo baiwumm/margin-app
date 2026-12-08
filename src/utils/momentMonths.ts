@@ -4,9 +4,13 @@
  * 月份一律用 "YYYY-MM" 字符串表示 —— 字典序即时间序，比较不需要 Date。
  */
 
-/** 月份键（按 pubDatetime 端上聚合） */
+/** 月份键（端上聚合）：统一用**本地时区**，与卡片展示的 formatMomentDate 同口径。
+ *  原实现取 ISO 前 7 位（= UTC 月份），UTC 月末 16 点后的瞬间会落到上一个月，
+ *  与卡片上显示的日期对不上（L15）。非法日期回落前 7 位。 */
 export function monthKey(iso: string): string {
-  return iso.slice(0, 7);
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso.slice(0, 7);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 }
 
 /** 月份位移（n 可为负）；年份足够大时 total 恒正，取模不会翻负 */

@@ -64,10 +64,11 @@ export default function MomentPage() {
         got = true;
         if (list && list.length > 0) {
           setMoments(list);
-          // 默认选中最近有数据的月份，窗口对齐到所在半年
+          // 默认选中最近有数据的月份，窗口对齐到所在半年（L15：只在为空时设，
+          // 否则网络回填会把用户已切换的月份重置回最新月）
           const first = monthKey(list[0].pubDatetime);
-          setMonth(first);
-          setWinStart(windowStartFor(first));
+          setMonth(prev => prev || first);
+          setWinStart(prev => prev || windowStartFor(first));
         }
       });
     }

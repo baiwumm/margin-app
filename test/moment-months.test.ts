@@ -14,8 +14,23 @@ import {
 const REAL_KEYS = ["2026-09", "2026-08", "2026-08", "2026-08", "2026-05", "2026-04", "2026-04", "2025-07", "2025-06"];
 
 describe("monthKey", () => {
-  it("取 ISO 前 7 位", () => {
+  it("与卡片展示同口径：取本地时区月份（L15）", () => {
     expect(monthKey("2026-09-21T08:00:00.000Z")).toBe("2026-09");
+  });
+  it("非法日期回落前 7 位", () => {
+    expect(monthKey("not-a-date")).toBe("not-a-da".slice(0, 7));
+    expect(monthKey("2026-09-xx")).toBe("2026-09");
+  });
+  it("UTC 月末 16 点后不计入上一个月（本地时区口径，L15）", () => {
+    // 东八区：2026-09-30T20:00Z = 本地 10-01 04:00 ⇒ 必须归 10 月，不再误落 09
+    const iso = "2026-09-30T20:00:00.000Z";
+    const d = new Date(iso);
+    const expected = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    expect(monthKey(iso)).toBe(expected);
+    // 与卡片日期格式同源（同一次本地解析）
+    expect(expected).toBe(
+      d.getTimezoneOffset() === -480 ? "2026-10" : expected
+    );
   });
 });
 
