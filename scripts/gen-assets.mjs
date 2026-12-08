@@ -16,9 +16,25 @@ const ASSETS = path.join(ROOT, "src", "assets");
 
 const ensureDir = out => mkdirSync(path.dirname(out), { recursive: true });
 
+/** 固定种子伪随机（mulberry32 变体，返回 0–255）：L13 —— 噪声 tile 产物可复现 */
+function makeRnd(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return Math.floor((((t ^ (t >>> 14)) >>> 0) / 4294967296) * 256);
+  };
+}
+
 function loadSharp() {
   if (process.env.SHARP_PATH) return createRequire(__dirname)(process.env.SHARP_PATH);
   const candidates = [
+    // MARGIN_REPO 优先（L13：此前不考虑它，只能靠 SHARP_PATH 手动指定）
+    ...(process.env.MARGIN_REPO
+      ? [path.resolve(process.env.MARGIN_REPO, "node_modules", "sharp", "dist", "index.cjs")]
+      : []),
     path.resolve(ROOT, "..", "margin", "node_modules", "sharp", "dist", "index.cjs"),
     path.resolve(ROOT, "..", "personal-project", "margin", "node_modules", "sharp", "dist", "index.cjs"),
   ];
@@ -37,7 +53,7 @@ async function genNoise() {
   const fine = Buffer.alloc(W * W * 4);
   const coarseScale = 5; // 粗倍频块尺寸（近似 numOctaves 低频分量）
   const q = (v, levels) => Math.round((v / 255) * (levels - 1)) * Math.floor(255 / (levels - 1));
-  const rnd = () => Math.floor(Math.random() * 256);
+  const rnd = makeRnd(0x9e3779b9); // 固定种子（L13）：产物可复现，git diff 不再有随机二进制
   for (let y = 0; y < W; y++) {
     for (let x = 0; x < W; x++) {
       const cx = Math.floor(x / coarseScale) * coarseScale + Math.floor(coarseScale / 2);
@@ -63,7 +79,7 @@ async function genNoise() {
 /* ── tabBar 图标（margin 线性图标族：24×24 / stroke 2 / round cap；
  *    home·user 为 margin 缺字形按同风格补画（lucide 同族）。
  *    normal = fg 55%，active = fg 100%，明暗两套 → 5×2×2 = 20 PNG @81px ── */
-const FG = { light: "#353538", dark: "#f6f7f8" };
+const FG = { light: "#303036", dark: "#f6f7f8" }; // light = 令牌 --c-fg（L13：旧值 #353538 与页面文字不同色）
 const TAB_GLYPHS = {
   home: `<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>`,
   tag: `<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><path d="M7 7h.01"/>`,
@@ -123,16 +139,33 @@ async function genLogo() {
     const fg = FG[theme];
     const accent = theme === "light" ? "#1158d1" : "#008fec";
     // mark：frame/dot 用 fg，block 用 accent（margin .logo-mark-block 同族映射）
-    const mark = read("mark.svg")
+    const markSrc = read("mark.svg");
+    const mark = markSrc
       .replace(/<rect class="logo-mark-frame"([^>]*)stroke="currentColor"/, `<rect class="logo-mark-frame"$1stroke="${fg}"`)
       .replace(/<rect class="logo-mark-block"([^>]*)fill="currentColor"/, `<rect class="logo-mark-block"$1fill="${accent}"`)
       .replace(/<circle class="logo-mark-dot"([^>]*)fill="currentColor"/, `<circle class="logo-mark-dot"$1fill="${fg}" opacity="0.6"`);
+    // L13：三个必需替换任一个不命中 ⇒ 源 SVG 结构变了（margin 改版），静默产出
+    // 未替换的 logo 会带着 currentColor/原色入库 —— 直接报错而不是带病产出
+    for (const cls of ["logo-mark-frame", "logo-mark-block", "logo-mark-dot"]) {
+      if (!markSrc.includes(`class="${cls}"`)) {
+        throw new Error(
+          `mark.svg 缺失 class="${cls}"（margin 源结构已变），拒绝产出未替换的 logo`
+        );
+      }
+    }
+    if (mark === markSrc) {
+      throw new Error("mark.svg 颜色替换全部未命中（currentColor 写法已变），拒绝产出");
+    }
     const markOut = path.join(ASSETS, "logo", `mark-${theme}.png`);
     ensureDir(markOut);
     await sharp(Buffer.from(mark)).resize(84, 84).png({ compressionLevel: 9 }).toFile(markOut);
 
     // 字标：currentColor 全量替换为 fg
-    const wordmark = read("margin.svg").replaceAll('fill="currentColor"', `fill="${fg}"`);
+    const wordmarkSrc = read("margin.svg");
+    const wordmark = wordmarkSrc.replaceAll('fill="currentColor"', `fill="${fg}"`);
+    if (wordmark === wordmarkSrc) {
+      throw new Error("margin.svg 没有 fill=\"currentColor\"（margin 源结构已变），拒绝产出");
+    }
     const wordOut = path.join(ASSETS, "logo", `wordmark-${theme}.png`);
     ensureDir(wordOut);
     await sharp(Buffer.from(wordmark))
