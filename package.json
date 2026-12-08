@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/ config/ test/ --fix && eslint src/ config/ test/",
     "release": "release-it",
-    "taro": "taro"
+    "taro": "taro",
+    "test:dist": "node scripts/check-dist.mjs"
   },
   "browserslist": [
     "last 3 versions",
