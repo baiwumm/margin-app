@@ -25,7 +25,7 @@ name: Release
 #   · 刻意不做 miniprogram-ci 自动上传体验版：GitHub 托管 runner IP 动态，上传
 #     私钥的 IP 白名单只能关闭，安全代价大于单人低频发版的收益（D73「减少运维」
 #     同口径，D79 记档）；
-#   · 由 GITHUB_TOKEN 推送的提交与 tag 不会连带触发其他 workflow；
+#   · 由 PAT（RELEASE_TOKEN）推送的提交与 tag 会触发 CI —— 这是期望行为（发版提交也要过闸门）；
 #   · 权限仅 contents: write，最小化授权。
 #
 # 本地仍可 `pnpm release`（需本地 GITHUB_TOKEN），与 CI 共用 .release-it.json，行为一致。
@@ -62,6 +62,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # 主分支已加 Ruleset（禁强推 + 要求 gates）：GITHUB_TOKEN 推送的身份是
+          # github-actions[bot]，不在绕过名单内会被拒 ⇒ 用维护者 PAT（D94）。
+          # 未配置 RELEASE_TOKEN 时回落 github.token，但此时推送会被 Ruleset 拦。
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
           # release-it 需要完整 tag 历史来计算上一版本与 CHANGELOG 区间
           fetch-depth: 0
 
@@ -94,7 +98,7 @@ jobs:
 
       - name: Release
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
           BUMP: ${{ inputs.bump }}
           CUSTOM_VERSION: ${{ inputs.version }}
         run: |
