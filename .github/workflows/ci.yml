@@ -10,6 +10,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# 最小权限（CodeQL actions/missing-workflow-permissions）：CI 只需读仓库，
+# GITHUB_TOKEN 不赋写权限；release.yml 另声明 contents: write。
+permissions:
+  contents: read
+
 jobs:
   gates:
     runs-on: ubuntu-latest
