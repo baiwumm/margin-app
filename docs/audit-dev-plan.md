@@ -453,6 +453,7 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 - [x] `ci.yml` 超时（20min）与并发（同分支取消旧 run）
 - [x] audit 步骤（continue-on-error 先告警）
 - [x] `SECURITY.md`
+- [x] 补充（2026-12-08）：开启 Dependabot 安全更新 / Secret Scanning（含 push protection）/ CodeQL 默认扫描；唯一 AppID 告警判 wont_fix（D78 口径）；补 CONTRIBUTING / CODE_OF_CONDUCT / issue 表单 / PR 模板（健康度 42%→85%）；依赖统一刷新 audit 54→34，噪音 PR 归零（D92）
 - [x] 提交、勾选
 
 ### - [x] P2-3｜测试补齐（S3 + S4 + S5）
