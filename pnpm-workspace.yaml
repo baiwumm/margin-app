@@ -21,8 +21,8 @@ allowBuilds:
   esbuild: true
 
 # 供应链修复（P1-8 / M8 步骤 3）：只影响构建与测试链，钉到含安全修复的版本。
-# 危险钉不做：swiper 11→12 ESM-only（Taro 组件编译期消费）；vitest 1.x 升级
-# 另立单元（audit 里的 vitest/tinypool/vite 三项随升级解决）。
+# 危险钉不做：swiper 11→12 ESM-only（Taro 组件编译期消费，随 Taro 升级评估）。
+# vitest 已升到 3.x（vite 6 / tinypool 已随之解决）；此处钉住 vite 的修复版。
 overrides:
   'cross-spawn@<7.1.0': '7.1.1'
   'shell-quote@<1.11.0': '1.11.0'
@@ -31,7 +31,7 @@ overrides:
   'body-parser@<1.20.9': '1.20.9'
   'follow-redirects@<1.16.1': '1.16.2'
   'http-cache-semantics@<4.1.1': '4.1.1'
-  'http-proxy-middleware@<2.0.12': '2.0.9'
+  'http-proxy-middleware@<2.0.12': '2.0.12'
   'joi@<17.13.9': '17.13.9'
   'launch-editor@<2.14.2': '2.14.2'
   'node-forge@<1.4.1': '1.4.4'
@@ -52,3 +52,4 @@ overrides:
   'esbuild@<0.25.0': '0.25.0'
   'webpack@<5.104.1': '5.104.1'
   'postcss-selector-parser@<6.1.5': '6.1.5'
+  'vite@>=5 <6.4.4': '6.4.4'
