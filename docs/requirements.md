@@ -294,7 +294,7 @@ margin-app/
 │   │   ├── block/               # BlockRenderer 分发（p/h/quote/list/table 为内联 case）+
 │   │   │                        #   BlockImage / CodeBlock / InlineText / LinkCardBlock / MusicBlock
 │   │   ├── deco/                # AuroraHero / TerminalBadge / SectionTitle / BackToTop / PageBackdrop
-│   │   ├── media/               # CacheImage（三态+占位色+长按菜单）/ MomentVideo
+│   │   ├── media/               # CacheImage（三态+占位色+长按菜单）
 │   │   └── business/            # PostCard（共享卡，可选搜索高亮）
 │   ├── config/                  # site.ts（备案号等构建期常量）/ accent.ts
 │   ├── custom-tab-bar/          # 自定义 tabBar（D19：内联 style，WXSS 只留几何）
@@ -374,7 +374,7 @@ margin-app/
 | 组件 | 职责 | 复杂度 |
 | --- | --- | --- |
 | BlockRenderer（`components/block/`） | AST → 组件树分发，unknown 兜底；含 CodeBlock（token 上色 + 超长分片 + 复制）、LinkCard/Music/Video 引用卡、BlockImage | 高 |
-| CacheImage / MomentVideo（`components/media/`） | 三态 + avgColor 占位 + 长按系统菜单存图 / 瞬间自托管 mp4 内嵌播放 | 中 |
+| CacheImage（`components/media/`） | 三态 + avgColor 占位 + 长按系统菜单存图 | 中 |
 | NavBar / SubNavBar（`components/NavBar/`） | 自定义导航 + 详情页导航（D29 让开微信胶囊） | 中 |
 | AuroraHero / TerminalBadge / SectionTitle / BackToTop（`components/deco/`） | margin 标志性 hero、终端徽章、大写小节标题 + 横线、返回顶部 | 低 |
 | PostCard（`components/business/`） | 共享文章卡（home / 标签详情 / 搜索 / 收藏 / 历史复用，可选高亮） | 中 |
@@ -401,7 +401,7 @@ margin-app/
 | **M1-a 基建 + 真机验收** | Taro 工程 / Tailwind v4+weapp-tw / request+cache+manifest（22 单测）/ Block 渲染器基础块 / 五页骨架 / custom-tab-bar | ✅ **完成 + A1 真机全绿（D18）**：TTI ≈880ms、缓存命中 <500ms、切 tab 滚动保留、存储实测 10MB 配额 |
 | **M1-b UI 按 margin 基准重做** | tokens 全量换 margin 令牌（含 accent 五套）；五页视图层重写；tabBar/图标/NavBar 换 margin 皮；装饰层（网格/噪点/aurora/glow）；字体 loadFontFace 管线 | ✅ **完结并冻结（D25 代码侧 + D27 模拟器打样 + D28 真机复核，2026-09-29/10-06）**：打样 6 项 = 1/2/4/6 PASS、3 按拍板口径 A PASS（装饰性小件 ≥3，保 margin 原值，D27）、5 豁免（D58 站点字体落地后解负）；附带修复 tabBar 安全区遮挡与贡献日历稀疏渲染。视觉基线自此冻结 |
 | **M2 文章详情** | Block 全量块 + TOC + 进度 + 偏好 + 代码块（token 上色 + 超长分片）+ 图片预览/长按系统菜单存图 + 上下篇 + 分享 + 阅读模式 | ✅ **完结并冻结（2026-10-08，D42；收尾 D45–D47）**：三条验收全过 —— ① 10 篇抽样与站点一致（结构面 10/10 全类逐等 + 观感面人眼）② 1000 行代码不卡（分片判据 A–F 全绿，A/B 首帧 2453→151ms，D35/D40）③ 分享卡走微信默认截图（D37）；表格三版收敛到 flex 等分列（D38–D41）；端上原语规则沉淀见 AGENTS.md 与 decisions 对应 D 行 |
-| **M3 图库与瞬间** | 画廊列表/详情 + 瞬间月份导航/图组/video 块（音乐块按语料 0/9 不做、大图走 previewImage，photo-view 作废，D51） | ✅ **完结（2026-10-10，D51–D58）**：验收①②结构面（D53）+ ③ 真机（D57）全过；自托管 mp4 内嵌播放（D52/D56）；性能单元 = 首屏三请求并发（D54）+ lazyCodeLoading（D55，**后移除见 D77**）；收尾债务清零（D58） |
+| **M3 图库与瞬间** | 画廊列表/详情 + 瞬间月份导航/图组/video 块（音乐块按语料 0/9 不做、大图走 previewImage，photo-view 作废，D51） | ✅ **完结（2026-10-10，D51–D58）**：验收①②结构面（D53）+ ③ 真机（D57）全过；自托管 mp4 内嵌播放（D52/D56，**已于 D99 下架**）；性能单元 = 首屏三请求并发（D54）+ lazyCodeLoading（D55，**后移除见 D77**）；收尾债务清零（D58） |
 | **M4 检索、归档与个人中心** | 搜索（双层+拼音+高亮+历史）、归档、标签详情、友链、项目、关于+免责（备案号）、数据看板、收藏、阅读记录、联系 | ✅ **完结并冻结（2026-10-15，D59–D70）**：四验收全过 —— ① 检索一层 <40KB 即时 / 二层 ≤400KB / 拼音命中（D67）② 偏好全生效持久化 ③ 主包 535KB ≤1.5MB ④ 备案号可见可复制（D64）；十步全部用户验收通过 |
 | **M5 提审与发布（✅ 完结，D71–D78）** | 原云开发 UGC（点赞/收藏同步、评论、订阅消息、小程序内发布瞬间）**已整体砍掉（D73）**；M5 收敛为：提审材料与实测 → 提审上线 | ① 审核通过（原验收②内容安全自检/③云数据 openid 隔离随 UGC 砍掉判 N/A：全站只读，风险消失）。**进度**：步 1 隐私声明核对 ✅ 完结（D72：剪贴板声明补配销账，§12 #2–#5 四项全关）；步 2 云开发方案与成本确认 → **D73 拍板砍掉**（无长期免费方案：官方规则 = 免费环境发布后第 15 天到期须转付费 ¥19.9/月；替代路径三条全否——自建境内 serverless 违背减少运维、境外免费 tier 撞合法域名 ICP 墙、第三方撞 token 泄露 + msgSecCheck 服务端刚需）；发布瞬间功能保留（margin 站点既有链路，端上只读，零成本）。**步序**：① 隐私核对 ✅ → ② 云开发砍掉（D73）→ ③ 提审材料与实测（账号操作：类目与服务范围声明复核、体验版实测、提审）→ ④ 上线（§12 #1「取消暂停服务」= 上线时用户操作，用户明确全部开发完成后再执行）。**提审前验证 A+B（2026-10-15 闲时 offpeak-9521c2ad）**：① automator 全页面冒烟 **19/19 页、72/72 断言全过、console 零 error**——5 tab 数据全渲染、detail 67 块、gallery-detail 9 格逐等、archive 21 月组、tag-detail(Nest.js) 13 卡、friends 41 卡、projects 7 卡、search 即输即搜 11 中、contact 2 行 + 模板卡、favorite/history 空态/有项两态、about 备案号行在位（证据 `mp-probe-work/code-step9/evidence/m5-smoke-evidence.json` + 19 张截图）；一条 `routeDone with a webviewId 11 is not found` 仅首跑出现、复跑零出现 ⇒ 定性 IDE 层导航竞态一次性噪音（未备案四条之外的新候选，留观不修）。② 体验版构建本地自洽性 **ALL PASS**（step11-artifacts 四项：页面声明→.js 落点 / usingComponents 闭环 / sub-common 闭环 / 无 [perf 残留）；体积：主包 533KB（基线 535KB，红线 1.5MB）/ pagesA 91KB / pagesB 121KB（`evidence/m5-build-check.txt`）；**体验版上传 = 用户账号操作，本任务未做**。**C 对齐核对（同批）**：margin 站点 ↔ 端上逐项核对落 §6.3——已对齐 12 / 端上特有 6 / 站点特有 5 / 刻意不做 5（各注明 D 依据）；缺口 1 项（站点 `/disclaimer` 页）**已补齐并上线销账（D74）**：margin `583d1b4`+`751a46d`（建页 + 页脚盾牌图标入口），线上复验全过 ⇒ 两端功能对齐无剩余缺口。**收尾（2026-10-17，D78）**：审核通过后后台全量发布上线，旧版「暂停服务」已取消，用户线上预览复验无问题——M5 关闭，compliance §12 checklist 全表关闭；后续规划：随 margin 站点仓库一起开源，开源动作时点补 LICENSE + 敏感信息终审（初查结论见 D78）。 |
 
@@ -432,7 +432,7 @@ margin-app/
 | R1 | 境外托管与备案的张力 | P2 接受 | 缓存跨版本保留 + `_astro` 长缓存（compliance §7，平台迁 EdgeOne 后待复核） |
 | R2 | 个人主体硬限制 | P0 约束 | compliance §3 |
 | R3 | 内容结构漂移缺块 | P1 | unknown 兜底 + 告警 + schemaVersion |
-| R4 | 外链音乐/视频块端上不可播（自托管 mp4 已可内嵌播放，D56） | P1 | 引用卡 + 复制链接 / 封面跳转（D6 同理不新增服务） |
+| R4 | 视频块端上**一律不可播**（D99：个人主体未开放「视频服务」类目，原生播放已全部下架） | P1 | 引用卡 + 复制链接（D8 口径） |
 | R5 | 超长文章单文件过大 | P2 | 单篇实测中位 12KB、最大 42.6KB；仍超再分块 |
 | R6 | 字体子集加载失败/慢 | P2 | 系统栈兜底 + 静默回落（D4）；不阻塞首屏 |
 | R7 | 大 blur/装饰层安卓性能 | P2 | 光球预渲染 PNG / 降档（design.md §6） |

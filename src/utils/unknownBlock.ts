@@ -6,11 +6,11 @@
  *  · banner — 其余维持「暂不支持」横幅（grid div 10、裸外域图 URL 1）
  * URL 型 id（如 YouTube）转为 src 复制——不得错拼成 B 站地址。
  */
-import type { MomentVideoLike } from "@/components/media/MomentVideo";
+import type { VideoLike } from "@/components/block/LinkCardBlock";
 
 export type UnknownClassification =
   | { kind: "skip" }
-  | { kind: "video"; data: MomentVideoLike }
+  | { kind: "video"; data: VideoLike }
   | { kind: "banner" };
 
 /** 单个标签（可带属性、可闭合），标签外无文本；属性值内的 > 合法（Tailwind 任意变体 `[&>p]`） */
@@ -26,7 +26,7 @@ export function classifyUnknown(raw: string): UnknownClassification {
   if (video) {
     const attrs: Record<string, string> = {};
     for (const m of s.matchAll(ATTR_RE)) attrs[m[1].toLowerCase()] = m[2];
-    const data: MomentVideoLike = {};
+    const data: VideoLike = {};
     const id = attrs.id ?? "";
     if (attrs.src) data.src = attrs.src;
     // id 为 URL ⇒ 当 src 复制（YouTube 等）；BV 号形态才保留 id

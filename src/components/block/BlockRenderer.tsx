@@ -6,8 +6,6 @@ import { View } from "@tarojs/components";
 import { memo } from "react";
 
 import type { Block } from "@/types/api";
-import MomentVideo from "@/components/media/MomentVideo";
-import { selfHostedVideoSrc } from "@/utils/momentVideo";
 import { classifyUnknown } from "@/utils/unknownBlock";
 import { CodeBlock } from "./CodeBlock";
 import { InlineText } from "./InlineText";
@@ -27,13 +25,13 @@ export const BlockRenderer = memo(function BlockRenderer({
   return (
     <View className='blocks'>
       {blocks.map((block, i) => (
-        <BlockView key={i} block={block} index={i} />
+        <BlockView key={i} block={block} />
       ))}
     </View>
   );
 });
 
-function BlockView({ block, index }: { block: Block; index: number }) {
+function BlockView({ block }: { block: Block }) {
   switch (block.t) {
     case "p":
       return (
@@ -100,24 +98,17 @@ function BlockView({ block, index }: { block: Block; index: number }) {
       // 自托管同域 mp3 可直接播；无 audio / 播放失败 ⇒ 卡内降级成复制链接（R4）
       return <MusicBlock block={block} />;
     case "video":
-      // 自托管（站内相对路径或同 assetBase）⇒ 内嵌播放（D82，D51/D52 口径延伸）；
-      // BV 号 / 外域 / 解析失败 ⇒ 维持复制引用卡（D8）
-      return selfHostedVideoSrc(block.src) ? (
-        <MomentVideo video={block} uid={block.src ?? "video"} />
-      ) : (
-        <VideoCard block={block} />
-      );
+      // 一律降级引用卡（D99）：个人主体未开放「视频服务」类目，2.1.2 提审
+      // 因正文内嵌 <video> 被驳回 ⇒ 原生播放全部下架，回到 D8 的
+      // 「只复制地址不播放」口径（与站点以外链/复制卡呈现对齐）。
+      return <VideoCard block={block} />;
     case "unknown": {
-      // 横幅降噪（D83）：纯标签不渲染；<Video … /> 转视频渲染；其余维持横幅
+      // 横幅降噪（D83）：纯标签不渲染；<Video … /> 转视频卡（D99：只复制不播放）；
+      // 其余维持横幅
       const cls = classifyUnknown(block.raw);
       if (cls.kind === "skip") return null;
       if (cls.kind === "video") {
-        const data = cls.data;
-        return selfHostedVideoSrc(data.src) ? (
-          <MomentVideo video={data} uid={`u${index}-${(data.src ?? data.id ?? "v").slice(-8)}`} />
-        ) : (
-          <VideoCard block={data} />
-        );
+        return <VideoCard block={cls.data} />;
       }
       return (
         <View className='block-unknown'>
