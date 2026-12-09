@@ -60,7 +60,7 @@
     "release-it": "^20.2.1",
     "tailwindcss": "4.3.5",
     "typescript": "^5.4.5",
-    "vitest": "^3.2.6",
+    "vitest": "^4.1.11",
     "weapp-tailwindcss": "^5.8.0"
   }
 }
