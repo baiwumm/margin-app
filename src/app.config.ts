@@ -48,12 +48,18 @@ export default defineAppConfig({
     "pages/mine/index": { network: "all", packages: ["pagesB"] },
   },
   window: {
-    backgroundTextStyle: "light",
-    navigationBarBackgroundColor: "#F5F5F3", // margin --background 浅色原值
+    // 暗色适配（L16）：darkmode: true 只开关 WXSS 的 prefers-color-scheme，
+    // **原生窗口**（下拉区、回弹底色、加载点）的配色靠 themeLocation + theme.json。
+    // 字段值写成 @变量，由 theme.json 的 light / dark 两态分别提供；
+    // navigationStyle 是 custom（导航栏自绘），nav* 两项保留为原生兜底。
+    backgroundTextStyle: "@bgTxtStyle",
+    navigationBarBackgroundColor: "@navBgColor", // margin --background（浅 #F5F5F3 / 暗 #0b0b0b）
     navigationBarTitleText: "Margin",
-    navigationBarTextStyle: "black",
+    navigationBarTextStyle: "@navTxtStyle",
     navigationStyle: "custom", // design.md §3：全部页面自定义导航
+    backgroundColor: "@bgColor",
   },
+  themeLocation: "theme.json",
   // custom tabBar（D3/D19：tabBar.custom + custom-tab-bar，保留 switchTab 语义与
   // 页面缓存）。color/selectedColor/backgroundColor 仅为原生兜底字段（不渲染），
   // 色值 = margin 令牌（fg / accent blue / bg）

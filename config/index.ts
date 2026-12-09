@@ -31,7 +31,11 @@ export default defineConfig(async merge => {
     framework: "react",
     plugins: [],
     defineConstants: {},
-    copy: { patterns: [], options: {} },
+    copy: {
+      // themeLocation 指向的 theme.json 必须落在产物根目录（暗色原生窗口配色）
+      patterns: [{ from: "src/theme.json", to: "dist/theme.json" }],
+      options: {},
+    },
     mini: {
       // D37：Tailwind v4 + weapp-tailwindcss v5——样式生成由 weapp-tw 接管，
       // 不叠加 @tailwindcss/postcss（双生成器禁止，见 weapp-tw README）
