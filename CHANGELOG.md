@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.1.2](https://github.com/baiwumm/margin-app/compare/v2.1.1...v2.1.2) (2026-12-09)
+
+### 🐛 Bug Fixes | Bug 修复
+
+* custom-tab-bar 读屏文本不再显示（组件样式隔离） ([163daf1](https://github.com/baiwumm/margin-app/commit/163daf1c23480bb5be535f1c62a6f7ba6931cb57))
+* 补 themeLocation，暗色下原生窗口跟随系统（P2-12 收尾 / L16） ([ce619c3](https://github.com/baiwumm/margin-app/commit/ce619c36599eddce38b06c5b32bf8b18d4cd3ac4))
+
+### 📝 Documentation | 文档
+
+* AGENTS.md 同步五道检查与发版事实 ([ec783da](https://github.com/baiwumm/margin-app/commit/ec783da770e86ae69fa4313aacd3198b7c10447a))
+* 修复被 shell 吞掉的标识符（toolchain-quirks 组件隔离那条） ([b220a59](https://github.com/baiwumm/margin-app/commit/b220a5929906b0ee06c3ad0192169371fa906dd1))
+* 同步文档漂移（托管平台 / 语义色 / 快照残留 / lint 说明） ([cf43afd](https://github.com/baiwumm/margin-app/commit/cf43afd0b112b58b6e93f4a31dff313ebf05fa4a)), closes [#b56007](https://github.com/baiwumm/margin-app/issues/b56007) [#6d28d9](https://github.com/baiwumm/margin-app/issues/6d28d9)
+* 清理计划文档过期勾选框 ([1185596](https://github.com/baiwumm/margin-app/commit/1185596f2358acde2f346f3c5082b8a75e0d437e))
+* 记档「不做 Taro 4.3 升级」的评估与触发条件（D96） ([0efaf9c](https://github.com/baiwumm/margin-app/commit/0efaf9c7daa443834d308d5ebdd14b284a2256d4))
+
+### 👷‍ Build System | 构建
+
+* swiper 钉到 12.1.2，清掉最后一条可修的 critical ([5c36a20](https://github.com/baiwumm/margin-app/commit/5c36a2056376ce49977f81f3ccf5cbab71b6f19a))
+
 ## [2.1.1](https://github.com/baiwumm/margin-app/compare/v2.1.0...v2.1.1) (2026-12-09)
 
 ### ✨ Features | 新功能
