@@ -53,3 +53,4 @@ overrides:
   'webpack@<5.104.1': '5.104.1'
   'postcss-selector-parser@<6.1.5': '6.1.5'
   'vite@>=5 <6.4.4': '6.4.4'
+  'swiper@<12.1.2': '12.1.2'
