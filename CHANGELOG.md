@@ -11,7 +11,7 @@
 
 * AGENTS.md 同步五道检查与发版事实 ([ec783da](https://github.com/baiwumm/margin-app/commit/ec783da770e86ae69fa4313aacd3198b7c10447a))
 * 修复被 shell 吞掉的标识符（toolchain-quirks 组件隔离那条） ([b220a59](https://github.com/baiwumm/margin-app/commit/b220a5929906b0ee06c3ad0192169371fa906dd1))
-* 同步文档漂移（托管平台 / 语义色 / 快照残留 / lint 说明） ([cf43afd](https://github.com/baiwumm/margin-app/commit/cf43afd0b112b58b6e93f4a31dff313ebf05fa4a)), closes [#b56007](https://github.com/baiwumm/margin-app/issues/b56007) [#6d28d9](https://github.com/baiwumm/margin-app/issues/6d28d9)
+* 同步文档漂移（托管平台 / 语义色 / 快照残留 / lint 说明） ([cf43afd](https://github.com/baiwumm/margin-app/commit/cf43afd0b112b58b6e93f4a31dff313ebf05fa4a))
 * 清理计划文档过期勾选框 ([1185596](https://github.com/baiwumm/margin-app/commit/1185596f2358acde2f346f3c5082b8a75e0d437e))
 * 记档「不做 Taro 4.3 升级」的评估与触发条件（D96） ([0efaf9c](https://github.com/baiwumm/margin-app/commit/0efaf9c7daa443834d308d5ebdd14b284a2256d4))
 
