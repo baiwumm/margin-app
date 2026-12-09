@@ -25,7 +25,7 @@
 | `release-it` 发版推送被拒（`GH013` / protected branch） | Ruleset 开启后， `GITHUB_TOKEN` 的身份是 `github-actions[bot]`，不在绕过名单 ⇒ 必须用 **PAT（`RELEASE_TOKEN`，admin 身份）**并以 `extraheader` 注入；个人仓库的 ruleset **不允许**把 GitHub Actions 加入绕过名单（API 422） | D94/D95 |
 | custom-tab-bar 里全局 class 不生效（文字/样式裸露） | **微信自定义组件样式默认 isolated**：`app.wxss` 的 class 规则进不到 `custom-tab-bar`。本例 `.a11y-text` 只写在 app.scss ⇒ 真机把读屏文本直接显示出来并把栏撑高。修法 = 规则在组件自己的 `index.scss` 里再写一份（页面级组件是 Taro 内联编译，不受影响） | D90/本轮 |
 | IDE 警告：WAAutoService preload not used / `scroll-view` padding / `WindowInfoChanged` listeners 泄漏 | **IDE 注入或 Taro 产物噪音，不修**：src/dist 全零命中，或属产物模板无条件携带的组件属性。验收时别当 bug 查 | D71 追加/D49/D28 |
-| CHANGELOG / Release 里冒出假的 issue 链接（ → ） | conventional-changelog 把提交**正文**里的十六进制色值当成  引用。已用 `.release-it.json` 的 `preset.issuePrefixes: ["GH-"]` 关掉 `#` 链接化（真 issue 引用改用 `GH-123` 写法）；若日后真要用 `#123` 自动关联，需同步把这批色值写成不带 `#` 或改配置 | 本轮 |
+| CHANGELOG / Release 里冒出假的 issue 链接（`#b56007` → `/issues/b56007`） | conventional-changelog 把提交**正文**里的十六进制色值当成 `#<issue>` 引用。已用 `.release-it.json` 的 `preset.issuePrefixes: ["GH-"]` 关掉 `#` 链接化（真 issue 引用改用 `GH-123` 写法）；若日后真要用 `#123` 自动关联，需同步把这批色值写成不带 `#` 或改配置 | 本轮 |
 | 部署后 curl 仍拿到旧 buildId | 边缘缓存：**核验部署必须带 cache-buster**（`?cb=<时间戳>`），否则会误判「没部署成功」 | D32 |
 | 站点 HTML 与 JSON 不同步（导出层改了、HTML 没变） | Astro content cache：`.md` 一字未改时 Pages 构建缓存复用旧编译产物；动一下 `.md` 或清缓存重部署。端上走 API 不受影响 | D33 |
 | 取「日常冷启动」读数 | **划掉开发版小程序会连带清存储**；正确取法 = 杀微信进程再重进。`reLaunch` 不重启 app service ⇒ boot 路径必须真冷启验 | D50/D58 |
