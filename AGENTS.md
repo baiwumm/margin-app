@@ -26,11 +26,12 @@ margin-app = Margin 博客（baiwumm.com）的微信小程序阅读端：Taro 4.
 | 调研事实；「线上与源码不符」的排查三步（§5） | `docs/research.md` |
 
 ## 工作约定
-- 一个功能单元 = 一个 commit；合入前四闸门全绿：build + 单测 + lint + tsc。
+- 一个功能单元 = 一个 commit；合入前**五道检查全绿**：`pnpm build:weapp` + `pnpm test` + `pnpm lint` + `npx tsc --noEmit` + `pnpm test:dist`（CI 的 `gates` 作业就是这套，PR 合入被 Ruleset 强制要求通过）。
 - commit 标题沿用历史格式 `type: 中文描述（D 编号）`，正文写根因与边界取舍。
-- AI 提交携带 `Co-Authored-By: <agent 名与署名>` 尾注。
+- AI 提交携带 `Co-authored-by: <agent>` + `Assisted-by: <host:model>` 尾注（用 `ai-commit-trailer` 技能校一次）。
 - `docs/decisions.md` 只在表尾追加并递增 D 编号，不回改既有行；**改变现行口径、推翻既有决策、反转回滚 = 当天记档**（纯笔误与实现细节不必），先记档再动代码。
-- 推送与站点部署由用户执行，不要代推。
+- 推送与站点部署由用户执行，不要代推（现已开 Ruleset，管理员可直推，但推 main 仍需用户指令）。
+- 发版走 `gh workflow run release.yml -f bump=patch`（需仓库 secret `RELEASE_TOKEN`，细粒度 PAT；`GITHUB_TOKEN` 会被 Ruleset 拦，见 D94/D95）。发版 ≠ 上线：微信侧上传/提审/发布恒为人工。
 
 ## 冻结面（改动前先记档或在 commit 正文说明理由）
 - 契约 `docs/api-contract.md` 与 `src/types/` 逐字段对齐：只允许加性可选字段，`schemaVersion` 保持 1；破坏性变更走 `/api/v2` 并存流程。
