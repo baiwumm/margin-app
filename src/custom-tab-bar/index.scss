@@ -36,3 +36,16 @@
   width: 44rpx;
   height: 44rpx;
 }
+
+/* 读屏文本（D90）：本组件是微信**自定义组件**，样式默认 isolated——
+ * app.scss 里的 .a11y-text 进不来，真机上文字会直接显示出来并把栏撑高
+ * （2026-12-09 真机反馈）。故在此重复一份，保持 1px 盒 + 裁切、不占布局。
+ * 页面级组件由 Taro 内联编译、吃全局样式，无需重复。 */
+.a11y-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

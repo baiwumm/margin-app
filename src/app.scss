@@ -200,9 +200,11 @@ page {
   }
 }
 
-/* 读屏器可见文本（P2-15a）：Taro 4.2.1 不透传 aria-label（vdom 有 ariaLabel、
+/* 读屏器可见文本（P2-15a / D90）：Taro 4.2.1 不透传 aria-label（vdom 有 ariaLabel、
  * 产物零输出，2026-12-08 探针实证），故纯图标控件改用「视觉隐藏但可读」的
- * 文本节点——读屏器读文本，不走 aria 属性。1px 盒 + overflow 裁掉，不影响布局。 */
+ * 文本节点——读屏器读文本，不走 aria 属性。1px 盒 + overflow 裁掉，不影响布局。
+ * ⚠️ 本条只覆盖页面级组件（Taro 内联编译，吃 app.wxss）；custom-tab-bar 是
+ * 真·自定义组件、样式默认 isolated，必须在它自己的 index.scss 里再写一份。 */
 .a11y-text {
   position: absolute;
   width: 1px;
