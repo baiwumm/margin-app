@@ -1,5 +1,27 @@
 # Changelog
 
+## [2.1.3](https://github.com/baiwumm/margin-app/compare/v2.1.2...v2.1.3) (2026-12-09)
+
+### 🐛 Bug Fixes | Bug 修复
+
+* CHANGELOG/Release 的假 issue 链接 + 根因防护 ([fe95aad](https://github.com/baiwumm/margin-app/commit/fe95aadbe696c9308b67d20f748ffb4785e21d79))
+* 下架全部原生视频播放，修复「视频服务类目」审核驳回（D99） ([8ef56cc](https://github.com/baiwumm/margin-app/commit/8ef56cc4b22d92febfd1c91d6fe3d1a9db7b31a4))
+
+### 📝 Documentation | 文档
+
+* 依赖告警清零的处置记档（D98） ([ed9a016](https://github.com/baiwumm/margin-app/commit/ed9a01643d43426162d8789f449c0012dc2222f2))
+* 修复被 shell 吞掉的标识符（toolchain-quirks 假 issue 链接那条） ([f1ae8ce](https://github.com/baiwumm/margin-app/commit/f1ae8ce0a348dcc6f35c5763c8471b141abdb05a))
+
+### ✅ Tests | 测试
+
+* 补提交 moment-video 单测的删除（D99 跟随组件下架） ([76cf59c](https://github.com/baiwumm/margin-app/commit/76cf59c0568bcafc7e69090c3d6201478d5bed1e))
+
+### 👷‍ Build System | 构建
+
+* vitest 3 → 4（清 4 条告警，238 例零改动） ([b1d20c1](https://github.com/baiwumm/margin-app/commit/b1d20c1d755acc3c9fcc9e66ca0ed95ddfb9fbbd))
+* 再清三条可修告警（glob / minimatch / vite 补丁线） ([3cf3168](https://github.com/baiwumm/margin-app/commit/3cf3168b46ea026e48282e55a9e9f997caa78251))
+* 再清运维两处（minimatch 补丁 + glob / html-minifier 跨大版本） ([4f5ca6a](https://github.com/baiwumm/margin-app/commit/4f5ca6ab5013a4f1165d829bc1016c9e4b916c75))
+
 ## [2.1.2](https://github.com/baiwumm/margin-app/compare/v2.1.1...v2.1.2) (2026-12-09)
 
 ### 🐛 Bug Fixes | Bug 修复
