@@ -2,7 +2,7 @@
 
 > 对应报告：[audit-report.md](./audit-report.md)（条目编号 H / M / L / S 与报告一致）
 > 制定日期：2026-12-08　|　基线：`main` @ `7ed8bc5`（v2.1.0）
-> **当前状态（2026-12-08 收尾）：** P0 ×4 与 P1 ×10 全部完成；**P2 ×18 中 17 项完成**（含 2 项经拍板不做/保持现状：P2-13 / P2-17），余 1 项未做——P2-16 已两仓闭环（margin 加性导出 `series`、本仓接类型与详情页系列导航）；仅 P2-18 待文章数 >150 再立项。全部真机验收通过（含读屏器、字体、图标色、折叠屏、音乐预加载）。
+> **当前状态（2026-12-08 收尾）：** P0 ×4 与 P1 ×10 全部完成；**P2 ×18 中 17 项完成**（含 2 项经拍板不做/保持现状：P2-13 / P2-17），余 1 项未做——P2-16 已两仓闭环（margin 加性导出 `series`、本仓接类型与详情页系列导航）；仅 P2-18 待文章数 >150 再立项。全部真机验收通过（含读屏器、字体、图标色、折叠屏、音乐预加载）；治理与安全收口见 D92–D96。**新增待验一项**：暗色原生窗口（themeLocation，ce619c3）。
 
 ## 执行总进度
 
@@ -428,7 +428,7 @@ Taro 4.3 与 vitest 的升级**不在本项内**，另立单元并带全量回�
 - [x] f 备忘校验 buildId（ff71a28）
 - [x] g 共享 bootstrap（c83ae60）
 - [x] 每步三态回归 + 四闸门（215 例全绿）；g 之后真机复看已通过（2026-12-08）
-- [ ] 勾选本项，记录，进入下一项
+- [x] 勾选本项，记录，进入下一项（D84，见勾选记录表）
 
 ---
 
@@ -496,7 +496,7 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 - [x] 热力图去重（fullHeatmap + pruneMonthLabels + heatLevel）
 - [x] `RemoveBtn` 外提
 - [x] 光球映射表（src/config/auroraOrbs.ts）
-- [ ] store 工厂（未做：4 个本地 store + accent/theme/tabBar 订阅样板，改动面大于收益，建议另立单元）
+- [x] store 工厂——**决定不做**（4 个本地 store + accent/theme/tabBar 订阅样板，抽取后调用点全要改，行为不变而 diff 很大；收益仅为少几十行样板，另立单元也不划算）
 - [x] 每步四闸门、提交、勾选
 
 ### - [x] P2-8｜硬编码清理（L12）
@@ -537,7 +537,7 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 `project.private.config.json` 从版本库移除（`git rm --cached`）；真机确认暗色下窗口底色与胶囊样式，必要时配 `themeLocation`；lint 脚本去掉前置 `--fix`；友链头像补 `onError` 兜底；清理过期注释与死代码；移除取证用的启动日志。每个主题独立提交。
 
 - [x] 私有配置取消跟踪（实测已不在版本库，无需动作）
-- [ ] 暗色窗口配置（待真机确认后决定：是否补 themeLocation）
+- [x] 暗色窗口配置（themeLocation + theme.json 已落地，ce619c3；**真机复看待做**：暗色下下拉回弹区与加载点）
 - [x] lint 脚本（去 --fix）
 - [x] 友链头像兜底（FriendAvatar onError）
 - [x] 注释与死代码（API_KEY_PREFIX/memoryOnly/assertManifestError/isXxxReady/不可达 toast/启动日志；NavBar 几何 hook；D87）
@@ -548,10 +548,7 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 **默认不做。** 若决定要做，顺序是：margin 导出层加 `/api/v1/ai-usage.json`（加性可选端点，预算 ≤16KB，只导 totals 与按月聚合）→ 站点发布 → 本仓库更新契约文档与类型并记档 → pagesB 新页复用 stats 页热力图 → 入口放在「我的」或统计页。
 
 - [x] 用户拍板：不做（2026-12-08；需跨两仓契约变更，与阅读端定位不匹配）
-- [ ] margin 侧端点上线
-- [x] 契约与类型（§3.1 补 series；类型加性可选；D91）、记档
-- [ ] 页面实现
-- [ ] 四闸门、真机复看、提交、勾选
+- [x] 不做（以下子项随之关闭）：margin 侧端点、端上页面、闸门提交
 
 ### - [x] P2-14｜SWR 省流（S7）
 
@@ -573,10 +570,10 @@ Dependabot 配置（周更 + 分组 + cooldown）；`ci.yml` 加 `timeout-minute
 
 需 margin 导出层先加性下发 `series` 与画廊单图元数据字段，端上才有内容可做。
 
-- [x] margin 侧字段上线（3abb2a3：PostMeta.series 加性导出；待用户推送）
-- [ ] 契约与类型
+- [x] margin 侧字段上线（3abb2a3，已推送部署，线上 buildId 已核对）
+- [x] 契约与类型（§3.1 补 series；类型加性可选；D91）
 - [x] 端上展示（详情页系列导航；utils/series.ts + 4 例单测）
-- [ ] 四闸门、提交、勾选
+- [x] 四闸门、提交、勾选（6a0a55d，238 例）
 
 ### - [x] P2-17｜浅色方格纸纹理（S10）——已拍板：保持现状
 
