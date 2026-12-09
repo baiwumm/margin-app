@@ -300,8 +300,8 @@ importers:
         specifier: ^1.5.0
         version: 1.6.1(@types/node@20.19.43)(jsdom@24.1.3(supports-color@8.1.1))(less@3.13.1)(lightningcss@1.32.0)(sass@1.105.0)(stylus@0.64.0(supports-color@8.1.1))(supports-color@8.1.1)(terser@5.51.4)
       weapp-tailwindcss:
-        specifier: ^5.7.8
-        version: 5.7.8(@oxc-project/types@0.151.0)(jiti@2.7.0)(lightningcss@1.32.0)(supports-color@8.1.1)(tailwindcss@4.3.5)(webpack@5.104.1)
+        specifier: ^5.8.0
+        version: 5.8.0(@oxc-project/types@0.151.0)(jiti@2.7.0)(lightningcss@1.32.0)(supports-color@8.1.1)(tailwindcss@4.3.5)(webpack@5.104.1)
 
 packages:
 
@@ -3564,54 +3564,54 @@ packages:
     resolution: {integrity: sha512-8EMffiQT8Qxta0YELntxUJp6JzDbxEdyzo12Sg1p44LGYHx9uUUcgQvmsBFOdCZb5g3tW7wzJgOpcMsjmieeSA==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
-  '@weapp-tailwindcss/native-darwin-arm64@5.7.8':
-    resolution: {integrity: sha512-ekUVKIhk2rN3QyJM9AqnjCKl5Upxi+zUanxe2WWw9TEOKuEJai3fs6RYBP4LenxP1QyRa6LDJ72qsFeqjmQwMA==}
+  '@weapp-tailwindcss/native-darwin-arm64@5.8.0':
+    resolution: {integrity: sha512-OpefG8i2kaWOMzyq9lYEV88eq3QcyTTmNN9Iq+50FJdZA48IcnximkAHDl19vVf/dhLUmeA/uejNSIASy5RyQA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
 
-  '@weapp-tailwindcss/native-darwin-x64@5.7.8':
-    resolution: {integrity: sha512-6IqrCPjj0vP1DUn05YVsb7/NPhxAnq0Uitd+6V0U/srs7B1Be5JYVjQePqpoTpc1M/Q+4MoKeywvJnNbSJEC7A==}
+  '@weapp-tailwindcss/native-darwin-x64@5.8.0':
+    resolution: {integrity: sha512-bBmGU1ir7E1errRDBM1OHs/7SejwZp8OrH2Ixx3sDh5p0z5DeKWIegt//cKCi8XBs/nNTtNEuDewgHmxXbBYLA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
 
-  '@weapp-tailwindcss/native-linux-arm64-gnu@5.7.8':
-    resolution: {integrity: sha512-sUSdem25wEQRDCFLigkITHnNAcWnpRTbPYyIsHNfueQ8TLyxJJ6OcnMiq6QYSvloMkAP1VczQa05GU/TKtv0Sw==}
+  '@weapp-tailwindcss/native-linux-arm64-gnu@5.8.0':
+    resolution: {integrity: sha512-s3ycG5QnqknUnoZF77N+I3g8OofSzPwTThGay1bSiqLN4bYjs5rFu4fpPycQ+yi9VQQ5ZaORoG28hMLNgtASUw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@weapp-tailwindcss/native-linux-arm64-musl@5.7.8':
-    resolution: {integrity: sha512-BbYmtwCfu7V8YMguKoIpQHEjusn/MUkDrYd7hhymX1oTFtIDRs4VB8Qak0WUWai+GLFruLdO+lFyB4CbimiBLg==}
+  '@weapp-tailwindcss/native-linux-arm64-musl@5.8.0':
+    resolution: {integrity: sha512-nBCqR1rXmLYQyJ4gykQKRfu56et0QP3fIEQstKeH4Cpgeq8TND5axc70chiX+a1ZP37DGqBsXnlAvOtpYMotLg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@weapp-tailwindcss/native-linux-x64-gnu@5.7.8':
-    resolution: {integrity: sha512-mZRY+VNxNPiqVNj40j3X6YEu5HhZ0qIRZ122EOeYTnnk46z9+y8i2bZsgapsllincov/cqZQ1jw/vZnGlX1NHw==}
+  '@weapp-tailwindcss/native-linux-x64-gnu@5.8.0':
+    resolution: {integrity: sha512-h8lWObPRcybcHhOVtLsHSBvqVtocm47gUzy0S/uavgUYtXy9FDJTJS/SnVzH3AHbOoD3MhUt801C0uO+lC2idg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@weapp-tailwindcss/native-linux-x64-musl@5.7.8':
-    resolution: {integrity: sha512-o3dZQ83gEBL5kWZJNFNEM0QAuGwszitMr4CDP3kITwS6hBOqanRYBZoYzOBiasfL285YJUd7RzUH8wbG9q18Ag==}
+  '@weapp-tailwindcss/native-linux-x64-musl@5.8.0':
+    resolution: {integrity: sha512-Ou+jqWbsb2uSe6ngsqGwvV1sPfVo/Y6HzgyqPYNB5Itl93Gf2nuCHhgCw+XSRjMLpgTKIlY8G4fA6Oq2OFEHKQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@weapp-tailwindcss/native-win32-arm64-msvc@5.7.8':
-    resolution: {integrity: sha512-wx1/s6ScTiVWunr6AyuqXEawdyzH5hHmg1YKlAFjqo/OBLQ5hkUUeSuNlmmNgBkK52QncI8PwcbKi5K24GjmUA==}
+  '@weapp-tailwindcss/native-win32-arm64-msvc@5.8.0':
+    resolution: {integrity: sha512-QwwWZB5UKmcyO6RaMUqL+yvk8f0Lovan2QmushazcBGWw72m9VCpzUkyaleX82n1choqDhKintKjWG0VuL/CuA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
 
-  '@weapp-tailwindcss/native-win32-x64-msvc@5.7.8':
-    resolution: {integrity: sha512-V7Y10BI6I9mxO3TtvCnxzh2XJIy/n27imrhWGSURSxc1wC6EsPkauNlBxjLB/rwFeiga0FbFZZBq3VfBDyETHg==}
+  '@weapp-tailwindcss/native-win32-x64-msvc@5.8.0':
+    resolution: {integrity: sha512-tPU1WiEL7zt4VduBLLrfEpdw13a63jdMfKO86oXnKRutunMP4BG2psUrKDALJt3+dwChCH7wFC5naZ0hVbPCFw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
@@ -3622,8 +3622,8 @@ packages:
     peerDependencies:
       postcss: 8.5.34
 
-  '@weapp-tailwindcss/postcss@4.0.8':
-    resolution: {integrity: sha512-sJ2sOfeIQnR5Kpo4Hv+ZGXF+TtcM1XSKeT7i1ic42Kb2l9fR8+O25eK8cfWWl/30CjMv79IwScuDZGb/CJBHew==}
+  '@weapp-tailwindcss/postcss@4.1.0':
+    resolution: {integrity: sha512-qoStWD9lOX4+ArAw/KaOuMhSCt+u06lF3IdaXWtjWZnJbmhQwoMpvNrqFdaETYfn5zLke9nUAwC/BtJ1CgpUyg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       lightningcss: ^1.33.0
@@ -6245,10 +6245,6 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  lilconfig@3.1.3:
-    resolution: {integrity: sha512-/vlFKAoH5Cgt3Ie+JLhRbwOsCQePABiU3tJ1egGvyQ+33R/vcwM2Zl2QR/LzjsBeItPt3oSVXapn+m4nQDvpzw==}
-    engines: {node: '>=14'}
-
   lilconfig@3.1.5:
     resolution: {integrity: sha512-aRAOI9Ia43ygL4o1EOmC/sc/0OFxrm7qcQngiIyWaqVnSnz932ybJ07zyCcgMNGSDP8Yxaf88Xj1zHEXmvQ4SA==}
     engines: {node: '>=14'}
@@ -6385,9 +6381,6 @@ packages:
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
-
-  magic-string@1.4.2:
-    resolution: {integrity: sha512-vG+rjFRj1PqdIBozIxAGMjPlOhaVe+GXpbttY/iSK7rGcJRMlwNJO7dcUwmUqkymsFLJiNGI06t4D7Fr7yRC9g==}
 
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
@@ -8609,8 +8602,8 @@ packages:
       webpack:
         optional: true
 
-  weapp-tailwindcss@5.7.8:
-    resolution: {integrity: sha512-gFLmGug1BAuqMT9ucm28s9i1nn1ZGa1IYrD65zmdGY/ZoffXxYSdpeKGrhHxBWx8ljuwet6TS/ftyQ4HNX3tnQ==}
+  weapp-tailwindcss@5.8.0:
+    resolution: {integrity: sha512-LHZsNuxC9rKe2hW6hJYdlb9xuZz7ueoIapnExbpUxcEiDI8ES4AZJWOc93iT1FOGnYMAT6S1YmlvL7Cd+xEy0A==}
     engines: {node: ^22.18.0 || >=24.11.0}
     peerDependencies:
       '@mpxjs/webpack-plugin': '>=2.0.0 <3.0.0'
@@ -9917,9 +9910,9 @@ snapshots:
 
   '@csstools/postcss-cascade-layers@6.0.2(postcss@8.5.34)':
     dependencies:
-      '@csstools/selector-specificity': 6.0.1(postcss-selector-parser@7.1.6)
+      '@csstools/selector-specificity': 6.0.1(postcss-selector-parser@7.2.1)
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   '@csstools/postcss-color-function-display-p3-linear@2.0.17(postcss@8.5.34)':
     dependencies:
@@ -10058,9 +10051,9 @@ snapshots:
 
   '@csstools/postcss-is-pseudo-class@6.0.3(postcss@8.5.34)':
     dependencies:
-      '@csstools/selector-specificity': 6.0.1(postcss-selector-parser@7.1.6)
+      '@csstools/selector-specificity': 6.0.1(postcss-selector-parser@7.2.1)
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   '@csstools/postcss-light-dark-function@3.0.9(postcss@8.5.34)':
     dependencies:
@@ -10176,7 +10169,7 @@ snapshots:
   '@csstools/postcss-scope-pseudo-class@5.0.0(postcss@8.5.34)':
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   '@csstools/postcss-sign-functions@2.0.10(postcss@8.5.34)':
     dependencies:
@@ -10220,17 +10213,17 @@ snapshots:
     dependencies:
       postcss: 8.5.34
 
-  '@csstools/selector-resolve-nested@4.0.2(postcss-selector-parser@7.1.6)':
+  '@csstools/selector-resolve-nested@4.0.2(postcss-selector-parser@7.2.1)':
     dependencies:
-      postcss-selector-parser: 7.1.6
-
-  '@csstools/selector-specificity@6.0.1(postcss-selector-parser@7.1.6)':
-    dependencies:
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   '@csstools/selector-specificity@6.0.1(postcss-selector-parser@7.1.7)':
     dependencies:
       postcss-selector-parser: 7.1.7
+
+  '@csstools/selector-specificity@6.0.1(postcss-selector-parser@7.2.1)':
+    dependencies:
+      postcss-selector-parser: 7.2.1
 
   '@csstools/utilities-for-private-properties@1.0.1(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)(postcss@8.5.34)':
     dependencies:
@@ -11282,7 +11275,7 @@ snapshots:
       enhanced-resolve: 5.25.1
       jiti: 2.7.0
       lightningcss: 1.33.0
-      magic-string: 1.4.2
+      magic-string: 1.4.5
       source-map-js: 1.2.2
       tailwindcss: 4.3.5
 
@@ -12068,7 +12061,7 @@ snapshots:
 
   '@weapp-tailwindcss/css-compat@0.1.5(postcss@8.5.34)':
     dependencies:
-      '@csstools/css-tokenizer': 4.0.2
+      '@csstools/css-tokenizer': 4.0.3
       '@csstools/selector-specificity': 6.0.1(postcss-selector-parser@7.1.7)
       postcss: 8.5.34
       postcss-selector-parser: 7.1.7
@@ -12091,28 +12084,28 @@ snapshots:
       consola: 3.4.2
       picocolors: 1.1.1
 
-  '@weapp-tailwindcss/native-darwin-arm64@5.7.8':
+  '@weapp-tailwindcss/native-darwin-arm64@5.8.0':
     optional: true
 
-  '@weapp-tailwindcss/native-darwin-x64@5.7.8':
+  '@weapp-tailwindcss/native-darwin-x64@5.8.0':
     optional: true
 
-  '@weapp-tailwindcss/native-linux-arm64-gnu@5.7.8':
+  '@weapp-tailwindcss/native-linux-arm64-gnu@5.8.0':
     optional: true
 
-  '@weapp-tailwindcss/native-linux-arm64-musl@5.7.8':
+  '@weapp-tailwindcss/native-linux-arm64-musl@5.8.0':
     optional: true
 
-  '@weapp-tailwindcss/native-linux-x64-gnu@5.7.8':
+  '@weapp-tailwindcss/native-linux-x64-gnu@5.8.0':
     optional: true
 
-  '@weapp-tailwindcss/native-linux-x64-musl@5.7.8':
+  '@weapp-tailwindcss/native-linux-x64-musl@5.8.0':
     optional: true
 
-  '@weapp-tailwindcss/native-win32-arm64-msvc@5.7.8':
+  '@weapp-tailwindcss/native-win32-arm64-msvc@5.8.0':
     optional: true
 
-  '@weapp-tailwindcss/native-win32-x64-msvc@5.7.8':
+  '@weapp-tailwindcss/native-win32-x64-msvc@5.8.0':
     optional: true
 
   '@weapp-tailwindcss/postcss-calc@1.0.16(postcss@8.5.34)':
@@ -12121,7 +12114,7 @@ snapshots:
       postcss-selector-parser: 7.1.7
       postcss-value-parser: 4.2.0
 
-  '@weapp-tailwindcss/postcss@4.0.8(jiti@2.7.0)(lightningcss@1.32.0)(tailwindcss@4.3.5)(yaml@2.9.1)':
+  '@weapp-tailwindcss/postcss@4.1.0(jiti@2.7.0)(lightningcss@1.32.0)(tailwindcss@4.3.5)(yaml@2.9.1)':
     dependencies:
       '@csstools/css-color-parser': 4.2.8(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
@@ -12145,14 +12138,14 @@ snapshots:
       postcss-value-parser: 4.2.0
       tailwindcss-config: 2.0.9(tailwindcss@4.3.5)
     optionalDependencies:
-      '@weapp-tailwindcss/native-darwin-arm64': 5.7.8
-      '@weapp-tailwindcss/native-darwin-x64': 5.7.8
-      '@weapp-tailwindcss/native-linux-arm64-gnu': 5.7.8
-      '@weapp-tailwindcss/native-linux-arm64-musl': 5.7.8
-      '@weapp-tailwindcss/native-linux-x64-gnu': 5.7.8
-      '@weapp-tailwindcss/native-linux-x64-musl': 5.7.8
-      '@weapp-tailwindcss/native-win32-arm64-msvc': 5.7.8
-      '@weapp-tailwindcss/native-win32-x64-msvc': 5.7.8
+      '@weapp-tailwindcss/native-darwin-arm64': 5.8.0
+      '@weapp-tailwindcss/native-darwin-x64': 5.8.0
+      '@weapp-tailwindcss/native-linux-arm64-gnu': 5.8.0
+      '@weapp-tailwindcss/native-linux-arm64-musl': 5.8.0
+      '@weapp-tailwindcss/native-linux-x64-gnu': 5.8.0
+      '@weapp-tailwindcss/native-linux-x64-musl': 5.8.0
+      '@weapp-tailwindcss/native-win32-arm64-msvc': 5.8.0
+      '@weapp-tailwindcss/native-win32-x64-msvc': 5.8.0
       lightningcss: 1.32.0
     transitivePeerDependencies:
       - jiti
@@ -12761,8 +12754,8 @@ snapshots:
 
   caniuse-api@3.0.0:
     dependencies:
-      browserslist: 4.29.1
-      caniuse-lite: 1.0.30001812
+      browserslist: 4.29.6
+      caniuse-lite: 1.0.30001830
       lodash.memoize: 4.1.2
       lodash.uniq: 4.5.0
 
@@ -13077,7 +13070,7 @@ snapshots:
   css-blank-pseudo@8.0.2(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   css-declaration-sorter@7.4.0(postcss@8.5.34):
     dependencies:
@@ -13085,9 +13078,9 @@ snapshots:
 
   css-has-pseudo@8.0.2(postcss@8.5.34):
     dependencies:
-      '@csstools/selector-specificity': 6.0.1(postcss-selector-parser@7.1.6)
+      '@csstools/selector-specificity': 6.0.1(postcss-selector-parser@7.2.1)
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
 
   css-loader@7.1.5(webpack@5.104.1):
@@ -13161,7 +13154,7 @@ snapshots:
 
   cssnano-preset-default@6.1.2(postcss@8.5.34):
     dependencies:
-      browserslist: 4.29.1
+      browserslist: 4.29.6
       css-declaration-sorter: 7.4.0(postcss@8.5.34)
       cssnano-utils: 4.0.2(postcss@8.5.34)
       postcss: 8.5.34
@@ -13200,7 +13193,7 @@ snapshots:
   cssnano@6.1.2(postcss@8.5.34):
     dependencies:
       cssnano-preset-default: 6.1.2(postcss@8.5.34)
-      lilconfig: 3.1.3
+      lilconfig: 3.1.5
       postcss: 8.5.34
 
   csso@3.5.1:
@@ -15205,8 +15198,6 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  lilconfig@3.1.3: {}
-
   lilconfig@3.1.5: {}
 
   lines-and-columns@1.2.4: {}
@@ -15321,10 +15312,6 @@ snapshots:
   macos-release@3.5.1: {}
 
   magic-string@0.30.21:
-    dependencies:
-      '@jridgewell/sourcemap-codec': 1.6.0
-
-  magic-string@1.4.2:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
@@ -15925,7 +15912,7 @@ snapshots:
   postcss-attribute-case-insensitive@8.0.2(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   postcss-calc@9.0.1(postcss@8.5.34):
     dependencies:
@@ -15961,7 +15948,7 @@ snapshots:
 
   postcss-colormin@6.1.0(postcss@8.5.34):
     dependencies:
-      browserslist: 4.29.1
+      browserslist: 4.29.6
       caniuse-api: 3.0.0
       colord: 2.10.0
       postcss: 8.5.34
@@ -15969,7 +15956,7 @@ snapshots:
 
   postcss-convert-values@6.1.0(postcss@8.5.34):
     dependencies:
-      browserslist: 4.29.1
+      browserslist: 4.29.6
       postcss: 8.5.34
       postcss-value-parser: 4.2.0
 
@@ -16001,7 +15988,7 @@ snapshots:
   postcss-dir-pseudo-class@10.0.0(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   postcss-discard-comments@6.0.2(postcss@8.5.34):
     dependencies:
@@ -16029,12 +16016,12 @@ snapshots:
   postcss-focus-visible@11.0.0(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   postcss-focus-within@10.0.1(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   postcss-font-variant@5.0.0(postcss@8.5.34):
     dependencies:
@@ -16072,7 +16059,7 @@ snapshots:
 
   postcss-load-config@6.0.1(jiti@2.7.0)(postcss@8.5.34)(yaml@2.9.1):
     dependencies:
-      lilconfig: 3.1.3
+      lilconfig: 3.1.5
     optionalDependencies:
       jiti: 2.7.0
       postcss: 8.5.34
@@ -16102,7 +16089,7 @@ snapshots:
 
   postcss-merge-rules@6.1.1(postcss@8.5.34):
     dependencies:
-      browserslist: 4.29.1
+      browserslist: 4.29.6
       caniuse-api: 3.0.0
       cssnano-utils: 4.0.2(postcss@8.5.34)
       postcss: 8.5.34
@@ -16122,7 +16109,7 @@ snapshots:
 
   postcss-minify-params@6.1.0(postcss@8.5.34):
     dependencies:
-      browserslist: 4.29.1
+      browserslist: 4.29.6
       cssnano-utils: 4.0.2(postcss@8.5.34)
       postcss: 8.5.34
       postcss-value-parser: 4.2.0
@@ -16155,10 +16142,10 @@ snapshots:
 
   postcss-nesting@14.0.3(postcss@8.5.34):
     dependencies:
-      '@csstools/selector-resolve-nested': 4.0.2(postcss-selector-parser@7.1.6)
-      '@csstools/selector-specificity': 6.0.1(postcss-selector-parser@7.1.6)
+      '@csstools/selector-resolve-nested': 4.0.2(postcss-selector-parser@7.2.1)
+      '@csstools/selector-specificity': 6.0.1(postcss-selector-parser@7.2.1)
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   postcss-normalize-charset@6.0.2(postcss@8.5.34):
     dependencies:
@@ -16191,7 +16178,7 @@ snapshots:
 
   postcss-normalize-unicode@6.1.0(postcss@8.5.34):
     dependencies:
-      browserslist: 4.29.1
+      browserslist: 4.29.6
       postcss: 8.5.34
       postcss-value-parser: 4.2.0
 
@@ -16323,7 +16310,7 @@ snapshots:
   postcss-pseudo-class-any-link@11.0.1(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   postcss-pxtrans@1.1.0(postcss@8.5.34):
     dependencies:
@@ -16337,7 +16324,7 @@ snapshots:
 
   postcss-reduce-initial@6.1.0(postcss@8.5.34):
     dependencies:
-      browserslist: 4.29.1
+      browserslist: 4.29.6
       caniuse-api: 3.0.0
       postcss: 8.5.34
 
@@ -16369,7 +16356,7 @@ snapshots:
   postcss-selector-not@9.0.0(postcss@8.5.34):
     dependencies:
       postcss: 8.5.34
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   postcss-selector-parser@6.1.5:
     dependencies:
@@ -17279,7 +17266,7 @@ snapshots:
 
   stylehacks@6.1.1(postcss@8.5.34):
     dependencies:
-      browserslist: 4.29.1
+      browserslist: 4.29.6
       postcss: 8.5.34
       postcss-selector-parser: 6.1.5
 
@@ -17708,7 +17695,7 @@ snapshots:
     optionalDependencies:
       webpack: 5.104.1(@swc/core@1.3.96)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.34))(csso@5.0.5)(esbuild@0.25.0)(html-minifier-terser@6.1.0)(lightningcss@1.32.0)(postcss@8.5.34)(uglify-js@3.19.3)(webpack-cli@5.1.4)
 
-  weapp-tailwindcss@5.7.8(@oxc-project/types@0.151.0)(jiti@2.7.0)(lightningcss@1.32.0)(supports-color@8.1.1)(tailwindcss@4.3.5)(webpack@5.104.1):
+  weapp-tailwindcss@5.8.0(@oxc-project/types@0.151.0)(jiti@2.7.0)(lightningcss@1.32.0)(supports-color@8.1.1)(tailwindcss@4.3.5)(webpack@5.104.1):
     dependencies:
       '@babel/parser': 8.1.5
       '@babel/traverse': 8.1.5
@@ -17718,10 +17705,11 @@ snapshots:
       '@weapp-tailwindcss/env': 0.2.1
       '@weapp-tailwindcss/escape': 0.0.2
       '@weapp-tailwindcss/logger': 2.0.5
-      '@weapp-tailwindcss/postcss': 4.0.8(jiti@2.7.0)(lightningcss@1.32.0)(tailwindcss@4.3.5)(yaml@2.9.1)
+      '@weapp-tailwindcss/postcss': 4.1.0(jiti@2.7.0)(lightningcss@1.32.0)(tailwindcss@4.3.5)(yaml@2.9.1)
       '@weapp-tailwindcss/reset': 0.1.7(tailwindcss@4.3.5)
       '@weapp-tailwindcss/shared': 2.0.5
       '@weapp-tailwindcss/source-scan': 0.1.2
+      browserslist: 4.29.6
       comment-json: 5.0.0
       debug: 4.4.3(supports-color@8.1.1)
       fast-glob: 3.3.3
@@ -17738,14 +17726,14 @@ snapshots:
       weapp-style-injector: 1.0.10(webpack@5.104.1)
       yaml: 2.9.1
     optionalDependencies:
-      '@weapp-tailwindcss/native-darwin-arm64': 5.7.8
-      '@weapp-tailwindcss/native-darwin-x64': 5.7.8
-      '@weapp-tailwindcss/native-linux-arm64-gnu': 5.7.8
-      '@weapp-tailwindcss/native-linux-arm64-musl': 5.7.8
-      '@weapp-tailwindcss/native-linux-x64-gnu': 5.7.8
-      '@weapp-tailwindcss/native-linux-x64-musl': 5.7.8
-      '@weapp-tailwindcss/native-win32-arm64-msvc': 5.7.8
-      '@weapp-tailwindcss/native-win32-x64-msvc': 5.7.8
+      '@weapp-tailwindcss/native-darwin-arm64': 5.8.0
+      '@weapp-tailwindcss/native-darwin-x64': 5.8.0
+      '@weapp-tailwindcss/native-linux-arm64-gnu': 5.8.0
+      '@weapp-tailwindcss/native-linux-arm64-musl': 5.8.0
+      '@weapp-tailwindcss/native-linux-x64-gnu': 5.8.0
+      '@weapp-tailwindcss/native-linux-x64-musl': 5.8.0
+      '@weapp-tailwindcss/native-win32-arm64-msvc': 5.8.0
+      '@weapp-tailwindcss/native-win32-x64-msvc': 5.8.0
       tailwindcss: 4.3.5
     transitivePeerDependencies:
       - '@oxc-project/types'
