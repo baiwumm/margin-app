@@ -10,8 +10,9 @@ margin-app = Margin 博客（baiwumm.com）的微信小程序阅读端：Taro 4.
 | 监听构建 | `pnpm dev:weapp` |
 | 全量单测 | `pnpm test` |
 | 单个测试文件 | `pnpm test test/prefs.test.ts` |
-| Lint（含自动修复） | `pnpm lint` |
+| Lint | `pnpm lint` |
 | 类型检查 | `npx tsc --noEmit` |
+| 产物自洽巡检（包体 / 页面闭环 / 禁用模式） | `pnpm test:dist`（先 `pnpm build:weapp`） |
 
 ## External References
 | 需求 | 文件 |

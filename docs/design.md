@@ -22,8 +22,8 @@
 --c-accent: #1158d1;        /* accent（blue 套） */
 --c-muted: #e4e4e1;         /* 滚动条/弱强调 */
 --c-border: #7cadff;        /* 描边基色（一律低透明度使用） */
---c-featured: #b56007;      /* 精选语义色（琥珀） */
---c-gallery: #6d28d9;       /* 画廊语义色（紫罗兰） */
+--c-featured: #693804;      /* 精选语义色（amber，margin d990b77 主题感知调色板，D81） */
+--c-gallery: #5528a3;       /* 画廊语义色（purple，同上，D81） */
 --c-surface: #efefed;       /* 卡面 = fg 3% 混 bg（预计算） */
 --c-surface-2: #f1f1ef;     /* 次级卡面 = fg 2% 混 bg（预计算） */
 
@@ -35,7 +35,7 @@
 --c-muted: #1a1d22;
 --c-border: #2264e3;
 --c-featured: #f59e0b;
---c-gallery: #a855f7;
+--c-gallery: #aa90fa;
 --c-surface: #121212;       /* fg 3% 混 bg（预计算） */
 --c-surface-2: #101010;
 
@@ -47,7 +47,14 @@
    rose   #dc2626 / #f87171
    切换 = root 挂 `.accent-<key>` 类名组（默认 blue 免挂，D23——不用 data-accent
    属性选择器，WXSS 属性选择器支持无保证）；featured/gallery 语义色随 accent 轮转
-   （margin 源码有完整轮转表，端上按表落值，不做运行时计算） */
+   （margin 源码有完整轮转表，端上按表落值，不做运行时计算）
+
+   **语义色（D81，跟 margin d990b77 的主题感知调色板）**：浅色 amber `#693804` /
+   purple `#5528a3` / rose `#911919` / blue `#0c3f97` / teal `#084d3c`；暗色
+   `#f59e0b` / `#aa90fa` / `#f87878` / `#38a8f0` / `#2dd4bf`。轮转（featured =
+   accent 后两格、gallery = 后三格）：blue→amber/purple、green→rose/blue、
+   purple→teal/amber、orange→purple/rose、rose→blue/teal。实际值以
+   `src/styles/tokens.css` 为唯一事实源，本节仅存口径。 */
 ```
 
 **使用规则**（对齐 margin 源码习惯）：

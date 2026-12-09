@@ -19,7 +19,7 @@
 
 ### 1.1 背景
 
-- `margin` 是纯静态站：Astro SSG，内容为本地 Markdown/MDX（`src/data/blog|galleries|moments`），部署在 Cloudflare Workers Static Assets，**无任何运行时后端**。
+- `margin` 是纯静态站：Astro SSG，内容为本地 Markdown/MDX（`src/data/blog|galleries|moments`），部署在 EdgeOne Makers（腾讯云边缘，Git 仓库集成自动构建），**无任何运行时后端**。
 - 内容规模（动态口径，端上零硬编码计数、全部走 stats/manifest 读取，D66）：2026-12-08 线上实测文章 **83** 篇、画廊 **3** 个、瞬间 **9** 条、标签 **67** 个（blog+galleries 口径）、正文图引用 **272** 个。
 - 站点自带成熟设计体系：终端/等宽气质（全站 Maple Mono CN）、细边框极简卡片、双主题、五色 accent 轮换、aurora/网格/噪点装饰层——**这就是小程序要对齐的全部**。
 - uni-halo 曾作结构与视觉参考（至 2026-09-29），现**全面转向 margin 原设计**，不再作为任何基准（D1）。
@@ -58,7 +58,7 @@ graph TB
     A2["git push"]
   end
 
-  subgraph B["margin 构建期（Cloudflare Git 集成，无新增 CI）"]
+  subgraph B["margin 构建期（EdgeOne Makers Git 集成，无新增 CI）"]
     B1["astro check + build"]
     B2["小程序导出管线<br/>src/pages/api/v1/**"]
     B3["复用：astro:assets 图片优化<br/>getImage() + .astro 缓存"]
@@ -204,7 +204,7 @@ graph TB
 
 1. margin 纯静态，任何接口化都要新起运行时服务，与 G1/G2 冲突。
 2. 正文结构化/高亮/图片变体/聚合/索引全部构建期算完，端上零计算。
-3. 内容更新频率 = 发文频率（低频），与 Cloudflare Git 自动构建天然契合，**无需新 CI**。
+3. 内容更新频率 = 发文频率（低频），与 EdgeOne Makers 的 Git 自动构建天然契合，**无需新 CI**。
 4. 失败模式好：CDN 没有「接口挂了」，最坏读到旧缓存仍可用。
 
 ### 5.2 契约概览（全文与类型见 api-contract.md）
@@ -391,7 +391,7 @@ margin-app/
 
 ## 8. 备案与发布合规
 
-→ 全部见 [compliance.md](compliance.md)。当前要点：个人主体已备案已认证；域名白名单已配；**变更备案已通过（2026-10-14，D63）**；接入商核查闭环（接受风险 + 快照兜底）；上线前 checklist 见其 §12。
+→ 全部见 [compliance.md](compliance.md)。当前要点：个人主体已备案已认证；域名白名单已配；**变更备案已通过（2026-10-14，D63）**；接入商核查闭环（接受风险；离线快照已于 D84 取消，托管平台迁 EdgeOne 后待复核）；上线前 checklist 见其 §12。
 
 ## 9. 里程碑
 
@@ -416,7 +416,7 @@ margin-app/
 | 包体 | 主包 ≤1.5MB；总包 ≤6MB；大资源（字体/图片）走网络或按需，不进包 |
 | 性能 | 冷启动 TTI <1.5s（4G；实测 ≈880ms）；缓存命中 <500ms；字体加载异步不阻塞首屏；列表 60fps；长文分段渲染 |
 | 网络 | 单请求 ≤400KB；首页 JSON 合计 ≤120KB（gzip 后）；弱网走缓存可读；全部请求走 www、不依赖 301 |
-| 存储 | 单 key ≈1MB / 总 ≈10MB 边界（真机实测 10240KB）；正文 4MB + 索引 0.5MB + 快照/prefs 1MB；70%/90% 双水位 |
+| 存储 | 单 key ≈1MB / 总 ≈10MB 边界（真机实测 10240KB）；正文 4MB + 索引 0.5MB + manifest/prefs（不参与淘汰）；70%/90% 双水位 |
 | 兼容 | 基础库 ≥2.30（loadFontFace global 需 ≥2.10.1）；iOS 14+ / Android 8+；仅竖屏 |
 | 暗色 | 跟随系统 + 手动覆盖；令牌 = margin 暗色原值 |
 | accent | 五套 accent（blue/green/purple/orange/rose）随偏好切换，明暗各有数值 |
@@ -429,7 +429,7 @@ margin-app/
 
 | # | 风险 | 状态 | 缓解 |
 | --- | --- | --- | --- |
-| R1 | 境外托管与备案的张力 | P2 接受 | 快照兜底 + `_astro` 长缓存（compliance §7） |
+| R1 | 境外托管与备案的张力 | P2 接受 | 缓存跨版本保留 + `_astro` 长缓存（compliance §7，平台迁 EdgeOne 后待复核） |
 | R2 | 个人主体硬限制 | P0 约束 | compliance §3 |
 | R3 | 内容结构漂移缺块 | P1 | unknown 兜底 + 告警 + schemaVersion |
 | R4 | 外链音乐/视频块端上不可播（自托管 mp4 已可内嵌播放，D56） | P1 | 引用卡 + 复制链接 / 封面跳转（D6 同理不新增服务） |
@@ -457,4 +457,5 @@ margin-app/
 - **v1.0（2026-09-29）**：文档组整体重建。起因 = UI 方向转向（D1：放弃 uni-halo 基准，全量对齐 margin 博客原设计），旧版（requirements v1.0–v3.6、决策旧编号 D1–D55、archive 快照、demo/）删除，git 历史可考古。重建时把仍然有效的历史结论浓缩为 decisions.md D8–D22，契约与合规事实原样承接。
 - **v1.1（2026-10-16）**：勘误对齐现状——内容源本机路径（`F:\projects\margin`）、状态管理实现（自研单例 store，非 Zustand）、云开发砍掉口径统一（D73）、站点字体默认开启（D75）、分包归属（about/disclaimer 在 pagesB，D64）、目录结构与组件清单对齐 `src/` 实际（移除未实现的 usePagination / base 等组件名）、补记漏记决策 D76（trustPolicy）/D77（lazyCodeLoading 移除）、标注未实现的规划项（正文预取/省流/下拉刷新/内置 site 兜底）、内容规模改动态口径。
 - **v1.2（2026-10-17）**：§9 里程碑行瘦身为状态行（过程叙事以 git 历史与 decisions.md 为准）；新增 `docs/toolchain-quirks.md`（工具链怪癖速查）与 GitHub Actions 四闸门 CI；`package.json` 增加 `typecheck` script。
+- **v1.5（2026-12-09）**：托管平台口径由 Cloudflare 更新为 **EdgeOne Makers**（站点已迁，本仓 README/requirements/api-contract/compliance 同步）；删除「离线快照兜底」的残留描述（D84 已取消快照）；合规 §6/§7 标注「平台迁移后待复核」。
 - **v1.4（2026-12-08，审计 P1-9）**：环境事实按本机现实改写（margin 仓库实际在 `E:\personal-project\margin`，`F:\projects\margin` 为另一台机器路径，脚本经 `MARGIN_REPO`/`SHARP_PATH` 兼容两处）；内容规模复测更新（83 篇 / 67 标签 / 272 图，动态口径不变）；§12 核对方法路径同步。历史行不回改，仅追加。

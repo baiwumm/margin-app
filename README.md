@@ -48,8 +48,9 @@ pnpm build:weapp    # 生产构建
 | 任务 | 命令 |
 | --- | --- |
 | 单元测试 | `pnpm test` |
-| Lint（含自动修复） | `pnpm lint` |
+| Lint | `pnpm lint` |
 | 类型检查 | `npx tsc --noEmit` |
+| 产物自洽巡检（包体 / 页面闭环 / 禁用模式） | `pnpm build:weapp && pnpm test:dist` |
 | 生成装饰资产（tabBar 图标/光球/噪点等） | `node scripts/gen-assets.mjs all` |
 
 ## 📚 文档
@@ -64,10 +65,13 @@ pnpm build:weapp    # 生产构建
 | [compliance.md](docs/compliance.md) | 备案 / 隐私指引 / 提审 checklist |
 | [decisions.md](docs/decisions.md) | 决策记录（表尾追加，不回改） |
 | [research.md](docs/research.md) | 调研事实 / 排查方法论 |
+| [toolchain-quirks.md](docs/toolchain-quirks.md) | 工具链症状速查（IDE / automator / 量测口径） |
+| [audit-report.md](docs/audit-report.md) | 2026-12-08 只读审计报告（基线快照） |
+| [audit-dev-plan.md](docs/audit-dev-plan.md) | 对应修复计划与逐项勾选记录 |
 
 ## 🔗 相关项目
 
-- [margin](https://github.com/baiwumm/margin) —— 站点本体（Astro SSG + Cloudflare），内容、设计与 API 契约的唯一事实源
+- [margin](https://github.com/baiwumm/margin) —— 站点本体（Astro SSG + EdgeOne Makers），内容、设计与 API 契约的唯一事实源
 - [margin-comments](https://github.com/baiwumm/margin-comments) —— Giscus 评论配置与通知（嵌入域名白名单、评论邮件通知 Action）
 
 ## 📄 许可证

@@ -19,6 +19,10 @@
 | 这版 devtools 上 automator 拿不到 Page 对象 | `navigateTo` 返回值 / `currentPage()` 卡 `getPageMetaByWebviewId(...) is null`。绕法 = 只用 `callWxMethod` + `evaluate`（结果暂存 `getApp().__pData` 轮询取回，不依赖协议 await Promise） | D35 |
 | 对非启动 tab 页 tap 派发不动 | 工具限制（home 页 tap 正常、其余页 onClick 不触发）：**reLaunch 到目标页把它变成启动页**再派发 | D27/D56 |
 | showModal 等原生弹层点不到 | automator 点不到原生弹窗：E2E 只验弹层出现 + 截图，确认后的逻辑用单测覆盖 | D69 |
+| `mini.on("console")` 捕不到任何日志（含 `console.error`） | **该 devtools 版本的 automator 事件通道不发 console**（2026-12-09 实测：渲染异常时日志条数 = 0）；判断页面是否报错改看 **页面 data 是否只剩 `__webviewId__`**（那就是渲染挂了或僵尸实例），别指望日志 | 本轮 |
+| 某页 `createSelectorQuery().exec()` 回调不触发（其他页正常） | 页面级限制，**与代码无关**：本例详情页 `evaluate` 能跑（能读到 route）但 choice-selector 回调全不回调；改为直接读 `getCurrentPages().pop().data` 的 vdom JSON（`"cl":"…"`）做断言 | 本轮 |
+| 冷启动后 `wx.getStorageSync("prefs")` 被重置成默认值 | **IDE 「编译时清缓存」会清 storage**（本例：写入 dark 偏好后 `cli close` + `auto`，起来仍是 `system`）。验证偏好水合类逻辑别靠真冷启，改用注入后 `reLaunch`（内存态不经 app.ts 重新水合，所以反向也不行）——**偏好类改动只能靠真机验** | 本轮/D50 |
+| `release-it` 发版推送被拒（`GH013` / protected branch） | Ruleset 开启后， `GITHUB_TOKEN` 的身份是 `github-actions[bot]`，不在绕过名单 ⇒ 必须用 **PAT（`RELEASE_TOKEN`，admin 身份）**并以 `extraheader` 注入；个人仓库的 ruleset **不允许**把 GitHub Actions 加入绕过名单（API 422） | D94/D95 |
 | IDE 警告：WAAutoService preload not used / `scroll-view` padding / `WindowInfoChanged` listeners 泄漏 | **IDE 注入或 Taro 产物噪音，不修**：src/dist 全零命中，或属产物模板无条件携带的组件属性。验收时别当 bug 查 | D71 追加/D49/D28 |
 | 部署后 curl 仍拿到旧 buildId | 边缘缓存：**核验部署必须带 cache-buster**（`?cb=<时间戳>`），否则会误判「没部署成功」 | D32 |
 | 站点 HTML 与 JSON 不同步（导出层改了、HTML 没变） | Astro content cache：`.md` 一字未改时 Pages 构建缓存复用旧编译产物；动一下 `.md` 或清缓存重部署。端上走 API 不受影响 | D33 |
